@@ -31,7 +31,7 @@ nonisolated extension SDKListener where T: Sendable {
     /// need to touch main actor state. The internal stream (and so the long-lived task
     /// consuming it) ends when the listener is released.
     /// - Parameter onUpdate: A closure that will be called on the main actor whenever a new value is available.
-    convenience init(onMainActor onUpdate: @escaping @MainActor (T) -> Void) {
+    static func onMainActor(_ onUpdate: @escaping @MainActor (T) -> Void) -> SDKListener<T> {
         let (stream, continuation) = AsyncStream<T>.makeStream()
         
         Task { @MainActor in
@@ -40,7 +40,7 @@ nonisolated extension SDKListener where T: Sendable {
             }
         }
         
-        self.init { value in
+        return SDKListener { value in
             continuation.yield(value)
         }
     }

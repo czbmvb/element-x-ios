@@ -83,9 +83,7 @@ extension GeoURI {
 }
 
 private nonisolated extension NumberFormatter {
-    /// Formatters are documented as thread-safe (for formatting) and this one is
-    /// never mutated after its creation.
-    nonisolated(unsafe) static let decimal: NumberFormatter = {
+    static let decimal: NumberFormatter = {
         let numberFormatter = NumberFormatter()
         numberFormatter.locale = Locale(identifier: "en_US_POSIX")
         numberFormatter.numberStyle = .decimal

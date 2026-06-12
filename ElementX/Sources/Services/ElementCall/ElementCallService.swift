@@ -408,7 +408,7 @@ class ElementCallService: NSObject, ElementCallServiceProtocol, PKPushRegistryDe
         
         MXLog.info("Observe decline events for notification \(rtcNotificationID)")
         
-        let listener: CallDeclineListener = SDKListener(onMainActor: { [weak self] senderID in
+        let listener: CallDeclineListener = SDKListener.onMainActor { [weak self] senderID in
             guard let self else { return }
             
             MXLog.debug("Call declined event received from \(senderID)")
@@ -418,7 +418,7 @@ class ElementCallService: NSObject, ElementCallServiceProtocol, PKPushRegistryDe
                 MXLog.debug("Call declined elsewhere")
                 reportEndedCall(incomingCallID: incomingCallID, reason: .declinedElsewhere)
             }
-        })
+        }
         
         guard case let .success(handle) = roomProxy.subscribeToCallDeclineEvents(rtcNotificationEventID: rtcNotificationID, listener: listener) else {
             MXLog.error("Unable to listen for decline events.")

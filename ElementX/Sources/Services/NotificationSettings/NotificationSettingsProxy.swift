@@ -22,7 +22,7 @@ private final class WeakNotificationSettingsProxy: NotificationSettingsDelegate 
     /// Called by the SDK from arbitrary threads, hop to the main actor where the proxy lives.
     func settingsDidChange() {
         Task { @MainActor in
-            await self.proxy?.settingsDidChange()
+            self.proxy?.settingsDidChange()
         }
     }
 }

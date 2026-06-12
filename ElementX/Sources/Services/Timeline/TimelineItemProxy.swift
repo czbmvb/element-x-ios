@@ -89,7 +89,7 @@ final nonisolated class EventTimelineItemProxy: Sendable {
         }
         
         switch localSendState {
-        case .sendingFailed(let error, let isRecoverable):
+        case .sendingFailed(let error, _):
             switch error {
             case .identityViolations(let users):
                 return .sendingFailed(.verifiedUser(.changedIdentity(users: users)))

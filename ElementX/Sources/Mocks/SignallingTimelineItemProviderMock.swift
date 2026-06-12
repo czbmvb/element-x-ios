@@ -14,7 +14,7 @@ import MatrixRustSDK
 /// A ``TimelineItemProviderMock`` subclass that optionally listens for ``UITestsSignalling`` signals
 /// to drive pagination and incoming message simulation.
 @MainActor
-class SignallingTimelineItemProviderMock: TimelineItemProviderMock {
+class SignallingTimelineItemProviderMock: TimelineItemProviderMock, @unchecked Sendable {
     private let stateSubject: CurrentValueSubject<([TimelineItemProxy], TimelinePaginationState), Never>
     
     /// An array of item arrays that will be prepended in order on each paginate signal.

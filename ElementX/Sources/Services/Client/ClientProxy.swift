@@ -1039,21 +1039,21 @@ class ClientProxy: ClientProxyProtocol {
             }
             .store(in: &cancellables)
         
-        ignoredUsersListenerTaskHandle = client.subscribeToIgnoredUsers(listener: SDKListener(onMainActor: { [weak self] ignoredUsers in
+        ignoredUsersListenerTaskHandle = client.subscribeToIgnoredUsers(listener: SDKListener.onMainActor { [weak self] ignoredUsers in
             self?.ignoredUsersSubject.send(ignoredUsers)
-        }))
+        })
         
         await updateVerificationState(client.encryption().verificationState())
         verificationStateListenerTaskHandle = client.encryption().verificationStateListener(listener: SDKListener { [weak self] verificationState in
             Task { await self?.updateVerificationState(verificationState) }
         })
         
-        sendQueueStatusListenerTaskHandle = client.subscribeToSendQueueStatus(listener: SDKListener(onMainActor: { [weak self] roomID, error in
+        sendQueueStatusListenerTaskHandle = client.subscribeToSendQueueStatus(listener: SDKListener.onMainActor { [weak self] roomID, error in
             MXLog.error("Send queue failed in room: \(roomID) with error: \(error)")
             self?.sendQueueStatusSubject.send(false)
-        }))
+        })
         
-        sendQueueUpdatesListenerTaskHandle = try? await client.subscribeToSendQueueUpdates(listener: SDKListener(onMainActor: { [analyticsService] _, update in
+        sendQueueUpdatesListenerTaskHandle = try? await client.subscribeToSendQueueUpdates(listener: SDKListener.onMainActor { [analyticsService] _, update in
             switch update {
             case .newLocalEvent(let transactionID):
                 analyticsService.signpost.startTransaction(.sendMessage(uuid: transactionID))
@@ -1062,7 +1062,7 @@ class ClientProxy: ClientProxyProtocol {
             default:
                 break
             }
-        }))
+        })
         
         sendQueueStatusSubject
             .combineLatest(homeserverReachabilityPublisher)
@@ -1139,7 +1139,7 @@ class ClientProxy: ClientProxyProtocol {
     }
     
     private func createSyncServiceStateObserver(_ syncService: SyncService) -> TaskHandle {
-        syncService.state(listener: SDKListener(onMainActor: { [weak self] state in
+        syncService.state(listener: SDKListener.onMainActor { [weak self] state in
             guard let self else { return }
             
             MXLog.info("Received sync service update: \(state)")
@@ -1152,12 +1152,12 @@ class ClientProxy: ClientProxyProtocol {
             case .error:
                 restartServices()
             }
-        }))
+        })
     }
     
     private func createMediaPreviewConfigObserver() async -> TaskHandle? {
         do {
-            return try await client.subscribeToMediaPreviewConfig(listener: SDKListener(onMainActor: { [weak self] config in
+            return try await client.subscribeToMediaPreviewConfig(listener: SDKListener.onMainActor { [weak self] config in
                 guard let self else { return }
                 
                 if let config {
@@ -1168,7 +1168,7 @@ class ClientProxy: ClientProxyProtocol {
                     timelineMediaVisibilitySubject.send(.always)
                     hideInviteAvatarsSubject.send(false)
                 }
-            }))
+            })
         } catch {
             MXLog.error("Failed creating media preview config observer: \(error)")
             return nil
@@ -1177,13 +1177,13 @@ class ClientProxy: ClientProxyProtocol {
     
     private func createLiveLocationOwnInfoUpdatesObserver() -> TaskHandle? {
         do {
-            return try client.subscribeToOwnBeaconInfoUpdates(listener: SDKListener(onMainActor: { [weak self] update in
+            return try client.subscribeToOwnBeaconInfoUpdates(listener: SDKListener.onMainActor { [weak self] update in
                 guard let self else { return }
                 let appUpdate = LiveLocationOwnInfoUpdate(roomID: update.roomId,
                                                           eventID: update.eventId,
                                                           isLive: update.live)
                 liveLocationOwnInfoUpdatesSubject.send(appUpdate)
-            }))
+            })
         } catch {
             MXLog.error("Failed creating own beacon info updates observer: \(error)")
             return nil
@@ -1191,7 +1191,7 @@ class ClientProxy: ClientProxyProtocol {
     }
     
     private func createRoomListServiceObserver(_ roomListService: RoomListService) -> TaskHandle {
-        roomListService.state(listener: SDKListener(onMainActor: { [weak self] state in
+        roomListService.state(listener: SDKListener.onMainActor { [weak self] state in
             guard let self else { return }
             
             MXLog.info("Received room list update: \(state)")
@@ -1209,11 +1209,11 @@ class ClientProxy: ClientProxyProtocol {
             case .error, .terminated:
                 break // The sync service is responsible for handling error and termination
             }
-        }))
+        })
     }
     
     private func createRoomListLoadingStateUpdateObserver(_ roomListService: RoomListService) -> TaskHandle {
-        roomListService.syncIndicator(delayBeforeShowingInMs: 1000, delayBeforeHidingInMs: 0, listener: SDKListener(onMainActor: { [weak self] state in
+        roomListService.syncIndicator(delayBeforeShowingInMs: 1000, delayBeforeHidingInMs: 0, listener: SDKListener.onMainActor { [weak self] state in
             guard let self else { return }
             
             switch state {
@@ -1222,7 +1222,7 @@ class ClientProxy: ClientProxyProtocol {
             case .hide:
                 loadingStateSubject.send(.notLoading)
             }
-        }))
+        })
     }
     
     private func buildRoomForIdentifier(_ roomID: String) async -> RoomProxyType? {
