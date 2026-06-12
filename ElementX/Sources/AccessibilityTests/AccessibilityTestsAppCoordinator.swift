@@ -125,7 +125,6 @@ struct PreviewsWrapperView: View {
         self.previews = previews
     }
     
-    @MainActor
     func updateCurrentIndex() async {
         let newIndex = currentIndex + 1
         guard newIndex < previews.count else {

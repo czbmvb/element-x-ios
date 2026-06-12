@@ -142,7 +142,6 @@ class RoomMemberDetailsScreenViewModel: RoomMemberDetailsScreenViewModelType, Ro
         }
     }
     
-    @MainActor
     private func unignoreUser() async {
         guard let roomMemberProxy else {
             fatalError()

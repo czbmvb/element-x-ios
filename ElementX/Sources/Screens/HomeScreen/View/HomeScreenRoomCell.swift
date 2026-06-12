@@ -44,7 +44,7 @@ struct HomeScreenRoomCell: View {
         .accessibilityHidden(redactionReasons.contains(.placeholder) ? true : false)
     }
     
-    @ViewBuilder @MainActor
+    @ViewBuilder
     private var avatar: some View {
         if dynamicTypeSize < .accessibility3 {
             RoomAvatarImage(avatar: room.avatar,

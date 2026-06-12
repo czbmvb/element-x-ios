@@ -132,7 +132,6 @@ final class NotificationSettingsProxy: NotificationSettingsProxyProtocol {
         }
     }
     
-    @MainActor
     func settingsDidChange() {
         callbacks.send(.settingsDidChange)
     }

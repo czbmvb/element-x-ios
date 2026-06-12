@@ -71,7 +71,6 @@ private struct CallView: UIViewRepresentable {
         }
     }
     
-    @MainActor
     class Coordinator: NSObject, WKUIDelegate, WKNavigationDelegate, AVPictureInPictureControllerDelegate {
         private weak var viewModelContext: CallScreenViewModel.Context?
         

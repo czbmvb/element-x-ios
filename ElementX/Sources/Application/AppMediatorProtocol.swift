@@ -10,7 +10,6 @@ import Foundation
 import UIKit
 
 // sourcery: AutoMockable
-@MainActor
 protocol AppMediatorProtocol {
     var windowManager: WindowManagerProtocol { get }
     var networkMonitor: NetworkMonitorProtocol { get }
