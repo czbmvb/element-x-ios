@@ -993,7 +993,7 @@ nonisolated class AppLockServiceMock: AppLockServiceProtocol, @unchecked Sendabl
     }
     nonisolated(unsafe) var unlockWithBiometricsClosure: (() async -> AppLockServiceBiometricResult)?
 
-    func unlockWithBiometrics() async -> AppLockServiceBiometricResult {
+    @concurrent func unlockWithBiometrics() async -> AppLockServiceBiometricResult {
         unlockWithBiometricsCallsCountLock.withLock { unlockWithBiometricsUnderlyingCallsCount += 1 }
         if let unlockWithBiometricsClosure = unlockWithBiometricsClosure {
             return await unlockWithBiometricsClosure()
@@ -1177,7 +1177,7 @@ nonisolated class AppMediatorMock: AppMediatorProtocol, @unchecked Sendable {
     }
     nonisolated(unsafe) var requestAuthorizationIfNeededClosure: (() async -> Bool)?
 
-    func requestAuthorizationIfNeeded() async -> Bool {
+    @concurrent func requestAuthorizationIfNeeded() async -> Bool {
         requestAuthorizationIfNeededCallsCountLock.withLock { requestAuthorizationIfNeededUnderlyingCallsCount += 1 }
         if let requestAuthorizationIfNeededClosure = requestAuthorizationIfNeededClosure {
             return await requestAuthorizationIfNeededClosure()
@@ -1412,7 +1412,7 @@ nonisolated class AudioPlayerMock: AudioPlayerProtocol, @unchecked Sendable {
     }
     nonisolated(unsafe) var seekToClosure: ((Double) async -> Void)?
 
-    func seek(to progress: Double) async {
+    @concurrent func seek(to progress: Double) async {
         seekToCallsCountLock.withLock { seekToUnderlyingCallsCount += 1 }
         seekToReceivedProgress = progress
         seekToReceivedInvocationsLock.withLock { seekToUnderlyingReceivedInvocations.append(progress) }
@@ -1493,7 +1493,7 @@ nonisolated class AudioRecorderMock: AudioRecorderProtocol, @unchecked Sendable 
     }
     nonisolated(unsafe) var recordAudioFileURLClosure: ((URL) async -> Void)?
 
-    func record(audioFileURL: URL) async {
+    @concurrent func record(audioFileURL: URL) async {
         recordAudioFileURLCallsCountLock.withLock { recordAudioFileURLUnderlyingCallsCount += 1 }
         recordAudioFileURLReceivedAudioFileURL = audioFileURL
         recordAudioFileURLReceivedInvocationsLock.withLock { recordAudioFileURLUnderlyingReceivedInvocations.append(audioFileURL) }
@@ -1512,7 +1512,7 @@ nonisolated class AudioRecorderMock: AudioRecorderProtocol, @unchecked Sendable 
     }
     nonisolated(unsafe) var stopRecordingClosure: (() async -> Void)?
 
-    func stopRecording() async {
+    @concurrent func stopRecording() async {
         stopRecordingCallsCountLock.withLock { stopRecordingUnderlyingCallsCount += 1 }
         await stopRecordingClosure?()
     }
@@ -1529,7 +1529,7 @@ nonisolated class AudioRecorderMock: AudioRecorderProtocol, @unchecked Sendable 
     }
     nonisolated(unsafe) var deleteRecordingClosure: (() async -> Void)?
 
-    func deleteRecording() async {
+    @concurrent func deleteRecording() async {
         deleteRecordingCallsCountLock.withLock { deleteRecordingUnderlyingCallsCount += 1 }
         await deleteRecordingClosure?()
     }
@@ -1736,7 +1736,7 @@ nonisolated class AuthenticationClientFactoryMock: AuthenticationClientFactoryPr
     }
     nonisolated(unsafe) var makeClientHomeserverAddressSessionDirectoriesPassphraseClientSessionDelegateAppSettingsAppHooksClosure: ((String, SessionDirectories, String, ClientSessionDelegate, AppSettings, AppHooks) async throws -> ClientProtocol)?
 
-    func makeClient(homeserverAddress: String, sessionDirectories: SessionDirectories, passphrase: String, clientSessionDelegate: ClientSessionDelegate, appSettings: AppSettings, appHooks: AppHooks) async throws -> ClientProtocol {
+    @concurrent func makeClient(homeserverAddress: String, sessionDirectories: SessionDirectories, passphrase: String, clientSessionDelegate: ClientSessionDelegate, appSettings: AppSettings, appHooks: AppHooks) async throws -> ClientProtocol {
         if let error = makeClientHomeserverAddressSessionDirectoriesPassphraseClientSessionDelegateAppSettingsAppHooksThrowableError {
             throw error
         }
@@ -1782,7 +1782,7 @@ nonisolated class AuthenticationClientFactoryMock: AuthenticationClientFactoryPr
     }
     nonisolated(unsafe) var makeInMemoryClientHomeserverAddressClientSessionDelegateAppSettingsAppHooksClosure: ((String, ClientSessionDelegate, AppSettings, AppHooks) async throws -> ClientProtocol)?
 
-    func makeInMemoryClient(homeserverAddress: String, clientSessionDelegate: ClientSessionDelegate, appSettings: AppSettings, appHooks: AppHooks) async throws -> ClientProtocol {
+    @concurrent func makeInMemoryClient(homeserverAddress: String, clientSessionDelegate: ClientSessionDelegate, appSettings: AppSettings, appHooks: AppHooks) async throws -> ClientProtocol {
         if let error = makeInMemoryClientHomeserverAddressClientSessionDelegateAppSettingsAppHooksThrowableError {
             throw error
         }
@@ -1833,7 +1833,7 @@ nonisolated class BannedRoomProxyMock: BannedRoomProxyProtocol, @unchecked Senda
     }
     nonisolated(unsafe) var forgetRoomClosure: (() async -> Result<Void, RoomProxyError>)?
 
-    func forgetRoom() async -> Result<Void, RoomProxyError> {
+    @concurrent func forgetRoom() async -> Result<Void, RoomProxyError> {
         forgetRoomCallsCountLock.withLock { forgetRoomUnderlyingCallsCount += 1 }
         if let forgetRoomClosure = forgetRoomClosure {
             return await forgetRoomClosure()
@@ -1887,7 +1887,7 @@ nonisolated class BugReportServiceMock: BugReportServiceProtocol, @unchecked Sen
     }
     nonisolated(unsafe) var submitBugReportProgressListenerClosure: ((BugReport, CurrentValueSubject<Double, Never>) async -> Result<SubmitBugReportResponse, BugReportServiceError>)?
 
-    func submitBugReport(_ bugReport: BugReport, progressListener: CurrentValueSubject<Double, Never>) async -> Result<SubmitBugReportResponse, BugReportServiceError> {
+    @concurrent func submitBugReport(_ bugReport: BugReport, progressListener: CurrentValueSubject<Double, Never>) async -> Result<SubmitBugReportResponse, BugReportServiceError> {
         submitBugReportProgressListenerCallsCountLock.withLock { submitBugReportProgressListenerUnderlyingCallsCount += 1 }
         submitBugReportProgressListenerReceivedArguments = (bugReport: bugReport, progressListener: progressListener)
         submitBugReportProgressListenerReceivedInvocationsLock.withLock { submitBugReportProgressListenerUnderlyingReceivedInvocations.append((bugReport: bugReport, progressListener: progressListener)) }
@@ -2151,7 +2151,7 @@ nonisolated class ClassicAppManagerMock: ClassicAppManagerProtocol, @unchecked S
     }
     nonisolated(unsafe) var availableSecretsForClosure: ((ClassicAppAccount) async throws -> ClassicAppAccount.AvailableSecrets)?
 
-    func availableSecrets(for account: ClassicAppAccount) async throws -> ClassicAppAccount.AvailableSecrets {
+    @concurrent func availableSecrets(for account: ClassicAppAccount) async throws -> ClassicAppAccount.AvailableSecrets {
         if let error = availableSecretsForThrowableError {
             throw error
         }
@@ -2197,7 +2197,7 @@ nonisolated class ClassicAppManagerMock: ClassicAppManagerProtocol, @unchecked S
     }
     nonisolated(unsafe) var secretsBundleForClosure: ((ClassicAppAccount) async throws -> SecretsBundleWithUserId)?
 
-    func secretsBundle(for account: ClassicAppAccount) async throws -> SecretsBundleWithUserId {
+    @concurrent func secretsBundle(for account: ClassicAppAccount) async throws -> SecretsBundleWithUserId {
         if let error = secretsBundleForThrowableError {
             throw error
         }
@@ -2415,7 +2415,7 @@ nonisolated class ClientProxyMock: ClientProxyProtocol, @unchecked Sendable {
     }
     nonisolated(unsafe) var isOnlyDeviceLeftClosure: (() async -> Result<Bool, ClientProxyError>)?
 
-    func isOnlyDeviceLeft() async -> Result<Bool, ClientProxyError> {
+    @concurrent func isOnlyDeviceLeft() async -> Result<Bool, ClientProxyError> {
         isOnlyDeviceLeftCallsCountLock.withLock { isOnlyDeviceLeftUnderlyingCallsCount += 1 }
         if let isOnlyDeviceLeftClosure = isOnlyDeviceLeftClosure {
             return await isOnlyDeviceLeftClosure()
@@ -2443,7 +2443,7 @@ nonisolated class ClientProxyMock: ClientProxyProtocol, @unchecked Sendable {
     }
     nonisolated(unsafe) var hasDevicesToVerifyAgainstClosure: (() async -> Result<Bool, ClientProxyError>)?
 
-    func hasDevicesToVerifyAgainst() async -> Result<Bool, ClientProxyError> {
+    @concurrent func hasDevicesToVerifyAgainst() async -> Result<Bool, ClientProxyError> {
         hasDevicesToVerifyAgainstCallsCountLock.withLock { hasDevicesToVerifyAgainstUnderlyingCallsCount += 1 }
         if let hasDevicesToVerifyAgainstClosure = hasDevicesToVerifyAgainstClosure {
             return await hasDevicesToVerifyAgainstClosure()
@@ -2464,7 +2464,7 @@ nonisolated class ClientProxyMock: ClientProxyProtocol, @unchecked Sendable {
     }
     nonisolated(unsafe) var resumeServicesClosure: (() async -> Void)?
 
-    func resumeServices() async {
+    @concurrent func resumeServices() async {
         resumeServicesCallsCountLock.withLock { resumeServicesUnderlyingCallsCount += 1 }
         await resumeServicesClosure?()
     }
@@ -2498,7 +2498,7 @@ nonisolated class ClientProxyMock: ClientProxyProtocol, @unchecked Sendable {
     }
     nonisolated(unsafe) var expireSyncSessionsClosure: (() async -> Void)?
 
-    func expireSyncSessions() async {
+    @concurrent func expireSyncSessions() async {
         expireSyncSessionsCallsCountLock.withLock { expireSyncSessionsUnderlyingCallsCount += 1 }
         await expireSyncSessionsClosure?()
     }
@@ -2534,7 +2534,7 @@ nonisolated class ClientProxyMock: ClientProxyProtocol, @unchecked Sendable {
     }
     nonisolated(unsafe) var accountURLActionClosure: ((AccountManagementAction) async -> URL?)?
 
-    func accountURL(action: AccountManagementAction) async -> URL? {
+    @concurrent func accountURL(action: AccountManagementAction) async -> URL? {
         accountURLActionCallsCountLock.withLock { accountURLActionUnderlyingCallsCount += 1 }
         accountURLActionReceivedAction = action
         accountURLActionReceivedInvocationsLock.withLock { accountURLActionUnderlyingReceivedInvocations.append(action) }
@@ -2618,7 +2618,7 @@ nonisolated class ClientProxyMock: ClientProxyProtocol, @unchecked Sendable {
     }
     nonisolated(unsafe) var createDirectRoomWithExpectedRoomNameClosure: ((String, String?) async -> Result<String, ClientProxyError>)?
 
-    func createDirectRoom(with userID: String, expectedRoomName: String?) async -> Result<String, ClientProxyError> {
+    @concurrent func createDirectRoom(with userID: String, expectedRoomName: String?) async -> Result<String, ClientProxyError> {
         createDirectRoomWithExpectedRoomNameCallsCountLock.withLock { createDirectRoomWithExpectedRoomNameUnderlyingCallsCount += 1 }
         createDirectRoomWithExpectedRoomNameReceivedArguments = (userID: userID, expectedRoomName: expectedRoomName)
         createDirectRoomWithExpectedRoomNameReceivedInvocationsLock.withLock { createDirectRoomWithExpectedRoomNameUnderlyingReceivedInvocations.append((userID: userID, expectedRoomName: expectedRoomName)) }
@@ -2660,7 +2660,7 @@ nonisolated class ClientProxyMock: ClientProxyProtocol, @unchecked Sendable {
     }
     nonisolated(unsafe) var createRoomNameTopicAccessTypeIsSpaceUserIDsAvatarURLAliasLocalPartClosure: ((String?, String?, CreateRoomAccessType, Bool, [String], URL?, String?) async -> Result<String, ClientProxyError>)?
 
-    func createRoom(name: String?, topic: String?, accessType: CreateRoomAccessType, isSpace: Bool, userIDs: [String], avatarURL: URL?, aliasLocalPart: String?) async -> Result<String, ClientProxyError> {
+    @concurrent func createRoom(name: String?, topic: String?, accessType: CreateRoomAccessType, isSpace: Bool, userIDs: [String], avatarURL: URL?, aliasLocalPart: String?) async -> Result<String, ClientProxyError> {
         createRoomNameTopicAccessTypeIsSpaceUserIDsAvatarURLAliasLocalPartCallsCountLock.withLock { createRoomNameTopicAccessTypeIsSpaceUserIDsAvatarURLAliasLocalPartUnderlyingCallsCount += 1 }
         createRoomNameTopicAccessTypeIsSpaceUserIDsAvatarURLAliasLocalPartReceivedArguments = (name: name, topic: topic, accessType: accessType, isSpace: isSpace, userIDs: userIDs, avatarURL: avatarURL, aliasLocalPart: aliasLocalPart)
         createRoomNameTopicAccessTypeIsSpaceUserIDsAvatarURLAliasLocalPartReceivedInvocationsLock.withLock { createRoomNameTopicAccessTypeIsSpaceUserIDsAvatarURLAliasLocalPartUnderlyingReceivedInvocations.append((name: name, topic: topic, accessType: accessType, isSpace: isSpace, userIDs: userIDs, avatarURL: avatarURL, aliasLocalPart: aliasLocalPart)) }
@@ -2702,7 +2702,7 @@ nonisolated class ClientProxyMock: ClientProxyProtocol, @unchecked Sendable {
     }
     nonisolated(unsafe) var joinRoomViaClosure: ((String, [String]) async -> Result<Void, ClientProxyError>)?
 
-    func joinRoom(_ roomID: String, via: [String]) async -> Result<Void, ClientProxyError> {
+    @concurrent func joinRoom(_ roomID: String, via: [String]) async -> Result<Void, ClientProxyError> {
         joinRoomViaCallsCountLock.withLock { joinRoomViaUnderlyingCallsCount += 1 }
         joinRoomViaReceivedArguments = (roomID: roomID, via: via)
         joinRoomViaReceivedInvocationsLock.withLock { joinRoomViaUnderlyingReceivedInvocations.append((roomID: roomID, via: via)) }
@@ -2744,7 +2744,7 @@ nonisolated class ClientProxyMock: ClientProxyProtocol, @unchecked Sendable {
     }
     nonisolated(unsafe) var joinRoomAliasClosure: ((String) async -> Result<Void, ClientProxyError>)?
 
-    func joinRoomAlias(_ roomAlias: String) async -> Result<Void, ClientProxyError> {
+    @concurrent func joinRoomAlias(_ roomAlias: String) async -> Result<Void, ClientProxyError> {
         joinRoomAliasCallsCountLock.withLock { joinRoomAliasUnderlyingCallsCount += 1 }
         joinRoomAliasReceivedRoomAlias = roomAlias
         joinRoomAliasReceivedInvocationsLock.withLock { joinRoomAliasUnderlyingReceivedInvocations.append(roomAlias) }
@@ -2786,7 +2786,7 @@ nonisolated class ClientProxyMock: ClientProxyProtocol, @unchecked Sendable {
     }
     nonisolated(unsafe) var knockRoomViaMessageClosure: ((String, [String], String?) async -> Result<Void, ClientProxyError>)?
 
-    func knockRoom(_ roomID: String, via: [String], message: String?) async -> Result<Void, ClientProxyError> {
+    @concurrent func knockRoom(_ roomID: String, via: [String], message: String?) async -> Result<Void, ClientProxyError> {
         knockRoomViaMessageCallsCountLock.withLock { knockRoomViaMessageUnderlyingCallsCount += 1 }
         knockRoomViaMessageReceivedArguments = (roomID: roomID, via: via, message: message)
         knockRoomViaMessageReceivedInvocationsLock.withLock { knockRoomViaMessageUnderlyingReceivedInvocations.append((roomID: roomID, via: via, message: message)) }
@@ -2828,7 +2828,7 @@ nonisolated class ClientProxyMock: ClientProxyProtocol, @unchecked Sendable {
     }
     nonisolated(unsafe) var knockRoomAliasMessageClosure: ((String, String?) async -> Result<Void, ClientProxyError>)?
 
-    func knockRoomAlias(_ roomAlias: String, message: String?) async -> Result<Void, ClientProxyError> {
+    @concurrent func knockRoomAlias(_ roomAlias: String, message: String?) async -> Result<Void, ClientProxyError> {
         knockRoomAliasMessageCallsCountLock.withLock { knockRoomAliasMessageUnderlyingCallsCount += 1 }
         knockRoomAliasMessageReceivedArguments = (roomAlias: roomAlias, message: message)
         knockRoomAliasMessageReceivedInvocationsLock.withLock { knockRoomAliasMessageUnderlyingReceivedInvocations.append((roomAlias: roomAlias, message: message)) }
@@ -2912,7 +2912,7 @@ nonisolated class ClientProxyMock: ClientProxyProtocol, @unchecked Sendable {
     }
     nonisolated(unsafe) var uploadMediaClosure: ((MediaInfo) async -> Result<String, ClientProxyError>)?
 
-    func uploadMedia(_ media: MediaInfo) async -> Result<String, ClientProxyError> {
+    @concurrent func uploadMedia(_ media: MediaInfo) async -> Result<String, ClientProxyError> {
         uploadMediaCallsCountLock.withLock { uploadMediaUnderlyingCallsCount += 1 }
         uploadMediaReceivedMedia = media
         uploadMediaReceivedInvocationsLock.withLock { uploadMediaUnderlyingReceivedInvocations.append(media) }
@@ -2954,7 +2954,7 @@ nonisolated class ClientProxyMock: ClientProxyProtocol, @unchecked Sendable {
     }
     nonisolated(unsafe) var roomForIdentifierClosure: ((String) async -> RoomProxyType?)?
 
-    func roomForIdentifier(_ identifier: String) async -> RoomProxyType? {
+    @concurrent func roomForIdentifier(_ identifier: String) async -> RoomProxyType? {
         roomForIdentifierCallsCountLock.withLock { roomForIdentifierUnderlyingCallsCount += 1 }
         roomForIdentifierReceivedIdentifier = identifier
         roomForIdentifierReceivedInvocationsLock.withLock { roomForIdentifierUnderlyingReceivedInvocations.append(identifier) }
@@ -2996,7 +2996,7 @@ nonisolated class ClientProxyMock: ClientProxyProtocol, @unchecked Sendable {
     }
     nonisolated(unsafe) var roomPreviewForIdentifierViaClosure: ((String, [String]) async -> Result<RoomPreviewProxyProtocol, ClientProxyError>)?
 
-    func roomPreviewForIdentifier(_ identifier: String, via: [String]) async -> Result<RoomPreviewProxyProtocol, ClientProxyError> {
+    @concurrent func roomPreviewForIdentifier(_ identifier: String, via: [String]) async -> Result<RoomPreviewProxyProtocol, ClientProxyError> {
         roomPreviewForIdentifierViaCallsCountLock.withLock { roomPreviewForIdentifierViaUnderlyingCallsCount += 1 }
         roomPreviewForIdentifierViaReceivedArguments = (identifier: identifier, via: via)
         roomPreviewForIdentifierViaReceivedInvocationsLock.withLock { roomPreviewForIdentifierViaUnderlyingReceivedInvocations.append((identifier: identifier, via: via)) }
@@ -3122,7 +3122,7 @@ nonisolated class ClientProxyMock: ClientProxyProtocol, @unchecked Sendable {
     }
     nonisolated(unsafe) var reportRoomForIdentifierReasonClosure: ((String, String) async -> Result<Void, ClientProxyError>)?
 
-    func reportRoomForIdentifier(_ identifier: String, reason: String) async -> Result<Void, ClientProxyError> {
+    @concurrent func reportRoomForIdentifier(_ identifier: String, reason: String) async -> Result<Void, ClientProxyError> {
         reportRoomForIdentifierReasonCallsCountLock.withLock { reportRoomForIdentifierReasonUnderlyingCallsCount += 1 }
         reportRoomForIdentifierReasonReceivedArguments = (identifier: identifier, reason: reason)
         reportRoomForIdentifierReasonReceivedInvocationsLock.withLock { reportRoomForIdentifierReasonUnderlyingReceivedInvocations.append((identifier: identifier, reason: reason)) }
@@ -3153,7 +3153,7 @@ nonisolated class ClientProxyMock: ClientProxyProtocol, @unchecked Sendable {
     nonisolated(unsafe) var loadUserDisplayNameClosure: (() async -> Result<Void, ClientProxyError>)?
 
     @discardableResult
-    func loadUserDisplayName() async -> Result<Void, ClientProxyError> {
+    @concurrent func loadUserDisplayName() async -> Result<Void, ClientProxyError> {
         loadUserDisplayNameCallsCountLock.withLock { loadUserDisplayNameUnderlyingCallsCount += 1 }
         if let loadUserDisplayNameClosure = loadUserDisplayNameClosure {
             return await loadUserDisplayNameClosure()
@@ -3193,7 +3193,7 @@ nonisolated class ClientProxyMock: ClientProxyProtocol, @unchecked Sendable {
     }
     nonisolated(unsafe) var setUserDisplayNameClosure: ((String) async -> Result<Void, ClientProxyError>)?
 
-    func setUserDisplayName(_ name: String) async -> Result<Void, ClientProxyError> {
+    @concurrent func setUserDisplayName(_ name: String) async -> Result<Void, ClientProxyError> {
         setUserDisplayNameCallsCountLock.withLock { setUserDisplayNameUnderlyingCallsCount += 1 }
         setUserDisplayNameReceivedName = name
         setUserDisplayNameReceivedInvocationsLock.withLock { setUserDisplayNameUnderlyingReceivedInvocations.append(name) }
@@ -3224,7 +3224,7 @@ nonisolated class ClientProxyMock: ClientProxyProtocol, @unchecked Sendable {
     nonisolated(unsafe) var loadUserAvatarURLClosure: (() async -> Result<Void, ClientProxyError>)?
 
     @discardableResult
-    func loadUserAvatarURL() async -> Result<Void, ClientProxyError> {
+    @concurrent func loadUserAvatarURL() async -> Result<Void, ClientProxyError> {
         loadUserAvatarURLCallsCountLock.withLock { loadUserAvatarURLUnderlyingCallsCount += 1 }
         if let loadUserAvatarURLClosure = loadUserAvatarURLClosure {
             return await loadUserAvatarURLClosure()
@@ -3264,7 +3264,7 @@ nonisolated class ClientProxyMock: ClientProxyProtocol, @unchecked Sendable {
     }
     nonisolated(unsafe) var setUserAvatarMediaClosure: ((MediaInfo) async -> Result<Void, ClientProxyError>)?
 
-    func setUserAvatar(media: MediaInfo) async -> Result<Void, ClientProxyError> {
+    @concurrent func setUserAvatar(media: MediaInfo) async -> Result<Void, ClientProxyError> {
         setUserAvatarMediaCallsCountLock.withLock { setUserAvatarMediaUnderlyingCallsCount += 1 }
         setUserAvatarMediaReceivedMedia = media
         setUserAvatarMediaReceivedInvocationsLock.withLock { setUserAvatarMediaUnderlyingReceivedInvocations.append(media) }
@@ -3294,7 +3294,7 @@ nonisolated class ClientProxyMock: ClientProxyProtocol, @unchecked Sendable {
     }
     nonisolated(unsafe) var removeUserAvatarClosure: (() async -> Result<Void, ClientProxyError>)?
 
-    func removeUserAvatar() async -> Result<Void, ClientProxyError> {
+    @concurrent func removeUserAvatar() async -> Result<Void, ClientProxyError> {
         removeUserAvatarCallsCountLock.withLock { removeUserAvatarUnderlyingCallsCount += 1 }
         if let removeUserAvatarClosure = removeUserAvatarClosure {
             return await removeUserAvatarClosure()
@@ -3362,7 +3362,7 @@ nonisolated class ClientProxyMock: ClientProxyProtocol, @unchecked Sendable {
     }
     nonisolated(unsafe) var deactivateAccountPasswordEraseDataClosure: ((String?, Bool) async -> Result<Void, ClientProxyError>)?
 
-    func deactivateAccount(password: String?, eraseData: Bool) async -> Result<Void, ClientProxyError> {
+    @concurrent func deactivateAccount(password: String?, eraseData: Bool) async -> Result<Void, ClientProxyError> {
         deactivateAccountPasswordEraseDataCallsCountLock.withLock { deactivateAccountPasswordEraseDataUnderlyingCallsCount += 1 }
         deactivateAccountPasswordEraseDataReceivedArguments = (password: password, eraseData: eraseData)
         deactivateAccountPasswordEraseDataReceivedInvocationsLock.withLock { deactivateAccountPasswordEraseDataUnderlyingReceivedInvocations.append((password: password, eraseData: eraseData)) }
@@ -3385,7 +3385,7 @@ nonisolated class ClientProxyMock: ClientProxyProtocol, @unchecked Sendable {
     }
     nonisolated(unsafe) var logoutClosure: (() async -> Void)?
 
-    func logout() async {
+    @concurrent func logout() async {
         logoutCallsCountLock.withLock { logoutUnderlyingCallsCount += 1 }
         await logoutClosure?()
     }
@@ -3415,7 +3415,7 @@ nonisolated class ClientProxyMock: ClientProxyProtocol, @unchecked Sendable {
     }
     nonisolated(unsafe) var setPusherWithClosure: ((PusherConfiguration) async throws -> Void)?
 
-    func setPusher(with configuration: PusherConfiguration) async throws {
+    @concurrent func setPusher(with configuration: PusherConfiguration) async throws {
         if let error = setPusherWithThrowableError {
             throw error
         }
@@ -3456,7 +3456,7 @@ nonisolated class ClientProxyMock: ClientProxyProtocol, @unchecked Sendable {
     }
     nonisolated(unsafe) var searchUsersSearchTermLimitClosure: ((String, UInt) async -> Result<SearchUsersResultsProxy, ClientProxyError>)?
 
-    func searchUsers(searchTerm: String, limit: UInt) async -> Result<SearchUsersResultsProxy, ClientProxyError> {
+    @concurrent func searchUsers(searchTerm: String, limit: UInt) async -> Result<SearchUsersResultsProxy, ClientProxyError> {
         searchUsersSearchTermLimitCallsCountLock.withLock { searchUsersSearchTermLimitUnderlyingCallsCount += 1 }
         searchUsersSearchTermLimitReceivedArguments = (searchTerm: searchTerm, limit: limit)
         searchUsersSearchTermLimitReceivedInvocationsLock.withLock { searchUsersSearchTermLimitUnderlyingReceivedInvocations.append((searchTerm: searchTerm, limit: limit)) }
@@ -3498,7 +3498,7 @@ nonisolated class ClientProxyMock: ClientProxyProtocol, @unchecked Sendable {
     }
     nonisolated(unsafe) var profileForClosure: ((String) async -> Result<UserProfileProxy, ClientProxyError>)?
 
-    func profile(for userID: String) async -> Result<UserProfileProxy, ClientProxyError> {
+    @concurrent func profile(for userID: String) async -> Result<UserProfileProxy, ClientProxyError> {
         profileForCallsCountLock.withLock { profileForUnderlyingCallsCount += 1 }
         profileForReceivedUserID = userID
         profileForReceivedInvocationsLock.withLock { profileForUnderlyingReceivedInvocations.append(userID) }
@@ -3568,7 +3568,7 @@ nonisolated class ClientProxyMock: ClientProxyProtocol, @unchecked Sendable {
     }
     nonisolated(unsafe) var resolveRoomAliasClosure: ((String) async -> Result<ResolvedRoomAlias, ClientProxyError>)?
 
-    func resolveRoomAlias(_ alias: String) async -> Result<ResolvedRoomAlias, ClientProxyError> {
+    @concurrent func resolveRoomAlias(_ alias: String) async -> Result<ResolvedRoomAlias, ClientProxyError> {
         resolveRoomAliasCallsCountLock.withLock { resolveRoomAliasUnderlyingCallsCount += 1 }
         resolveRoomAliasReceivedAlias = alias
         resolveRoomAliasReceivedInvocationsLock.withLock { resolveRoomAliasUnderlyingReceivedInvocations.append(alias) }
@@ -3610,7 +3610,7 @@ nonisolated class ClientProxyMock: ClientProxyProtocol, @unchecked Sendable {
     }
     nonisolated(unsafe) var isAliasAvailableClosure: ((String) async -> Result<Bool, ClientProxyError>)?
 
-    func isAliasAvailable(_ alias: String) async -> Result<Bool, ClientProxyError> {
+    @concurrent func isAliasAvailable(_ alias: String) async -> Result<Bool, ClientProxyError> {
         isAliasAvailableCallsCountLock.withLock { isAliasAvailableUnderlyingCallsCount += 1 }
         isAliasAvailableReceivedAlias = alias
         isAliasAvailableReceivedInvocationsLock.withLock { isAliasAvailableUnderlyingReceivedInvocations.append(alias) }
@@ -3641,7 +3641,7 @@ nonisolated class ClientProxyMock: ClientProxyProtocol, @unchecked Sendable {
     nonisolated(unsafe) var clearCachesClosure: (() async -> Result<Void, ClientProxyError>)?
 
     @discardableResult
-    func clearCaches() async -> Result<Void, ClientProxyError> {
+    @concurrent func clearCaches() async -> Result<Void, ClientProxyError> {
         clearCachesCallsCountLock.withLock { clearCachesUnderlyingCallsCount += 1 }
         if let clearCachesClosure = clearCachesClosure {
             return await clearCachesClosure()
@@ -3670,7 +3670,7 @@ nonisolated class ClientProxyMock: ClientProxyProtocol, @unchecked Sendable {
     nonisolated(unsafe) var optimizeStoresClosure: (() async -> Result<Void, ClientProxyError>)?
 
     @discardableResult
-    func optimizeStores() async -> Result<Void, ClientProxyError> {
+    @concurrent func optimizeStores() async -> Result<Void, ClientProxyError> {
         optimizeStoresCallsCountLock.withLock { optimizeStoresUnderlyingCallsCount += 1 }
         if let optimizeStoresClosure = optimizeStoresClosure {
             return await optimizeStoresClosure()
@@ -3699,7 +3699,7 @@ nonisolated class ClientProxyMock: ClientProxyProtocol, @unchecked Sendable {
     nonisolated(unsafe) var markAllRoomsAsReadClosure: (() async -> Result<Void, ClientProxyError>)?
 
     @discardableResult
-    func markAllRoomsAsRead() async -> Result<Void, ClientProxyError> {
+    @concurrent func markAllRoomsAsRead() async -> Result<Void, ClientProxyError> {
         markAllRoomsAsReadCallsCountLock.withLock { markAllRoomsAsReadUnderlyingCallsCount += 1 }
         if let markAllRoomsAsReadClosure = markAllRoomsAsReadClosure {
             return await markAllRoomsAsReadClosure()
@@ -3727,7 +3727,7 @@ nonisolated class ClientProxyMock: ClientProxyProtocol, @unchecked Sendable {
     }
     nonisolated(unsafe) var storeSizesClosure: (() async -> Result<StoreSizes, ClientProxyError>)?
 
-    func storeSizes() async -> Result<StoreSizes, ClientProxyError> {
+    @concurrent func storeSizes() async -> Result<StoreSizes, ClientProxyError> {
         storeSizesCallsCountLock.withLock { storeSizesUnderlyingCallsCount += 1 }
         if let storeSizesClosure = storeSizesClosure {
             return await storeSizesClosure()
@@ -3755,7 +3755,7 @@ nonisolated class ClientProxyMock: ClientProxyProtocol, @unchecked Sendable {
     }
     nonisolated(unsafe) var fetchMediaPreviewConfigurationClosure: (() async -> Result<MediaPreviewConfig?, ClientProxyError>)?
 
-    func fetchMediaPreviewConfiguration() async -> Result<MediaPreviewConfig?, ClientProxyError> {
+    @concurrent func fetchMediaPreviewConfiguration() async -> Result<MediaPreviewConfig?, ClientProxyError> {
         fetchMediaPreviewConfigurationCallsCountLock.withLock { fetchMediaPreviewConfigurationUnderlyingCallsCount += 1 }
         if let fetchMediaPreviewConfigurationClosure = fetchMediaPreviewConfigurationClosure {
             return await fetchMediaPreviewConfigurationClosure()
@@ -3795,7 +3795,7 @@ nonisolated class ClientProxyMock: ClientProxyProtocol, @unchecked Sendable {
     }
     nonisolated(unsafe) var ignoreUserClosure: ((String) async -> Result<Void, ClientProxyError>)?
 
-    func ignoreUser(_ userID: String) async -> Result<Void, ClientProxyError> {
+    @concurrent func ignoreUser(_ userID: String) async -> Result<Void, ClientProxyError> {
         ignoreUserCallsCountLock.withLock { ignoreUserUnderlyingCallsCount += 1 }
         ignoreUserReceivedUserID = userID
         ignoreUserReceivedInvocationsLock.withLock { ignoreUserUnderlyingReceivedInvocations.append(userID) }
@@ -3837,7 +3837,7 @@ nonisolated class ClientProxyMock: ClientProxyProtocol, @unchecked Sendable {
     }
     nonisolated(unsafe) var unignoreUserClosure: ((String) async -> Result<Void, ClientProxyError>)?
 
-    func unignoreUser(_ userID: String) async -> Result<Void, ClientProxyError> {
+    @concurrent func unignoreUser(_ userID: String) async -> Result<Void, ClientProxyError> {
         unignoreUserCallsCountLock.withLock { unignoreUserUnderlyingCallsCount += 1 }
         unignoreUserReceivedUserID = userID
         unignoreUserReceivedInvocationsLock.withLock { unignoreUserUnderlyingReceivedInvocations.append(userID) }
@@ -3879,7 +3879,7 @@ nonisolated class ClientProxyMock: ClientProxyProtocol, @unchecked Sendable {
     }
     nonisolated(unsafe) var trackRecentlyVisitedRoomClosure: ((String) async -> Result<Void, ClientProxyError>)?
 
-    func trackRecentlyVisitedRoom(_ roomID: String) async -> Result<Void, ClientProxyError> {
+    @concurrent func trackRecentlyVisitedRoom(_ roomID: String) async -> Result<Void, ClientProxyError> {
         trackRecentlyVisitedRoomCallsCountLock.withLock { trackRecentlyVisitedRoomUnderlyingCallsCount += 1 }
         trackRecentlyVisitedRoomReceivedRoomID = roomID
         trackRecentlyVisitedRoomReceivedInvocationsLock.withLock { trackRecentlyVisitedRoomUnderlyingReceivedInvocations.append(roomID) }
@@ -3907,9 +3907,9 @@ nonisolated class ClientProxyMock: ClientProxyProtocol, @unchecked Sendable {
         get { recentlyVisitedRoomsFilterReturnValueLock.withLock { recentlyVisitedRoomsFilterUnderlyingReturnValue } }
         set { recentlyVisitedRoomsFilterReturnValueLock.withLock { recentlyVisitedRoomsFilterUnderlyingReturnValue = newValue } }
     }
-    nonisolated(unsafe) var recentlyVisitedRoomsFilterClosure: (((JoinedRoomProxyProtocol) -> Bool) async -> [JoinedRoomProxyProtocol])?
+    nonisolated(unsafe) var recentlyVisitedRoomsFilterClosure: ((@Sendable (JoinedRoomProxyProtocol) -> Bool) async -> [JoinedRoomProxyProtocol])?
 
-    func recentlyVisitedRooms(filter: (JoinedRoomProxyProtocol) -> Bool) async -> [JoinedRoomProxyProtocol] {
+    @concurrent func recentlyVisitedRooms(filter: @Sendable (JoinedRoomProxyProtocol) -> Bool) async -> [JoinedRoomProxyProtocol] {
         recentlyVisitedRoomsFilterCallsCountLock.withLock { recentlyVisitedRoomsFilterUnderlyingCallsCount += 1 }
         if let recentlyVisitedRoomsFilterClosure = recentlyVisitedRoomsFilterClosure {
             return await recentlyVisitedRoomsFilterClosure(filter)
@@ -3937,7 +3937,7 @@ nonisolated class ClientProxyMock: ClientProxyProtocol, @unchecked Sendable {
     }
     nonisolated(unsafe) var recentConversationCounterpartsClosure: (() async -> [UserProfileProxy])?
 
-    func recentConversationCounterparts() async -> [UserProfileProxy] {
+    @concurrent func recentConversationCounterparts() async -> [UserProfileProxy] {
         recentConversationCounterpartsCallsCountLock.withLock { recentConversationCounterpartsUnderlyingCallsCount += 1 }
         if let recentConversationCounterpartsClosure = recentConversationCounterpartsClosure {
             return await recentConversationCounterpartsClosure()
@@ -3965,7 +3965,7 @@ nonisolated class ClientProxyMock: ClientProxyProtocol, @unchecked Sendable {
     }
     nonisolated(unsafe) var ed25519Base64Closure: (() async -> String?)?
 
-    func ed25519Base64() async -> String? {
+    @concurrent func ed25519Base64() async -> String? {
         ed25519Base64CallsCountLock.withLock { ed25519Base64UnderlyingCallsCount += 1 }
         if let ed25519Base64Closure = ed25519Base64Closure {
             return await ed25519Base64Closure()
@@ -3993,7 +3993,7 @@ nonisolated class ClientProxyMock: ClientProxyProtocol, @unchecked Sendable {
     }
     nonisolated(unsafe) var curve25519Base64Closure: (() async -> String?)?
 
-    func curve25519Base64() async -> String? {
+    @concurrent func curve25519Base64() async -> String? {
         curve25519Base64CallsCountLock.withLock { curve25519Base64UnderlyingCallsCount += 1 }
         if let curve25519Base64Closure = curve25519Base64Closure {
             return await curve25519Base64Closure()
@@ -4033,7 +4033,7 @@ nonisolated class ClientProxyMock: ClientProxyProtocol, @unchecked Sendable {
     }
     nonisolated(unsafe) var pinUserIdentityClosure: ((String) async -> Result<Void, ClientProxyError>)?
 
-    func pinUserIdentity(_ userID: String) async -> Result<Void, ClientProxyError> {
+    @concurrent func pinUserIdentity(_ userID: String) async -> Result<Void, ClientProxyError> {
         pinUserIdentityCallsCountLock.withLock { pinUserIdentityUnderlyingCallsCount += 1 }
         pinUserIdentityReceivedUserID = userID
         pinUserIdentityReceivedInvocationsLock.withLock { pinUserIdentityUnderlyingReceivedInvocations.append(userID) }
@@ -4075,7 +4075,7 @@ nonisolated class ClientProxyMock: ClientProxyProtocol, @unchecked Sendable {
     }
     nonisolated(unsafe) var withdrawUserIdentityVerificationClosure: ((String) async -> Result<Void, ClientProxyError>)?
 
-    func withdrawUserIdentityVerification(_ userID: String) async -> Result<Void, ClientProxyError> {
+    @concurrent func withdrawUserIdentityVerification(_ userID: String) async -> Result<Void, ClientProxyError> {
         withdrawUserIdentityVerificationCallsCountLock.withLock { withdrawUserIdentityVerificationUnderlyingCallsCount += 1 }
         withdrawUserIdentityVerificationReceivedUserID = userID
         withdrawUserIdentityVerificationReceivedInvocationsLock.withLock { withdrawUserIdentityVerificationUnderlyingReceivedInvocations.append(userID) }
@@ -4105,7 +4105,7 @@ nonisolated class ClientProxyMock: ClientProxyProtocol, @unchecked Sendable {
     }
     nonisolated(unsafe) var resetIdentityClosure: (() async -> Result<IdentityResetHandle?, ClientProxyError>)?
 
-    func resetIdentity() async -> Result<IdentityResetHandle?, ClientProxyError> {
+    @concurrent func resetIdentity() async -> Result<IdentityResetHandle?, ClientProxyError> {
         resetIdentityCallsCountLock.withLock { resetIdentityUnderlyingCallsCount += 1 }
         if let resetIdentityClosure = resetIdentityClosure {
             return await resetIdentityClosure()
@@ -4145,7 +4145,7 @@ nonisolated class ClientProxyMock: ClientProxyProtocol, @unchecked Sendable {
     }
     nonisolated(unsafe) var userIdentityForFallBackToServerClosure: ((String, Bool) async -> Result<UserIdentityProxyProtocol?, ClientProxyError>)?
 
-    func userIdentity(for userID: String, fallBackToServer: Bool) async -> Result<UserIdentityProxyProtocol?, ClientProxyError> {
+    @concurrent func userIdentity(for userID: String, fallBackToServer: Bool) async -> Result<UserIdentityProxyProtocol?, ClientProxyError> {
         userIdentityForFallBackToServerCallsCountLock.withLock { userIdentityForFallBackToServerUnderlyingCallsCount += 1 }
         userIdentityForFallBackToServerReceivedArguments = (userID: userID, fallBackToServer: fallBackToServer)
         userIdentityForFallBackToServerReceivedInvocationsLock.withLock { userIdentityForFallBackToServerUnderlyingReceivedInvocations.append((userID: userID, fallBackToServer: fallBackToServer)) }
@@ -4187,7 +4187,7 @@ nonisolated class ClientProxyMock: ClientProxyProtocol, @unchecked Sendable {
     }
     nonisolated(unsafe) var setTimelineMediaVisibilityClosure: ((TimelineMediaVisibility) async -> Result<Void, ClientProxyError>)?
 
-    func setTimelineMediaVisibility(_ value: TimelineMediaVisibility) async -> Result<Void, ClientProxyError> {
+    @concurrent func setTimelineMediaVisibility(_ value: TimelineMediaVisibility) async -> Result<Void, ClientProxyError> {
         setTimelineMediaVisibilityCallsCountLock.withLock { setTimelineMediaVisibilityUnderlyingCallsCount += 1 }
         setTimelineMediaVisibilityReceivedValue = value
         setTimelineMediaVisibilityReceivedInvocationsLock.withLock { setTimelineMediaVisibilityUnderlyingReceivedInvocations.append(value) }
@@ -4229,7 +4229,7 @@ nonisolated class ClientProxyMock: ClientProxyProtocol, @unchecked Sendable {
     }
     nonisolated(unsafe) var setHideInviteAvatarsClosure: ((Bool) async -> Result<Void, ClientProxyError>)?
 
-    func setHideInviteAvatars(_ value: Bool) async -> Result<Void, ClientProxyError> {
+    @concurrent func setHideInviteAvatars(_ value: Bool) async -> Result<Void, ClientProxyError> {
         setHideInviteAvatarsCallsCountLock.withLock { setHideInviteAvatarsUnderlyingCallsCount += 1 }
         setHideInviteAvatarsReceivedValue = value
         setHideInviteAvatarsReceivedInvocationsLock.withLock { setHideInviteAvatarsUnderlyingReceivedInvocations.append(value) }
@@ -4344,7 +4344,7 @@ nonisolated class ComposerDraftServiceMock: ComposerDraftServiceProtocol, @unche
     }
     nonisolated(unsafe) var saveDraftClosure: ((ComposerDraftProxy) async -> Result<Void, ComposerDraftServiceError>)?
 
-    func saveDraft(_ draft: ComposerDraftProxy) async -> Result<Void, ComposerDraftServiceError> {
+    @concurrent func saveDraft(_ draft: ComposerDraftProxy) async -> Result<Void, ComposerDraftServiceError> {
         saveDraftCallsCountLock.withLock { saveDraftUnderlyingCallsCount += 1 }
         saveDraftReceivedDraft = draft
         saveDraftReceivedInvocationsLock.withLock { saveDraftUnderlyingReceivedInvocations.append(draft) }
@@ -4405,7 +4405,7 @@ nonisolated class ComposerDraftServiceMock: ComposerDraftServiceProtocol, @unche
     }
     nonisolated(unsafe) var loadDraftClosure: (() async -> Result<ComposerDraftProxy?, ComposerDraftServiceError>)?
 
-    func loadDraft() async -> Result<ComposerDraftProxy?, ComposerDraftServiceError> {
+    @concurrent func loadDraft() async -> Result<ComposerDraftProxy?, ComposerDraftServiceError> {
         loadDraftCallsCountLock.withLock { loadDraftUnderlyingCallsCount += 1 }
         if let loadDraftClosure = loadDraftClosure {
             return await loadDraftClosure()
@@ -4461,7 +4461,7 @@ nonisolated class ComposerDraftServiceMock: ComposerDraftServiceProtocol, @unche
     }
     nonisolated(unsafe) var clearDraftClosure: (() async -> Result<Void, ComposerDraftServiceError>)?
 
-    func clearDraft() async -> Result<Void, ComposerDraftServiceError> {
+    @concurrent func clearDraft() async -> Result<Void, ComposerDraftServiceError> {
         clearDraftCallsCountLock.withLock { clearDraftUnderlyingCallsCount += 1 }
         if let clearDraftClosure = clearDraftClosure {
             return await clearDraftClosure()
@@ -4518,7 +4518,7 @@ nonisolated class ComposerDraftServiceMock: ComposerDraftServiceProtocol, @unche
     }
     nonisolated(unsafe) var getReplyEventIDClosure: ((String) async -> Result<TimelineItemReply, ComposerDraftServiceError>)?
 
-    func getReply(eventID: String) async -> Result<TimelineItemReply, ComposerDraftServiceError> {
+    @concurrent func getReply(eventID: String) async -> Result<TimelineItemReply, ComposerDraftServiceError> {
         getReplyEventIDCallsCountLock.withLock { getReplyEventIDUnderlyingCallsCount += 1 }
         getReplyEventIDReceivedEventID = eventID
         getReplyEventIDReceivedInvocationsLock.withLock { getReplyEventIDUnderlyingReceivedInvocations.append(eventID) }
@@ -4597,7 +4597,7 @@ nonisolated class ElementCallServiceMock: ElementCallServiceProtocol, @unchecked
     }
     nonisolated(unsafe) var setupCallSessionRoomIDRoomDisplayNameClosure: ((String, String) async -> Void)?
 
-    func setupCallSession(roomID: String, roomDisplayName: String) async {
+    @concurrent func setupCallSession(roomID: String, roomDisplayName: String) async {
         setupCallSessionRoomIDRoomDisplayNameCallsCountLock.withLock { setupCallSessionRoomIDRoomDisplayNameUnderlyingCallsCount += 1 }
         setupCallSessionRoomIDRoomDisplayNameReceivedArguments = (roomID: roomID, roomDisplayName: roomDisplayName)
         setupCallSessionRoomIDRoomDisplayNameReceivedInvocationsLock.withLock { setupCallSessionRoomIDRoomDisplayNameUnderlyingReceivedInvocations.append((roomID: roomID, roomDisplayName: roomDisplayName)) }
@@ -4701,7 +4701,7 @@ nonisolated class ElementCallWidgetDriverMock: ElementCallWidgetDriverProtocol, 
     }
     nonisolated(unsafe) var startBaseURLClientIDColorSchemeVoiceOnlyRageshakeURLAnalyticsConfigurationClosure: ((URL, String, ColorScheme, Bool, String?, ElementCallAnalyticsConfiguration?) async -> Result<URL, ElementCallWidgetDriverError>)?
 
-    func start(baseURL: URL, clientID: String, colorScheme: ColorScheme, voiceOnly: Bool, rageshakeURL: String?, analyticsConfiguration: ElementCallAnalyticsConfiguration?) async -> Result<URL, ElementCallWidgetDriverError> {
+    @concurrent func start(baseURL: URL, clientID: String, colorScheme: ColorScheme, voiceOnly: Bool, rageshakeURL: String?, analyticsConfiguration: ElementCallAnalyticsConfiguration?) async -> Result<URL, ElementCallWidgetDriverError> {
         startBaseURLClientIDColorSchemeVoiceOnlyRageshakeURLAnalyticsConfigurationCallsCountLock.withLock { startBaseURLClientIDColorSchemeVoiceOnlyRageshakeURLAnalyticsConfigurationUnderlyingCallsCount += 1 }
         startBaseURLClientIDColorSchemeVoiceOnlyRageshakeURLAnalyticsConfigurationReceivedArguments = (baseURL: baseURL, clientID: clientID, colorScheme: colorScheme, voiceOnly: voiceOnly, rageshakeURL: rageshakeURL, analyticsConfiguration: analyticsConfiguration)
         startBaseURLClientIDColorSchemeVoiceOnlyRageshakeURLAnalyticsConfigurationReceivedInvocationsLock.withLock { startBaseURLClientIDColorSchemeVoiceOnlyRageshakeURLAnalyticsConfigurationUnderlyingReceivedInvocations.append((baseURL: baseURL, clientID: clientID, colorScheme: colorScheme, voiceOnly: voiceOnly, rageshakeURL: rageshakeURL, analyticsConfiguration: analyticsConfiguration)) }
@@ -4744,7 +4744,7 @@ nonisolated class ElementCallWidgetDriverMock: ElementCallWidgetDriverProtocol, 
     nonisolated(unsafe) var handleMessageClosure: ((String) async -> Result<Bool, ElementCallWidgetDriverError>)?
 
     @discardableResult
-    func handleMessage(_ message: String) async -> Result<Bool, ElementCallWidgetDriverError> {
+    @concurrent func handleMessage(_ message: String) async -> Result<Bool, ElementCallWidgetDriverError> {
         handleMessageCallsCountLock.withLock { handleMessageUnderlyingCallsCount += 1 }
         handleMessageReceivedMessage = message
         handleMessageReceivedInvocationsLock.withLock { handleMessageUnderlyingReceivedInvocations.append(message) }
@@ -4770,7 +4770,7 @@ nonisolated class HomeserverCapabilitiesProxyMock: HomeserverCapabilitiesProxyPr
     }
     nonisolated(unsafe) var refreshClosure: (() async -> Void)?
 
-    func refresh() async {
+    @concurrent func refresh() async {
         refreshCallsCountLock.withLock { refreshUnderlyingCallsCount += 1 }
         await refreshClosure?()
     }
@@ -4794,7 +4794,7 @@ nonisolated class HomeserverCapabilitiesProxyMock: HomeserverCapabilitiesProxyPr
     }
     nonisolated(unsafe) var canChangeAvatarClosure: (() async -> Bool)?
 
-    func canChangeAvatar() async -> Bool {
+    @concurrent func canChangeAvatar() async -> Bool {
         canChangeAvatarCallsCountLock.withLock { canChangeAvatarUnderlyingCallsCount += 1 }
         if let canChangeAvatarClosure = canChangeAvatarClosure {
             return await canChangeAvatarClosure()
@@ -4822,7 +4822,7 @@ nonisolated class HomeserverCapabilitiesProxyMock: HomeserverCapabilitiesProxyPr
     }
     nonisolated(unsafe) var canChangeDisplayNameClosure: (() async -> Bool)?
 
-    func canChangeDisplayName() async -> Bool {
+    @concurrent func canChangeDisplayName() async -> Bool {
         canChangeDisplayNameCallsCountLock.withLock { canChangeDisplayNameUnderlyingCallsCount += 1 }
         if let canChangeDisplayNameClosure = canChangeDisplayNameClosure {
             return await canChangeDisplayNameClosure()
@@ -4869,7 +4869,7 @@ nonisolated class InvitedRoomProxyMock: InvitedRoomProxyProtocol, @unchecked Sen
     }
     nonisolated(unsafe) var rejectInvitationClosure: (() async -> Result<Void, RoomProxyError>)?
 
-    func rejectInvitation() async -> Result<Void, RoomProxyError> {
+    @concurrent func rejectInvitation() async -> Result<Void, RoomProxyError> {
         rejectInvitationCallsCountLock.withLock { rejectInvitationUnderlyingCallsCount += 1 }
         if let rejectInvitationClosure = rejectInvitationClosure {
             return await rejectInvitationClosure()
@@ -4935,7 +4935,7 @@ nonisolated class JoinedRoomProxyMock: JoinedRoomProxyProtocol, @unchecked Senda
     }
     nonisolated(unsafe) var subscribeForUpdatesClosure: (() async -> Void)?
 
-    func subscribeForUpdates() async {
+    @concurrent func subscribeForUpdates() async {
         subscribeForUpdatesCallsCountLock.withLock { subscribeForUpdatesUnderlyingCallsCount += 1 }
         await subscribeForUpdatesClosure?()
     }
@@ -4988,7 +4988,7 @@ nonisolated class JoinedRoomProxyMock: JoinedRoomProxyProtocol, @unchecked Senda
     }
     nonisolated(unsafe) var timelineFocusedOnEventEventIDNumberOfEventsClosure: ((String, UInt16) async -> Result<TimelineProxyProtocol, RoomProxyError>)?
 
-    func timelineFocusedOnEvent(eventID: String, numberOfEvents: UInt16) async -> Result<TimelineProxyProtocol, RoomProxyError> {
+    @concurrent func timelineFocusedOnEvent(eventID: String, numberOfEvents: UInt16) async -> Result<TimelineProxyProtocol, RoomProxyError> {
         timelineFocusedOnEventEventIDNumberOfEventsCallsCountLock.withLock { timelineFocusedOnEventEventIDNumberOfEventsUnderlyingCallsCount += 1 }
         timelineFocusedOnEventEventIDNumberOfEventsReceivedArguments = (eventID: eventID, numberOfEvents: numberOfEvents)
         timelineFocusedOnEventEventIDNumberOfEventsReceivedInvocationsLock.withLock { timelineFocusedOnEventEventIDNumberOfEventsUnderlyingReceivedInvocations.append((eventID: eventID, numberOfEvents: numberOfEvents)) }
@@ -5030,7 +5030,7 @@ nonisolated class JoinedRoomProxyMock: JoinedRoomProxyProtocol, @unchecked Senda
     }
     nonisolated(unsafe) var threadTimelineEventIDClosure: ((String) async -> Result<TimelineProxyProtocol, RoomProxyError>)?
 
-    func threadTimeline(eventID: String) async -> Result<TimelineProxyProtocol, RoomProxyError> {
+    @concurrent func threadTimeline(eventID: String) async -> Result<TimelineProxyProtocol, RoomProxyError> {
         threadTimelineEventIDCallsCountLock.withLock { threadTimelineEventIDUnderlyingCallsCount += 1 }
         threadTimelineEventIDReceivedEventID = eventID
         threadTimelineEventIDReceivedInvocationsLock.withLock { threadTimelineEventIDUnderlyingReceivedInvocations.append(eventID) }
@@ -5100,7 +5100,7 @@ nonisolated class JoinedRoomProxyMock: JoinedRoomProxyProtocol, @unchecked Senda
     }
     nonisolated(unsafe) var loadOrFetchEventDetailsForClosure: ((String) async -> Result<TimelineEvent, RoomProxyError>)?
 
-    func loadOrFetchEventDetails(for eventID: String) async -> Result<TimelineEvent, RoomProxyError> {
+    @concurrent func loadOrFetchEventDetails(for eventID: String) async -> Result<TimelineEvent, RoomProxyError> {
         loadOrFetchEventDetailsForCallsCountLock.withLock { loadOrFetchEventDetailsForUnderlyingCallsCount += 1 }
         loadOrFetchEventDetailsForReceivedEventID = eventID
         loadOrFetchEventDetailsForReceivedInvocationsLock.withLock { loadOrFetchEventDetailsForUnderlyingReceivedInvocations.append(eventID) }
@@ -5142,7 +5142,7 @@ nonisolated class JoinedRoomProxyMock: JoinedRoomProxyProtocol, @unchecked Senda
     }
     nonisolated(unsafe) var messageFilteredTimelineFocusAllowedMessageTypesPresentationClosure: ((TimelineFocus, [TimelineAllowedMessageType], TimelineKind.MediaPresentation) async -> Result<TimelineProxyProtocol, RoomProxyError>)?
 
-    func messageFilteredTimeline(focus: TimelineFocus, allowedMessageTypes: [TimelineAllowedMessageType], presentation: TimelineKind.MediaPresentation) async -> Result<TimelineProxyProtocol, RoomProxyError> {
+    @concurrent func messageFilteredTimeline(focus: TimelineFocus, allowedMessageTypes: [TimelineAllowedMessageType], presentation: TimelineKind.MediaPresentation) async -> Result<TimelineProxyProtocol, RoomProxyError> {
         messageFilteredTimelineFocusAllowedMessageTypesPresentationCallsCountLock.withLock { messageFilteredTimelineFocusAllowedMessageTypesPresentationUnderlyingCallsCount += 1 }
         messageFilteredTimelineFocusAllowedMessageTypesPresentationReceivedArguments = (focus: focus, allowedMessageTypes: allowedMessageTypes, presentation: presentation)
         messageFilteredTimelineFocusAllowedMessageTypesPresentationReceivedInvocationsLock.withLock { messageFilteredTimelineFocusAllowedMessageTypesPresentationUnderlyingReceivedInvocations.append((focus: focus, allowedMessageTypes: allowedMessageTypes, presentation: presentation)) }
@@ -5172,7 +5172,7 @@ nonisolated class JoinedRoomProxyMock: JoinedRoomProxyProtocol, @unchecked Senda
     }
     nonisolated(unsafe) var pinnedEventsTimelineClosure: (() async -> Result<TimelineProxyProtocol, RoomProxyError>)?
 
-    func pinnedEventsTimeline() async -> Result<TimelineProxyProtocol, RoomProxyError> {
+    @concurrent func pinnedEventsTimeline() async -> Result<TimelineProxyProtocol, RoomProxyError> {
         pinnedEventsTimelineCallsCountLock.withLock { pinnedEventsTimelineUnderlyingCallsCount += 1 }
         if let pinnedEventsTimelineClosure = pinnedEventsTimelineClosure {
             return await pinnedEventsTimelineClosure()
@@ -5200,7 +5200,7 @@ nonisolated class JoinedRoomProxyMock: JoinedRoomProxyProtocol, @unchecked Senda
     }
     nonisolated(unsafe) var enableEncryptionClosure: (() async -> Result<Void, RoomProxyError>)?
 
-    func enableEncryption() async -> Result<Void, RoomProxyError> {
+    @concurrent func enableEncryption() async -> Result<Void, RoomProxyError> {
         enableEncryptionCallsCountLock.withLock { enableEncryptionUnderlyingCallsCount += 1 }
         if let enableEncryptionClosure = enableEncryptionClosure {
             return await enableEncryptionClosure()
@@ -5240,7 +5240,7 @@ nonisolated class JoinedRoomProxyMock: JoinedRoomProxyProtocol, @unchecked Senda
     }
     nonisolated(unsafe) var redactClosure: ((String) async -> Result<Void, RoomProxyError>)?
 
-    func redact(_ eventID: String) async -> Result<Void, RoomProxyError> {
+    @concurrent func redact(_ eventID: String) async -> Result<Void, RoomProxyError> {
         redactCallsCountLock.withLock { redactUnderlyingCallsCount += 1 }
         redactReceivedEventID = eventID
         redactReceivedInvocationsLock.withLock { redactUnderlyingReceivedInvocations.append(eventID) }
@@ -5282,7 +5282,7 @@ nonisolated class JoinedRoomProxyMock: JoinedRoomProxyProtocol, @unchecked Senda
     }
     nonisolated(unsafe) var reportContentReasonClosure: ((String, String?) async -> Result<Void, RoomProxyError>)?
 
-    func reportContent(_ eventID: String, reason: String?) async -> Result<Void, RoomProxyError> {
+    @concurrent func reportContent(_ eventID: String, reason: String?) async -> Result<Void, RoomProxyError> {
         reportContentReasonCallsCountLock.withLock { reportContentReasonUnderlyingCallsCount += 1 }
         reportContentReasonReceivedArguments = (eventID: eventID, reason: reason)
         reportContentReasonReceivedInvocationsLock.withLock { reportContentReasonUnderlyingReceivedInvocations.append((eventID: eventID, reason: reason)) }
@@ -5324,7 +5324,7 @@ nonisolated class JoinedRoomProxyMock: JoinedRoomProxyProtocol, @unchecked Senda
     }
     nonisolated(unsafe) var reportRoomReasonClosure: ((String) async -> Result<Void, RoomProxyError>)?
 
-    func reportRoom(reason: String) async -> Result<Void, RoomProxyError> {
+    @concurrent func reportRoom(reason: String) async -> Result<Void, RoomProxyError> {
         reportRoomReasonCallsCountLock.withLock { reportRoomReasonUnderlyingCallsCount += 1 }
         reportRoomReasonReceivedReason = reason
         reportRoomReasonReceivedInvocationsLock.withLock { reportRoomReasonUnderlyingReceivedInvocations.append(reason) }
@@ -5354,7 +5354,7 @@ nonisolated class JoinedRoomProxyMock: JoinedRoomProxyProtocol, @unchecked Senda
     }
     nonisolated(unsafe) var leaveRoomClosure: (() async -> Result<Void, RoomProxyError>)?
 
-    func leaveRoom() async -> Result<Void, RoomProxyError> {
+    @concurrent func leaveRoom() async -> Result<Void, RoomProxyError> {
         leaveRoomCallsCountLock.withLock { leaveRoomUnderlyingCallsCount += 1 }
         if let leaveRoomClosure = leaveRoomClosure {
             return await leaveRoomClosure()
@@ -5375,7 +5375,7 @@ nonisolated class JoinedRoomProxyMock: JoinedRoomProxyProtocol, @unchecked Senda
     }
     nonisolated(unsafe) var updateMembersClosure: (() async -> Void)?
 
-    func updateMembers() async {
+    @concurrent func updateMembers() async {
         updateMembersCallsCountLock.withLock { updateMembersUnderlyingCallsCount += 1 }
         await updateMembersClosure?()
     }
@@ -5411,7 +5411,7 @@ nonisolated class JoinedRoomProxyMock: JoinedRoomProxyProtocol, @unchecked Senda
     }
     nonisolated(unsafe) var getMemberUserIDClosure: ((String) async -> Result<RoomMemberProxyProtocol, RoomProxyError>)?
 
-    func getMember(userID: String) async -> Result<RoomMemberProxyProtocol, RoomProxyError> {
+    @concurrent func getMember(userID: String) async -> Result<RoomMemberProxyProtocol, RoomProxyError> {
         getMemberUserIDCallsCountLock.withLock { getMemberUserIDUnderlyingCallsCount += 1 }
         getMemberUserIDReceivedUserID = userID
         getMemberUserIDReceivedInvocationsLock.withLock { getMemberUserIDUnderlyingReceivedInvocations.append(userID) }
@@ -5453,7 +5453,7 @@ nonisolated class JoinedRoomProxyMock: JoinedRoomProxyProtocol, @unchecked Senda
     }
     nonisolated(unsafe) var inviteUserIDClosure: ((String) async -> Result<Void, RoomProxyError>)?
 
-    func invite(userID: String) async -> Result<Void, RoomProxyError> {
+    @concurrent func invite(userID: String) async -> Result<Void, RoomProxyError> {
         inviteUserIDCallsCountLock.withLock { inviteUserIDUnderlyingCallsCount += 1 }
         inviteUserIDReceivedUserID = userID
         inviteUserIDReceivedInvocationsLock.withLock { inviteUserIDUnderlyingReceivedInvocations.append(userID) }
@@ -5495,7 +5495,7 @@ nonisolated class JoinedRoomProxyMock: JoinedRoomProxyProtocol, @unchecked Senda
     }
     nonisolated(unsafe) var setNameClosure: ((String) async -> Result<Void, RoomProxyError>)?
 
-    func setName(_ name: String) async -> Result<Void, RoomProxyError> {
+    @concurrent func setName(_ name: String) async -> Result<Void, RoomProxyError> {
         setNameCallsCountLock.withLock { setNameUnderlyingCallsCount += 1 }
         setNameReceivedName = name
         setNameReceivedInvocationsLock.withLock { setNameUnderlyingReceivedInvocations.append(name) }
@@ -5537,7 +5537,7 @@ nonisolated class JoinedRoomProxyMock: JoinedRoomProxyProtocol, @unchecked Senda
     }
     nonisolated(unsafe) var setTopicClosure: ((String) async -> Result<Void, RoomProxyError>)?
 
-    func setTopic(_ topic: String) async -> Result<Void, RoomProxyError> {
+    @concurrent func setTopic(_ topic: String) async -> Result<Void, RoomProxyError> {
         setTopicCallsCountLock.withLock { setTopicUnderlyingCallsCount += 1 }
         setTopicReceivedTopic = topic
         setTopicReceivedInvocationsLock.withLock { setTopicUnderlyingReceivedInvocations.append(topic) }
@@ -5567,7 +5567,7 @@ nonisolated class JoinedRoomProxyMock: JoinedRoomProxyProtocol, @unchecked Senda
     }
     nonisolated(unsafe) var removeAvatarClosure: (() async -> Result<Void, RoomProxyError>)?
 
-    func removeAvatar() async -> Result<Void, RoomProxyError> {
+    @concurrent func removeAvatar() async -> Result<Void, RoomProxyError> {
         removeAvatarCallsCountLock.withLock { removeAvatarUnderlyingCallsCount += 1 }
         if let removeAvatarClosure = removeAvatarClosure {
             return await removeAvatarClosure()
@@ -5607,7 +5607,7 @@ nonisolated class JoinedRoomProxyMock: JoinedRoomProxyProtocol, @unchecked Senda
     }
     nonisolated(unsafe) var uploadAvatarMediaClosure: ((MediaInfo) async -> Result<Void, RoomProxyError>)?
 
-    func uploadAvatar(media: MediaInfo) async -> Result<Void, RoomProxyError> {
+    @concurrent func uploadAvatar(media: MediaInfo) async -> Result<Void, RoomProxyError> {
         uploadAvatarMediaCallsCountLock.withLock { uploadAvatarMediaUnderlyingCallsCount += 1 }
         uploadAvatarMediaReceivedMedia = media
         uploadAvatarMediaReceivedInvocationsLock.withLock { uploadAvatarMediaUnderlyingReceivedInvocations.append(media) }
@@ -5649,7 +5649,7 @@ nonisolated class JoinedRoomProxyMock: JoinedRoomProxyProtocol, @unchecked Senda
     }
     nonisolated(unsafe) var markAsReadReceiptTypeClosure: ((ReceiptType) async -> Result<Void, RoomProxyError>)?
 
-    func markAsRead(receiptType: ReceiptType) async -> Result<Void, RoomProxyError> {
+    @concurrent func markAsRead(receiptType: ReceiptType) async -> Result<Void, RoomProxyError> {
         markAsReadReceiptTypeCallsCountLock.withLock { markAsReadReceiptTypeUnderlyingCallsCount += 1 }
         markAsReadReceiptTypeReceivedReceiptType = receiptType
         markAsReadReceiptTypeReceivedInvocationsLock.withLock { markAsReadReceiptTypeUnderlyingReceivedInvocations.append(receiptType) }
@@ -5691,7 +5691,7 @@ nonisolated class JoinedRoomProxyMock: JoinedRoomProxyProtocol, @unchecked Senda
     }
     nonisolated(unsafe) var editEventIDNewContentClosure: ((String, RoomMessageEventContentWithoutRelation) async -> Result<Void, RoomProxyError>)?
 
-    func edit(eventID: String, newContent: RoomMessageEventContentWithoutRelation) async -> Result<Void, RoomProxyError> {
+    @concurrent func edit(eventID: String, newContent: RoomMessageEventContentWithoutRelation) async -> Result<Void, RoomProxyError> {
         editEventIDNewContentCallsCountLock.withLock { editEventIDNewContentUnderlyingCallsCount += 1 }
         editEventIDNewContentReceivedArguments = (eventID: eventID, newContent: newContent)
         editEventIDNewContentReceivedInvocationsLock.withLock { editEventIDNewContentUnderlyingReceivedInvocations.append((eventID: eventID, newContent: newContent)) }
@@ -5734,7 +5734,7 @@ nonisolated class JoinedRoomProxyMock: JoinedRoomProxyProtocol, @unchecked Senda
     nonisolated(unsafe) var sendTypingNotificationIsTypingClosure: ((Bool) async -> Result<Void, RoomProxyError>)?
 
     @discardableResult
-    func sendTypingNotification(isTyping: Bool) async -> Result<Void, RoomProxyError> {
+    @concurrent func sendTypingNotification(isTyping: Bool) async -> Result<Void, RoomProxyError> {
         sendTypingNotificationIsTypingCallsCountLock.withLock { sendTypingNotificationIsTypingUnderlyingCallsCount += 1 }
         sendTypingNotificationIsTypingReceivedIsTyping = isTyping
         sendTypingNotificationIsTypingReceivedInvocationsLock.withLock { sendTypingNotificationIsTypingUnderlyingReceivedInvocations.append(isTyping) }
@@ -5776,7 +5776,7 @@ nonisolated class JoinedRoomProxyMock: JoinedRoomProxyProtocol, @unchecked Senda
     }
     nonisolated(unsafe) var ignoreDeviceTrustAndResendDevicesSendHandleClosure: (([String: [String]], SendHandleProxy) async -> Result<Void, RoomProxyError>)?
 
-    func ignoreDeviceTrustAndResend(devices: [String: [String]], sendHandle: SendHandleProxy) async -> Result<Void, RoomProxyError> {
+    @concurrent func ignoreDeviceTrustAndResend(devices: [String: [String]], sendHandle: SendHandleProxy) async -> Result<Void, RoomProxyError> {
         ignoreDeviceTrustAndResendDevicesSendHandleCallsCountLock.withLock { ignoreDeviceTrustAndResendDevicesSendHandleUnderlyingCallsCount += 1 }
         ignoreDeviceTrustAndResendDevicesSendHandleReceivedArguments = (devices: devices, sendHandle: sendHandle)
         ignoreDeviceTrustAndResendDevicesSendHandleReceivedInvocationsLock.withLock { ignoreDeviceTrustAndResendDevicesSendHandleUnderlyingReceivedInvocations.append((devices: devices, sendHandle: sendHandle)) }
@@ -5818,7 +5818,7 @@ nonisolated class JoinedRoomProxyMock: JoinedRoomProxyProtocol, @unchecked Senda
     }
     nonisolated(unsafe) var withdrawVerificationAndResendUserIDsSendHandleClosure: (([String], SendHandleProxy) async -> Result<Void, RoomProxyError>)?
 
-    func withdrawVerificationAndResend(userIDs: [String], sendHandle: SendHandleProxy) async -> Result<Void, RoomProxyError> {
+    @concurrent func withdrawVerificationAndResend(userIDs: [String], sendHandle: SendHandleProxy) async -> Result<Void, RoomProxyError> {
         withdrawVerificationAndResendUserIDsSendHandleCallsCountLock.withLock { withdrawVerificationAndResendUserIDsSendHandleUnderlyingCallsCount += 1 }
         withdrawVerificationAndResendUserIDsSendHandleReceivedArguments = (userIDs: userIDs, sendHandle: sendHandle)
         withdrawVerificationAndResendUserIDsSendHandleReceivedInvocationsLock.withLock { withdrawVerificationAndResendUserIDsSendHandleUnderlyingReceivedInvocations.append((userIDs: userIDs, sendHandle: sendHandle)) }
@@ -5860,7 +5860,7 @@ nonisolated class JoinedRoomProxyMock: JoinedRoomProxyProtocol, @unchecked Senda
     }
     nonisolated(unsafe) var updateJoinRuleClosure: ((JoinRule) async -> Result<Void, RoomProxyError>)?
 
-    func updateJoinRule(_ rule: JoinRule) async -> Result<Void, RoomProxyError> {
+    @concurrent func updateJoinRule(_ rule: JoinRule) async -> Result<Void, RoomProxyError> {
         updateJoinRuleCallsCountLock.withLock { updateJoinRuleUnderlyingCallsCount += 1 }
         updateJoinRuleReceivedRule = rule
         updateJoinRuleReceivedInvocationsLock.withLock { updateJoinRuleUnderlyingReceivedInvocations.append(rule) }
@@ -5902,7 +5902,7 @@ nonisolated class JoinedRoomProxyMock: JoinedRoomProxyProtocol, @unchecked Senda
     }
     nonisolated(unsafe) var updateHistoryVisibilityClosure: ((RoomHistoryVisibility) async -> Result<Void, RoomProxyError>)?
 
-    func updateHistoryVisibility(_ visibility: RoomHistoryVisibility) async -> Result<Void, RoomProxyError> {
+    @concurrent func updateHistoryVisibility(_ visibility: RoomHistoryVisibility) async -> Result<Void, RoomProxyError> {
         updateHistoryVisibilityCallsCountLock.withLock { updateHistoryVisibilityUnderlyingCallsCount += 1 }
         updateHistoryVisibilityReceivedVisibility = visibility
         updateHistoryVisibilityReceivedInvocationsLock.withLock { updateHistoryVisibilityUnderlyingReceivedInvocations.append(visibility) }
@@ -5932,7 +5932,7 @@ nonisolated class JoinedRoomProxyMock: JoinedRoomProxyProtocol, @unchecked Senda
     }
     nonisolated(unsafe) var isVisibleInRoomDirectoryClosure: (() async -> Result<Bool, RoomProxyError>)?
 
-    func isVisibleInRoomDirectory() async -> Result<Bool, RoomProxyError> {
+    @concurrent func isVisibleInRoomDirectory() async -> Result<Bool, RoomProxyError> {
         isVisibleInRoomDirectoryCallsCountLock.withLock { isVisibleInRoomDirectoryUnderlyingCallsCount += 1 }
         if let isVisibleInRoomDirectoryClosure = isVisibleInRoomDirectoryClosure {
             return await isVisibleInRoomDirectoryClosure()
@@ -5972,7 +5972,7 @@ nonisolated class JoinedRoomProxyMock: JoinedRoomProxyProtocol, @unchecked Senda
     }
     nonisolated(unsafe) var updateRoomDirectoryVisibilityClosure: ((RoomVisibility) async -> Result<Void, RoomProxyError>)?
 
-    func updateRoomDirectoryVisibility(_ visibility: RoomVisibility) async -> Result<Void, RoomProxyError> {
+    @concurrent func updateRoomDirectoryVisibility(_ visibility: RoomVisibility) async -> Result<Void, RoomProxyError> {
         updateRoomDirectoryVisibilityCallsCountLock.withLock { updateRoomDirectoryVisibilityUnderlyingCallsCount += 1 }
         updateRoomDirectoryVisibilityReceivedVisibility = visibility
         updateRoomDirectoryVisibilityReceivedInvocationsLock.withLock { updateRoomDirectoryVisibilityUnderlyingReceivedInvocations.append(visibility) }
@@ -6014,7 +6014,7 @@ nonisolated class JoinedRoomProxyMock: JoinedRoomProxyProtocol, @unchecked Senda
     }
     nonisolated(unsafe) var updateCanonicalAliasAltAliasesClosure: ((String?, [String]) async -> Result<Void, RoomProxyError>)?
 
-    func updateCanonicalAlias(_ alias: String?, altAliases: [String]) async -> Result<Void, RoomProxyError> {
+    @concurrent func updateCanonicalAlias(_ alias: String?, altAliases: [String]) async -> Result<Void, RoomProxyError> {
         updateCanonicalAliasAltAliasesCallsCountLock.withLock { updateCanonicalAliasAltAliasesUnderlyingCallsCount += 1 }
         updateCanonicalAliasAltAliasesReceivedArguments = (alias: alias, altAliases: altAliases)
         updateCanonicalAliasAltAliasesReceivedInvocationsLock.withLock { updateCanonicalAliasAltAliasesUnderlyingReceivedInvocations.append((alias: alias, altAliases: altAliases)) }
@@ -6056,7 +6056,7 @@ nonisolated class JoinedRoomProxyMock: JoinedRoomProxyProtocol, @unchecked Senda
     }
     nonisolated(unsafe) var publishRoomAliasInRoomDirectoryClosure: ((String) async -> Result<Bool, RoomProxyError>)?
 
-    func publishRoomAliasInRoomDirectory(_ alias: String) async -> Result<Bool, RoomProxyError> {
+    @concurrent func publishRoomAliasInRoomDirectory(_ alias: String) async -> Result<Bool, RoomProxyError> {
         publishRoomAliasInRoomDirectoryCallsCountLock.withLock { publishRoomAliasInRoomDirectoryUnderlyingCallsCount += 1 }
         publishRoomAliasInRoomDirectoryReceivedAlias = alias
         publishRoomAliasInRoomDirectoryReceivedInvocationsLock.withLock { publishRoomAliasInRoomDirectoryUnderlyingReceivedInvocations.append(alias) }
@@ -6098,7 +6098,7 @@ nonisolated class JoinedRoomProxyMock: JoinedRoomProxyProtocol, @unchecked Senda
     }
     nonisolated(unsafe) var removeRoomAliasFromRoomDirectoryClosure: ((String) async -> Result<Bool, RoomProxyError>)?
 
-    func removeRoomAliasFromRoomDirectory(_ alias: String) async -> Result<Bool, RoomProxyError> {
+    @concurrent func removeRoomAliasFromRoomDirectory(_ alias: String) async -> Result<Bool, RoomProxyError> {
         removeRoomAliasFromRoomDirectoryCallsCountLock.withLock { removeRoomAliasFromRoomDirectoryUnderlyingCallsCount += 1 }
         removeRoomAliasFromRoomDirectoryReceivedAlias = alias
         removeRoomAliasFromRoomDirectoryReceivedInvocationsLock.withLock { removeRoomAliasFromRoomDirectoryUnderlyingReceivedInvocations.append(alias) }
@@ -6140,7 +6140,7 @@ nonisolated class JoinedRoomProxyMock: JoinedRoomProxyProtocol, @unchecked Senda
     }
     nonisolated(unsafe) var flagAsUnreadClosure: ((Bool) async -> Result<Void, RoomProxyError>)?
 
-    func flagAsUnread(_ isUnread: Bool) async -> Result<Void, RoomProxyError> {
+    @concurrent func flagAsUnread(_ isUnread: Bool) async -> Result<Void, RoomProxyError> {
         flagAsUnreadCallsCountLock.withLock { flagAsUnreadUnderlyingCallsCount += 1 }
         flagAsUnreadReceivedIsUnread = isUnread
         flagAsUnreadReceivedInvocationsLock.withLock { flagAsUnreadUnderlyingReceivedInvocations.append(isUnread) }
@@ -6182,7 +6182,7 @@ nonisolated class JoinedRoomProxyMock: JoinedRoomProxyProtocol, @unchecked Senda
     }
     nonisolated(unsafe) var flagAsFavouriteClosure: ((Bool) async -> Result<Void, RoomProxyError>)?
 
-    func flagAsFavourite(_ isFavourite: Bool) async -> Result<Void, RoomProxyError> {
+    @concurrent func flagAsFavourite(_ isFavourite: Bool) async -> Result<Void, RoomProxyError> {
         flagAsFavouriteCallsCountLock.withLock { flagAsFavouriteUnderlyingCallsCount += 1 }
         flagAsFavouriteReceivedIsFavourite = isFavourite
         flagAsFavouriteReceivedInvocationsLock.withLock { flagAsFavouriteUnderlyingReceivedInvocations.append(isFavourite) }
@@ -6212,7 +6212,7 @@ nonisolated class JoinedRoomProxyMock: JoinedRoomProxyProtocol, @unchecked Senda
     }
     nonisolated(unsafe) var powerLevelsClosure: (() async -> Result<RoomPowerLevelsProxyProtocol?, RoomProxyError>)?
 
-    func powerLevels() async -> Result<RoomPowerLevelsProxyProtocol?, RoomProxyError> {
+    @concurrent func powerLevels() async -> Result<RoomPowerLevelsProxyProtocol?, RoomProxyError> {
         powerLevelsCallsCountLock.withLock { powerLevelsUnderlyingCallsCount += 1 }
         if let powerLevelsClosure = powerLevelsClosure {
             return await powerLevelsClosure()
@@ -6252,7 +6252,7 @@ nonisolated class JoinedRoomProxyMock: JoinedRoomProxyProtocol, @unchecked Senda
     }
     nonisolated(unsafe) var applyPowerLevelChangesClosure: ((RoomPowerLevelChanges) async -> Result<Void, RoomProxyError>)?
 
-    func applyPowerLevelChanges(_ changes: RoomPowerLevelChanges) async -> Result<Void, RoomProxyError> {
+    @concurrent func applyPowerLevelChanges(_ changes: RoomPowerLevelChanges) async -> Result<Void, RoomProxyError> {
         applyPowerLevelChangesCallsCountLock.withLock { applyPowerLevelChangesUnderlyingCallsCount += 1 }
         applyPowerLevelChangesReceivedChanges = changes
         applyPowerLevelChangesReceivedInvocationsLock.withLock { applyPowerLevelChangesUnderlyingReceivedInvocations.append(changes) }
@@ -6282,7 +6282,7 @@ nonisolated class JoinedRoomProxyMock: JoinedRoomProxyProtocol, @unchecked Senda
     }
     nonisolated(unsafe) var resetPowerLevelsClosure: (() async -> Result<Void, RoomProxyError>)?
 
-    func resetPowerLevels() async -> Result<Void, RoomProxyError> {
+    @concurrent func resetPowerLevels() async -> Result<Void, RoomProxyError> {
         resetPowerLevelsCallsCountLock.withLock { resetPowerLevelsUnderlyingCallsCount += 1 }
         if let resetPowerLevelsClosure = resetPowerLevelsClosure {
             return await resetPowerLevelsClosure()
@@ -6322,7 +6322,7 @@ nonisolated class JoinedRoomProxyMock: JoinedRoomProxyProtocol, @unchecked Senda
     }
     nonisolated(unsafe) var suggestedRoleForClosure: ((String) async -> Result<RoomMemberRole, RoomProxyError>)?
 
-    func suggestedRole(for userID: String) async -> Result<RoomMemberRole, RoomProxyError> {
+    @concurrent func suggestedRole(for userID: String) async -> Result<RoomMemberRole, RoomProxyError> {
         suggestedRoleForCallsCountLock.withLock { suggestedRoleForUnderlyingCallsCount += 1 }
         suggestedRoleForReceivedUserID = userID
         suggestedRoleForReceivedInvocationsLock.withLock { suggestedRoleForUnderlyingReceivedInvocations.append(userID) }
@@ -6364,7 +6364,7 @@ nonisolated class JoinedRoomProxyMock: JoinedRoomProxyProtocol, @unchecked Senda
     }
     nonisolated(unsafe) var updatePowerLevelsForUsersClosure: (([(userID: String, powerLevel: Int64)]) async -> Result<Void, RoomProxyError>)?
 
-    func updatePowerLevelsForUsers(_ updates: [(userID: String, powerLevel: Int64)]) async -> Result<Void, RoomProxyError> {
+    @concurrent func updatePowerLevelsForUsers(_ updates: [(userID: String, powerLevel: Int64)]) async -> Result<Void, RoomProxyError> {
         updatePowerLevelsForUsersCallsCountLock.withLock { updatePowerLevelsForUsersUnderlyingCallsCount += 1 }
         updatePowerLevelsForUsersReceivedUpdates = updates
         updatePowerLevelsForUsersReceivedInvocationsLock.withLock { updatePowerLevelsForUsersUnderlyingReceivedInvocations.append(updates) }
@@ -6406,7 +6406,7 @@ nonisolated class JoinedRoomProxyMock: JoinedRoomProxyProtocol, @unchecked Senda
     }
     nonisolated(unsafe) var kickUserReasonClosure: ((String, String?) async -> Result<Void, RoomProxyError>)?
 
-    func kickUser(_ userID: String, reason: String?) async -> Result<Void, RoomProxyError> {
+    @concurrent func kickUser(_ userID: String, reason: String?) async -> Result<Void, RoomProxyError> {
         kickUserReasonCallsCountLock.withLock { kickUserReasonUnderlyingCallsCount += 1 }
         kickUserReasonReceivedArguments = (userID: userID, reason: reason)
         kickUserReasonReceivedInvocationsLock.withLock { kickUserReasonUnderlyingReceivedInvocations.append((userID: userID, reason: reason)) }
@@ -6448,7 +6448,7 @@ nonisolated class JoinedRoomProxyMock: JoinedRoomProxyProtocol, @unchecked Senda
     }
     nonisolated(unsafe) var banUserReasonClosure: ((String, String?) async -> Result<Void, RoomProxyError>)?
 
-    func banUser(_ userID: String, reason: String?) async -> Result<Void, RoomProxyError> {
+    @concurrent func banUser(_ userID: String, reason: String?) async -> Result<Void, RoomProxyError> {
         banUserReasonCallsCountLock.withLock { banUserReasonUnderlyingCallsCount += 1 }
         banUserReasonReceivedArguments = (userID: userID, reason: reason)
         banUserReasonReceivedInvocationsLock.withLock { banUserReasonUnderlyingReceivedInvocations.append((userID: userID, reason: reason)) }
@@ -6490,7 +6490,7 @@ nonisolated class JoinedRoomProxyMock: JoinedRoomProxyProtocol, @unchecked Senda
     }
     nonisolated(unsafe) var unbanUserClosure: ((String) async -> Result<Void, RoomProxyError>)?
 
-    func unbanUser(_ userID: String) async -> Result<Void, RoomProxyError> {
+    @concurrent func unbanUser(_ userID: String) async -> Result<Void, RoomProxyError> {
         unbanUserCallsCountLock.withLock { unbanUserUnderlyingCallsCount += 1 }
         unbanUserReceivedUserID = userID
         unbanUserReceivedInvocationsLock.withLock { unbanUserUnderlyingReceivedInvocations.append(userID) }
@@ -6574,7 +6574,7 @@ nonisolated class JoinedRoomProxyMock: JoinedRoomProxyProtocol, @unchecked Senda
     }
     nonisolated(unsafe) var declineCallNotificationIDClosure: ((String) async -> Result<Void, RoomProxyError>)?
 
-    func declineCall(notificationID: String) async -> Result<Void, RoomProxyError> {
+    @concurrent func declineCall(notificationID: String) async -> Result<Void, RoomProxyError> {
         declineCallNotificationIDCallsCountLock.withLock { declineCallNotificationIDUnderlyingCallsCount += 1 }
         declineCallNotificationIDReceivedNotificationID = notificationID
         declineCallNotificationIDReceivedInvocationsLock.withLock { declineCallNotificationIDUnderlyingReceivedInvocations.append(notificationID) }
@@ -6646,7 +6646,7 @@ nonisolated class JoinedRoomProxyMock: JoinedRoomProxyProtocol, @unchecked Senda
     }
     nonisolated(unsafe) var matrixToPermalinkClosure: (() async -> Result<URL, RoomProxyError>)?
 
-    func matrixToPermalink() async -> Result<URL, RoomProxyError> {
+    @concurrent func matrixToPermalink() async -> Result<URL, RoomProxyError> {
         matrixToPermalinkCallsCountLock.withLock { matrixToPermalinkUnderlyingCallsCount += 1 }
         if let matrixToPermalinkClosure = matrixToPermalinkClosure {
             return await matrixToPermalinkClosure()
@@ -6686,7 +6686,7 @@ nonisolated class JoinedRoomProxyMock: JoinedRoomProxyProtocol, @unchecked Senda
     }
     nonisolated(unsafe) var matrixToEventPermalinkClosure: ((String) async -> Result<URL, RoomProxyError>)?
 
-    func matrixToEventPermalink(_ eventID: String) async -> Result<URL, RoomProxyError> {
+    @concurrent func matrixToEventPermalink(_ eventID: String) async -> Result<URL, RoomProxyError> {
         matrixToEventPermalinkCallsCountLock.withLock { matrixToEventPermalinkUnderlyingCallsCount += 1 }
         matrixToEventPermalinkReceivedEventID = eventID
         matrixToEventPermalinkReceivedInvocationsLock.withLock { matrixToEventPermalinkUnderlyingReceivedInvocations.append(eventID) }
@@ -6728,7 +6728,7 @@ nonisolated class JoinedRoomProxyMock: JoinedRoomProxyProtocol, @unchecked Senda
     }
     nonisolated(unsafe) var saveDraftThreadRootEventIDClosure: ((ComposerDraft, String?) async -> Result<Void, RoomProxyError>)?
 
-    func saveDraft(_ draft: ComposerDraft, threadRootEventID: String?) async -> Result<Void, RoomProxyError> {
+    @concurrent func saveDraft(_ draft: ComposerDraft, threadRootEventID: String?) async -> Result<Void, RoomProxyError> {
         saveDraftThreadRootEventIDCallsCountLock.withLock { saveDraftThreadRootEventIDUnderlyingCallsCount += 1 }
         saveDraftThreadRootEventIDReceivedArguments = (draft: draft, threadRootEventID: threadRootEventID)
         saveDraftThreadRootEventIDReceivedInvocationsLock.withLock { saveDraftThreadRootEventIDUnderlyingReceivedInvocations.append((draft: draft, threadRootEventID: threadRootEventID)) }
@@ -6770,7 +6770,7 @@ nonisolated class JoinedRoomProxyMock: JoinedRoomProxyProtocol, @unchecked Senda
     }
     nonisolated(unsafe) var loadDraftThreadRootEventIDClosure: ((String?) async -> Result<ComposerDraft?, RoomProxyError>)?
 
-    func loadDraft(threadRootEventID: String?) async -> Result<ComposerDraft?, RoomProxyError> {
+    @concurrent func loadDraft(threadRootEventID: String?) async -> Result<ComposerDraft?, RoomProxyError> {
         loadDraftThreadRootEventIDCallsCountLock.withLock { loadDraftThreadRootEventIDUnderlyingCallsCount += 1 }
         loadDraftThreadRootEventIDReceivedThreadRootEventID = threadRootEventID
         loadDraftThreadRootEventIDReceivedInvocationsLock.withLock { loadDraftThreadRootEventIDUnderlyingReceivedInvocations.append(threadRootEventID) }
@@ -6812,7 +6812,7 @@ nonisolated class JoinedRoomProxyMock: JoinedRoomProxyProtocol, @unchecked Senda
     }
     nonisolated(unsafe) var clearDraftThreadRootEventIDClosure: ((String?) async -> Result<Void, RoomProxyError>)?
 
-    func clearDraft(threadRootEventID: String?) async -> Result<Void, RoomProxyError> {
+    @concurrent func clearDraft(threadRootEventID: String?) async -> Result<Void, RoomProxyError> {
         clearDraftThreadRootEventIDCallsCountLock.withLock { clearDraftThreadRootEventIDUnderlyingCallsCount += 1 }
         clearDraftThreadRootEventIDReceivedThreadRootEventID = threadRootEventID
         clearDraftThreadRootEventIDReceivedInvocationsLock.withLock { clearDraftThreadRootEventIDUnderlyingReceivedInvocations.append(threadRootEventID) }
@@ -6842,7 +6842,7 @@ nonisolated class JoinedRoomProxyMock: JoinedRoomProxyProtocol, @unchecked Senda
     }
     nonisolated(unsafe) var makeLiveLocationServiceClosure: (() async -> RoomLiveLocationServiceProtocol)?
 
-    func makeLiveLocationService() async -> RoomLiveLocationServiceProtocol {
+    @concurrent func makeLiveLocationService() async -> RoomLiveLocationServiceProtocol {
         makeLiveLocationServiceCallsCountLock.withLock { makeLiveLocationServiceUnderlyingCallsCount += 1 }
         if let makeLiveLocationServiceClosure = makeLiveLocationServiceClosure {
             return await makeLiveLocationServiceClosure()
@@ -6882,7 +6882,7 @@ nonisolated class JoinedRoomProxyMock: JoinedRoomProxyProtocol, @unchecked Senda
     }
     nonisolated(unsafe) var startLiveLocationShareDurationClosure: ((Duration) async -> Result<String, RoomProxyError>)?
 
-    func startLiveLocationShare(duration: Duration) async -> Result<String, RoomProxyError> {
+    @concurrent func startLiveLocationShare(duration: Duration) async -> Result<String, RoomProxyError> {
         startLiveLocationShareDurationCallsCountLock.withLock { startLiveLocationShareDurationUnderlyingCallsCount += 1 }
         startLiveLocationShareDurationReceivedDuration = duration
         startLiveLocationShareDurationReceivedInvocationsLock.withLock { startLiveLocationShareDurationUnderlyingReceivedInvocations.append(duration) }
@@ -6924,7 +6924,7 @@ nonisolated class JoinedRoomProxyMock: JoinedRoomProxyProtocol, @unchecked Senda
     }
     nonisolated(unsafe) var sendLiveLocationGeoURIClosure: ((GeoURI) async -> Result<Void, RoomProxyError>)?
 
-    func sendLiveLocation(geoURI: GeoURI) async -> Result<Void, RoomProxyError> {
+    @concurrent func sendLiveLocation(geoURI: GeoURI) async -> Result<Void, RoomProxyError> {
         sendLiveLocationGeoURICallsCountLock.withLock { sendLiveLocationGeoURIUnderlyingCallsCount += 1 }
         sendLiveLocationGeoURIReceivedGeoURI = geoURI
         sendLiveLocationGeoURIReceivedInvocationsLock.withLock { sendLiveLocationGeoURIUnderlyingReceivedInvocations.append(geoURI) }
@@ -6954,7 +6954,7 @@ nonisolated class JoinedRoomProxyMock: JoinedRoomProxyProtocol, @unchecked Senda
     }
     nonisolated(unsafe) var stopLiveLocationShareClosure: (() async -> Result<Void, RoomProxyError>)?
 
-    func stopLiveLocationShare() async -> Result<Void, RoomProxyError> {
+    @concurrent func stopLiveLocationShare() async -> Result<Void, RoomProxyError> {
         stopLiveLocationShareCallsCountLock.withLock { stopLiveLocationShareUnderlyingCallsCount += 1 }
         if let stopLiveLocationShareClosure = stopLiveLocationShareClosure {
             return await stopLiveLocationShareClosure()
@@ -7334,7 +7334,7 @@ nonisolated class KnockRequestProxyMock: KnockRequestProxyProtocol, @unchecked S
     }
     nonisolated(unsafe) var acceptClosure: (() async -> Result<Void, KnockRequestProxyError>)?
 
-    func accept() async -> Result<Void, KnockRequestProxyError> {
+    @concurrent func accept() async -> Result<Void, KnockRequestProxyError> {
         acceptCallsCountLock.withLock { acceptUnderlyingCallsCount += 1 }
         if let acceptClosure = acceptClosure {
             return await acceptClosure()
@@ -7362,7 +7362,7 @@ nonisolated class KnockRequestProxyMock: KnockRequestProxyProtocol, @unchecked S
     }
     nonisolated(unsafe) var declineClosure: (() async -> Result<Void, KnockRequestProxyError>)?
 
-    func decline() async -> Result<Void, KnockRequestProxyError> {
+    @concurrent func decline() async -> Result<Void, KnockRequestProxyError> {
         declineCallsCountLock.withLock { declineUnderlyingCallsCount += 1 }
         if let declineClosure = declineClosure {
             return await declineClosure()
@@ -7390,7 +7390,7 @@ nonisolated class KnockRequestProxyMock: KnockRequestProxyProtocol, @unchecked S
     }
     nonisolated(unsafe) var banClosure: (() async -> Result<Void, KnockRequestProxyError>)?
 
-    func ban() async -> Result<Void, KnockRequestProxyError> {
+    @concurrent func ban() async -> Result<Void, KnockRequestProxyError> {
         banCallsCountLock.withLock { banUnderlyingCallsCount += 1 }
         if let banClosure = banClosure {
             return await banClosure()
@@ -7418,7 +7418,7 @@ nonisolated class KnockRequestProxyMock: KnockRequestProxyProtocol, @unchecked S
     }
     nonisolated(unsafe) var markAsSeenClosure: (() async -> Result<Void, KnockRequestProxyError>)?
 
-    func markAsSeen() async -> Result<Void, KnockRequestProxyError> {
+    @concurrent func markAsSeen() async -> Result<Void, KnockRequestProxyError> {
         markAsSeenCallsCountLock.withLock { markAsSeenUnderlyingCallsCount += 1 }
         if let markAsSeenClosure = markAsSeenClosure {
             return await markAsSeenClosure()
@@ -7464,7 +7464,7 @@ nonisolated class KnockedRoomProxyMock: KnockedRoomProxyProtocol, @unchecked Sen
     }
     nonisolated(unsafe) var cancelKnockClosure: (() async -> Result<Void, RoomProxyError>)?
 
-    func cancelKnock() async -> Result<Void, RoomProxyError> {
+    @concurrent func cancelKnock() async -> Result<Void, RoomProxyError> {
         cancelKnockCallsCountLock.withLock { cancelKnockUnderlyingCallsCount += 1 }
         if let cancelKnockClosure = cancelKnockClosure {
             return await cancelKnockClosure()
@@ -7614,7 +7614,7 @@ nonisolated class LiveLocationManagerMock: LiveLocationManagerProtocol, @uncheck
     }
     nonisolated(unsafe) var startLiveLocationRoomIDDurationClosure: ((String, Duration) async -> Result<Void, LiveLocationManagerError>)?
 
-    func startLiveLocation(roomID: String, duration: Duration) async -> Result<Void, LiveLocationManagerError> {
+    @concurrent func startLiveLocation(roomID: String, duration: Duration) async -> Result<Void, LiveLocationManagerError> {
         startLiveLocationRoomIDDurationCallsCountLock.withLock { startLiveLocationRoomIDDurationUnderlyingCallsCount += 1 }
         startLiveLocationRoomIDDurationReceivedArguments = (roomID: roomID, duration: duration)
         startLiveLocationRoomIDDurationReceivedInvocationsLock.withLock { startLiveLocationRoomIDDurationUnderlyingReceivedInvocations.append((roomID: roomID, duration: duration)) }
@@ -7649,7 +7649,7 @@ nonisolated class LiveLocationManagerMock: LiveLocationManagerProtocol, @uncheck
     }
     nonisolated(unsafe) var stopLiveLocationRoomIDClosure: ((String) async -> Void)?
 
-    func stopLiveLocation(roomID: String) async {
+    @concurrent func stopLiveLocation(roomID: String) async {
         stopLiveLocationRoomIDCallsCountLock.withLock { stopLiveLocationRoomIDUnderlyingCallsCount += 1 }
         stopLiveLocationRoomIDReceivedRoomID = roomID
         stopLiveLocationRoomIDReceivedInvocationsLock.withLock { stopLiveLocationRoomIDUnderlyingReceivedInvocations.append(roomID) }
@@ -7691,7 +7691,7 @@ nonisolated class MediaLoaderMock: MediaLoaderProtocol, @unchecked Sendable {
     }
     nonisolated(unsafe) var loadMediaContentForSourceClosure: ((MediaSourceProxy) async throws -> Data)?
 
-    func loadMediaContentForSource(_ source: MediaSourceProxy) async throws -> Data {
+    @concurrent func loadMediaContentForSource(_ source: MediaSourceProxy) async throws -> Data {
         if let error = loadMediaContentForSourceThrowableError {
             throw error
         }
@@ -7737,7 +7737,7 @@ nonisolated class MediaLoaderMock: MediaLoaderProtocol, @unchecked Sendable {
     }
     nonisolated(unsafe) var loadMediaThumbnailForSourceWidthHeightClosure: ((MediaSourceProxy, UInt, UInt) async throws -> Data)?
 
-    func loadMediaThumbnailForSource(_ source: MediaSourceProxy, width: UInt, height: UInt) async throws -> Data {
+    @concurrent func loadMediaThumbnailForSource(_ source: MediaSourceProxy, width: UInt, height: UInt) async throws -> Data {
         if let error = loadMediaThumbnailForSourceWidthHeightThrowableError {
             throw error
         }
@@ -7783,7 +7783,7 @@ nonisolated class MediaLoaderMock: MediaLoaderProtocol, @unchecked Sendable {
     }
     nonisolated(unsafe) var loadMediaFileForSourceFilenameClosure: ((MediaSourceProxy, String?) async throws -> MediaFileHandleProxy)?
 
-    func loadMediaFileForSource(_ source: MediaSourceProxy, filename: String?) async throws -> MediaFileHandleProxy {
+    @concurrent func loadMediaFileForSource(_ source: MediaSourceProxy, filename: String?) async throws -> MediaFileHandleProxy {
         if let error = loadMediaFileForSourceFilenameThrowableError {
             throw error
         }
@@ -7933,7 +7933,7 @@ nonisolated class MediaPlayerProviderMock: MediaPlayerProviderProtocol, @uncheck
     }
     nonisolated(unsafe) var detachAllStatesExceptClosure: ((AudioPlayerState?) async -> Void)?
 
-    func detachAllStates(except exception: AudioPlayerState?) async {
+    @concurrent func detachAllStates(except exception: AudioPlayerState?) async {
         detachAllStatesExceptCallsCountLock.withLock { detachAllStatesExceptUnderlyingCallsCount += 1 }
         detachAllStatesExceptReceivedException = exception
         detachAllStatesExceptReceivedInvocationsLock.withLock { detachAllStatesExceptUnderlyingReceivedInvocations.append(exception) }
@@ -8016,7 +8016,7 @@ nonisolated class MediaProviderMock: MediaProviderProtocol, @unchecked Sendable 
     }
     nonisolated(unsafe) var loadImageFromSourceSizeClosure: ((MediaSourceProxy, CGSize?) async -> Result<UIImage, MediaProviderError>)?
 
-    func loadImageFromSource(_ source: MediaSourceProxy, size: CGSize?) async -> Result<UIImage, MediaProviderError> {
+    @concurrent func loadImageFromSource(_ source: MediaSourceProxy, size: CGSize?) async -> Result<UIImage, MediaProviderError> {
         loadImageFromSourceSizeCallsCountLock.withLock { loadImageFromSourceSizeUnderlyingCallsCount += 1 }
         loadImageFromSourceSizeReceivedArguments = (source: source, size: size)
         loadImageFromSourceSizeReceivedInvocationsLock.withLock { loadImageFromSourceSizeUnderlyingReceivedInvocations.append((source: source, size: size)) }
@@ -8058,7 +8058,7 @@ nonisolated class MediaProviderMock: MediaProviderProtocol, @unchecked Sendable 
     }
     nonisolated(unsafe) var loadImageDataFromSourceClosure: ((MediaSourceProxy) async -> Result<Data, MediaProviderError>)?
 
-    func loadImageDataFromSource(_ source: MediaSourceProxy) async -> Result<Data, MediaProviderError> {
+    @concurrent func loadImageDataFromSource(_ source: MediaSourceProxy) async -> Result<Data, MediaProviderError> {
         loadImageDataFromSourceCallsCountLock.withLock { loadImageDataFromSourceUnderlyingCallsCount += 1 }
         loadImageDataFromSourceReceivedSource = source
         loadImageDataFromSourceReceivedInvocationsLock.withLock { loadImageDataFromSourceUnderlyingReceivedInvocations.append(source) }
@@ -8142,7 +8142,7 @@ nonisolated class MediaProviderMock: MediaProviderProtocol, @unchecked Sendable 
     }
     nonisolated(unsafe) var loadThumbnailForSourceSourceSizeClosure: ((MediaSourceProxy, CGSize) async -> Result<Data, MediaProviderError>)?
 
-    func loadThumbnailForSource(source: MediaSourceProxy, size: CGSize) async -> Result<Data, MediaProviderError> {
+    @concurrent func loadThumbnailForSource(source: MediaSourceProxy, size: CGSize) async -> Result<Data, MediaProviderError> {
         loadThumbnailForSourceSourceSizeCallsCountLock.withLock { loadThumbnailForSourceSourceSizeUnderlyingCallsCount += 1 }
         loadThumbnailForSourceSourceSizeReceivedArguments = (source: source, size: size)
         loadThumbnailForSourceSourceSizeReceivedInvocationsLock.withLock { loadThumbnailForSourceSourceSizeUnderlyingReceivedInvocations.append((source: source, size: size)) }
@@ -8184,7 +8184,7 @@ nonisolated class MediaProviderMock: MediaProviderProtocol, @unchecked Sendable 
     }
     nonisolated(unsafe) var loadFileFromSourceFilenameClosure: ((MediaSourceProxy, String?) async -> Result<MediaFileHandleProxy, MediaProviderError>)?
 
-    func loadFileFromSource(_ source: MediaSourceProxy, filename: String?) async -> Result<MediaFileHandleProxy, MediaProviderError> {
+    @concurrent func loadFileFromSource(_ source: MediaSourceProxy, filename: String?) async -> Result<MediaFileHandleProxy, MediaProviderError> {
         loadFileFromSourceFilenameCallsCountLock.withLock { loadFileFromSourceFilenameUnderlyingCallsCount += 1 }
         loadFileFromSourceFilenameReceivedArguments = (source: source, filename: filename)
         loadFileFromSourceFilenameReceivedInvocationsLock.withLock { loadFileFromSourceFilenameUnderlyingReceivedInvocations.append((source: source, filename: filename)) }
@@ -8268,7 +8268,7 @@ nonisolated class NSEUserSessionMock: NSEUserSessionProtocol, @unchecked Sendabl
     }
     nonisolated(unsafe) var notificationItemProxyRoomIDEventIDClosure: ((String, String) async -> NotificationItemProxyProtocol?)?
 
-    func notificationItemProxy(roomID: String, eventID: String) async -> NotificationItemProxyProtocol? {
+    @concurrent func notificationItemProxy(roomID: String, eventID: String) async -> NotificationItemProxyProtocol? {
         notificationItemProxyRoomIDEventIDCallsCountLock.withLock { notificationItemProxyRoomIDEventIDUnderlyingCallsCount += 1 }
         notificationItemProxyRoomIDEventIDReceivedArguments = (roomID: roomID, eventID: eventID)
         notificationItemProxyRoomIDEventIDReceivedInvocationsLock.withLock { notificationItemProxyRoomIDEventIDUnderlyingReceivedInvocations.append((roomID: roomID, eventID: eventID)) }
@@ -8444,7 +8444,7 @@ nonisolated class NotificationManagerMock: NotificationManagerProtocol, @uncheck
     }
     nonisolated(unsafe) var registerWithClosure: ((Data) async -> Bool)?
 
-    func register(with deviceToken: Data) async -> Bool {
+    @concurrent func register(with deviceToken: Data) async -> Bool {
         registerWithCallsCountLock.withLock { registerWithUnderlyingCallsCount += 1 }
         registerWithReceivedDeviceToken = deviceToken
         registerWithReceivedInvocationsLock.withLock { registerWithUnderlyingReceivedInvocations.append(deviceToken) }
@@ -8510,7 +8510,7 @@ nonisolated class NotificationManagerMock: NotificationManagerProtocol, @uncheck
     }
     nonisolated(unsafe) var showLocalNotificationWithSubtitleClosure: ((String, String?) async -> Void)?
 
-    func showLocalNotification(with title: String, subtitle: String?) async {
+    @concurrent func showLocalNotification(with title: String, subtitle: String?) async {
         showLocalNotificationWithSubtitleCallsCountLock.withLock { showLocalNotificationWithSubtitleUnderlyingCallsCount += 1 }
         showLocalNotificationWithSubtitleReceivedArguments = (title: title, subtitle: subtitle)
         showLocalNotificationWithSubtitleReceivedInvocationsLock.withLock { showLocalNotificationWithSubtitleUnderlyingReceivedInvocations.append((title: title, subtitle: subtitle)) }
@@ -8589,7 +8589,7 @@ nonisolated class NotificationManagerMock: NotificationManagerProtocol, @uncheck
     }
     nonisolated(unsafe) var removeDeliveredMessageNotificationsForClosure: ((String) async -> Void)?
 
-    func removeDeliveredMessageNotifications(for roomID: String) async {
+    @concurrent func removeDeliveredMessageNotifications(for roomID: String) async {
         removeDeliveredMessageNotificationsForCallsCountLock.withLock { removeDeliveredMessageNotificationsForUnderlyingCallsCount += 1 }
         removeDeliveredMessageNotificationsForReceivedRoomID = roomID
         removeDeliveredMessageNotificationsForReceivedInvocationsLock.withLock { removeDeliveredMessageNotificationsForUnderlyingReceivedInvocations.append(roomID) }
@@ -8620,7 +8620,7 @@ nonisolated class NotificationManagerMock: NotificationManagerProtocol, @uncheck
     }
     nonisolated(unsafe) var removeDeliveredNotificationsForFullyReadRoomsClosure: (([RoomSummary]) async -> Void)?
 
-    func removeDeliveredNotificationsForFullyReadRooms(_ rooms: [RoomSummary]) async {
+    @concurrent func removeDeliveredNotificationsForFullyReadRooms(_ rooms: [RoomSummary]) async {
         removeDeliveredNotificationsForFullyReadRoomsCallsCountLock.withLock { removeDeliveredNotificationsForFullyReadRoomsUnderlyingCallsCount += 1 }
         removeDeliveredNotificationsForFullyReadRoomsReceivedRooms = rooms
         removeDeliveredNotificationsForFullyReadRoomsReceivedInvocationsLock.withLock { removeDeliveredNotificationsForFullyReadRoomsUnderlyingReceivedInvocations.append(rooms) }
@@ -8667,7 +8667,7 @@ nonisolated class NotificationSettingsProxyMock: NotificationSettingsProxyProtoc
     }
     nonisolated(unsafe) var getNotificationSettingsRoomIdIsEncryptedIsOneToOneClosure: ((String, Bool, Bool) async throws -> RoomNotificationSettingsProxyProtocol)?
 
-    func getNotificationSettings(roomId: String, isEncrypted: Bool, isOneToOne: Bool) async throws -> RoomNotificationSettingsProxyProtocol {
+    @concurrent func getNotificationSettings(roomId: String, isEncrypted: Bool, isOneToOne: Bool) async throws -> RoomNotificationSettingsProxyProtocol {
         if let error = getNotificationSettingsRoomIdIsEncryptedIsOneToOneThrowableError {
             throw error
         }
@@ -8706,7 +8706,7 @@ nonisolated class NotificationSettingsProxyMock: NotificationSettingsProxyProtoc
     }
     nonisolated(unsafe) var setNotificationModeRoomIdModeClosure: ((String, RoomNotificationModeProxy) async throws -> Void)?
 
-    func setNotificationMode(roomId: String, mode: RoomNotificationModeProxy) async throws {
+    @concurrent func setNotificationMode(roomId: String, mode: RoomNotificationModeProxy) async throws {
         if let error = setNotificationModeRoomIdModeThrowableError {
             throw error
         }
@@ -8748,7 +8748,7 @@ nonisolated class NotificationSettingsProxyMock: NotificationSettingsProxyProtoc
     }
     nonisolated(unsafe) var getUserDefinedRoomNotificationModeRoomIdClosure: ((String) async throws -> RoomNotificationModeProxy?)?
 
-    func getUserDefinedRoomNotificationMode(roomId: String) async throws -> RoomNotificationModeProxy? {
+    @concurrent func getUserDefinedRoomNotificationMode(roomId: String) async throws -> RoomNotificationModeProxy? {
         if let error = getUserDefinedRoomNotificationModeRoomIdThrowableError {
             throw error
         }
@@ -8793,7 +8793,7 @@ nonisolated class NotificationSettingsProxyMock: NotificationSettingsProxyProtoc
     }
     nonisolated(unsafe) var getDefaultRoomNotificationModeIsEncryptedIsOneToOneClosure: ((Bool, Bool) async -> RoomNotificationModeProxy)?
 
-    func getDefaultRoomNotificationMode(isEncrypted: Bool, isOneToOne: Bool) async -> RoomNotificationModeProxy {
+    @concurrent func getDefaultRoomNotificationMode(isEncrypted: Bool, isOneToOne: Bool) async -> RoomNotificationModeProxy {
         getDefaultRoomNotificationModeIsEncryptedIsOneToOneCallsCountLock.withLock { getDefaultRoomNotificationModeIsEncryptedIsOneToOneUnderlyingCallsCount += 1 }
         getDefaultRoomNotificationModeIsEncryptedIsOneToOneReceivedArguments = (isEncrypted: isEncrypted, isOneToOne: isOneToOne)
         getDefaultRoomNotificationModeIsEncryptedIsOneToOneReceivedInvocationsLock.withLock { getDefaultRoomNotificationModeIsEncryptedIsOneToOneUnderlyingReceivedInvocations.append((isEncrypted: isEncrypted, isOneToOne: isOneToOne)) }
@@ -8829,7 +8829,7 @@ nonisolated class NotificationSettingsProxyMock: NotificationSettingsProxyProtoc
     }
     nonisolated(unsafe) var setDefaultRoomNotificationModeIsEncryptedIsOneToOneModeClosure: ((Bool, Bool, RoomNotificationModeProxy) async throws -> Void)?
 
-    func setDefaultRoomNotificationMode(isEncrypted: Bool, isOneToOne: Bool, mode: RoomNotificationModeProxy) async throws {
+    @concurrent func setDefaultRoomNotificationMode(isEncrypted: Bool, isOneToOne: Bool, mode: RoomNotificationModeProxy) async throws {
         if let error = setDefaultRoomNotificationModeIsEncryptedIsOneToOneModeThrowableError {
             throw error
         }
@@ -8864,7 +8864,7 @@ nonisolated class NotificationSettingsProxyMock: NotificationSettingsProxyProtoc
     }
     nonisolated(unsafe) var restoreDefaultNotificationModeRoomIdClosure: ((String) async throws -> Void)?
 
-    func restoreDefaultNotificationMode(roomId: String) async throws {
+    @concurrent func restoreDefaultNotificationMode(roomId: String) async throws {
         if let error = restoreDefaultNotificationModeRoomIdThrowableError {
             throw error
         }
@@ -8899,7 +8899,7 @@ nonisolated class NotificationSettingsProxyMock: NotificationSettingsProxyProtoc
     }
     nonisolated(unsafe) var unmuteRoomRoomIdIsEncryptedIsOneToOneClosure: ((String, Bool, Bool) async throws -> Void)?
 
-    func unmuteRoom(roomId: String, isEncrypted: Bool, isOneToOne: Bool) async throws {
+    @concurrent func unmuteRoom(roomId: String, isEncrypted: Bool, isOneToOne: Bool) async throws {
         if let error = unmuteRoomRoomIdIsEncryptedIsOneToOneThrowableError {
             throw error
         }
@@ -8929,7 +8929,7 @@ nonisolated class NotificationSettingsProxyMock: NotificationSettingsProxyProtoc
     }
     nonisolated(unsafe) var isRoomMentionEnabledClosure: (() async throws -> Bool)?
 
-    func isRoomMentionEnabled() async throws -> Bool {
+    @concurrent func isRoomMentionEnabled() async throws -> Bool {
         if let error = isRoomMentionEnabledThrowableError {
             throw error
         }
@@ -8966,7 +8966,7 @@ nonisolated class NotificationSettingsProxyMock: NotificationSettingsProxyProtoc
     }
     nonisolated(unsafe) var setRoomMentionEnabledEnabledClosure: ((Bool) async throws -> Void)?
 
-    func setRoomMentionEnabled(enabled: Bool) async throws {
+    @concurrent func setRoomMentionEnabled(enabled: Bool) async throws {
         if let error = setRoomMentionEnabledEnabledThrowableError {
             throw error
         }
@@ -8996,7 +8996,7 @@ nonisolated class NotificationSettingsProxyMock: NotificationSettingsProxyProtoc
     }
     nonisolated(unsafe) var isCallEnabledClosure: (() async throws -> Bool)?
 
-    func isCallEnabled() async throws -> Bool {
+    @concurrent func isCallEnabled() async throws -> Bool {
         if let error = isCallEnabledThrowableError {
             throw error
         }
@@ -9033,7 +9033,7 @@ nonisolated class NotificationSettingsProxyMock: NotificationSettingsProxyProtoc
     }
     nonisolated(unsafe) var setCallEnabledEnabledClosure: ((Bool) async throws -> Void)?
 
-    func setCallEnabled(enabled: Bool) async throws {
+    @concurrent func setCallEnabled(enabled: Bool) async throws {
         if let error = setCallEnabledEnabledThrowableError {
             throw error
         }
@@ -9063,7 +9063,7 @@ nonisolated class NotificationSettingsProxyMock: NotificationSettingsProxyProtoc
     }
     nonisolated(unsafe) var isInviteForMeEnabledClosure: (() async throws -> Bool)?
 
-    func isInviteForMeEnabled() async throws -> Bool {
+    @concurrent func isInviteForMeEnabled() async throws -> Bool {
         if let error = isInviteForMeEnabledThrowableError {
             throw error
         }
@@ -9100,7 +9100,7 @@ nonisolated class NotificationSettingsProxyMock: NotificationSettingsProxyProtoc
     }
     nonisolated(unsafe) var setInviteForMeEnabledEnabledClosure: ((Bool) async throws -> Void)?
 
-    func setInviteForMeEnabled(enabled: Bool) async throws {
+    @concurrent func setInviteForMeEnabled(enabled: Bool) async throws {
         if let error = setInviteForMeEnabledEnabledThrowableError {
             throw error
         }
@@ -9130,7 +9130,7 @@ nonisolated class NotificationSettingsProxyMock: NotificationSettingsProxyProtoc
     }
     nonisolated(unsafe) var getRoomsWithUserDefinedRulesClosure: (() async throws -> [String])?
 
-    func getRoomsWithUserDefinedRules() async throws -> [String] {
+    @concurrent func getRoomsWithUserDefinedRules() async throws -> [String] {
         if let error = getRoomsWithUserDefinedRulesThrowableError {
             throw error
         }
@@ -9161,7 +9161,7 @@ nonisolated class NotificationSettingsProxyMock: NotificationSettingsProxyProtoc
     }
     nonisolated(unsafe) var canPushEncryptedEventsToDeviceClosure: (() async -> Bool)?
 
-    func canPushEncryptedEventsToDevice() async -> Bool {
+    @concurrent func canPushEncryptedEventsToDevice() async -> Bool {
         canPushEncryptedEventsToDeviceCallsCountLock.withLock { canPushEncryptedEventsToDeviceUnderlyingCallsCount += 1 }
         if let canPushEncryptedEventsToDeviceClosure = canPushEncryptedEventsToDeviceClosure {
             return await canPushEncryptedEventsToDeviceClosure()
@@ -9546,7 +9546,7 @@ nonisolated class PhotoLibraryManagerMock: PhotoLibraryManagerProtocol, @uncheck
     }
     nonisolated(unsafe) var addResourceAtClosure: ((PHAssetResourceType, URL) async -> Result<Void, PhotoLibraryManagerError>)?
 
-    func addResource(_ type: PHAssetResourceType, at url: URL) async -> Result<Void, PhotoLibraryManagerError> {
+    @concurrent func addResource(_ type: PHAssetResourceType, at url: URL) async -> Result<Void, PhotoLibraryManagerError> {
         addResourceAtCallsCountLock.withLock { addResourceAtUnderlyingCallsCount += 1 }
         addResourceAtReceivedArguments = (type: type, url: url)
         addResourceAtReceivedInvocationsLock.withLock { addResourceAtUnderlyingReceivedInvocations.append((type: type, url: url)) }
@@ -9591,7 +9591,7 @@ nonisolated class PollInteractionHandlerMock: PollInteractionHandlerProtocol, @u
     }
     nonisolated(unsafe) var sendPollResponsePollStartIDOptionIDClosure: ((String, String) async -> Result<Void, Error>)?
 
-    func sendPollResponse(pollStartID: String, optionID: String) async -> Result<Void, Error> {
+    @concurrent func sendPollResponse(pollStartID: String, optionID: String) async -> Result<Void, Error> {
         sendPollResponsePollStartIDOptionIDCallsCountLock.withLock { sendPollResponsePollStartIDOptionIDUnderlyingCallsCount += 1 }
         sendPollResponsePollStartIDOptionIDReceivedArguments = (pollStartID: pollStartID, optionID: optionID)
         sendPollResponsePollStartIDOptionIDReceivedInvocationsLock.withLock { sendPollResponsePollStartIDOptionIDUnderlyingReceivedInvocations.append((pollStartID: pollStartID, optionID: optionID)) }
@@ -9633,7 +9633,7 @@ nonisolated class PollInteractionHandlerMock: PollInteractionHandlerProtocol, @u
     }
     nonisolated(unsafe) var endPollPollStartIDClosure: ((String) async -> Result<Void, Error>)?
 
-    func endPoll(pollStartID: String) async -> Result<Void, Error> {
+    @concurrent func endPoll(pollStartID: String) async -> Result<Void, Error> {
         endPollPollStartIDCallsCountLock.withLock { endPollPollStartIDUnderlyingCallsCount += 1 }
         endPollPollStartIDReceivedPollStartID = pollStartID
         endPollPollStartIDReceivedInvocationsLock.withLock { endPollPollStartIDUnderlyingReceivedInvocations.append(pollStartID) }
@@ -9728,7 +9728,7 @@ nonisolated class RoomDirectorySearchProxyMock: RoomDirectorySearchProxyProtocol
     }
     nonisolated(unsafe) var searchQueryClosure: ((String?) async -> Result<Void, RoomDirectorySearchError>)?
 
-    func search(query: String?) async -> Result<Void, RoomDirectorySearchError> {
+    @concurrent func search(query: String?) async -> Result<Void, RoomDirectorySearchError> {
         searchQueryCallsCountLock.withLock { searchQueryUnderlyingCallsCount += 1 }
         searchQueryReceivedQuery = query
         searchQueryReceivedInvocationsLock.withLock { searchQueryUnderlyingReceivedInvocations.append(query) }
@@ -9758,7 +9758,7 @@ nonisolated class RoomDirectorySearchProxyMock: RoomDirectorySearchProxyProtocol
     }
     nonisolated(unsafe) var nextPageClosure: (() async -> Result<Void, RoomDirectorySearchError>)?
 
-    func nextPage() async -> Result<Void, RoomDirectorySearchError> {
+    @concurrent func nextPage() async -> Result<Void, RoomDirectorySearchError> {
         nextPageCallsCountLock.withLock { nextPageUnderlyingCallsCount += 1 }
         if let nextPageClosure = nextPageClosure {
             return await nextPageClosure()
@@ -10884,7 +10884,7 @@ nonisolated class RoomThreadListServiceProxyMock: RoomThreadListServiceProxyProt
     }
     nonisolated(unsafe) var paginateClosure: (() async -> Result<Void, RoomProxyError>)?
 
-    func paginate() async -> Result<Void, RoomProxyError> {
+    @concurrent func paginate() async -> Result<Void, RoomProxyError> {
         paginateCallsCountLock.withLock { paginateUnderlyingCallsCount += 1 }
         if let paginateClosure = paginateClosure {
             return await paginateClosure()
@@ -10925,7 +10925,7 @@ nonisolated class SecureBackupControllerMock: SecureBackupControllerProtocol, @u
     }
     nonisolated(unsafe) var enableClosure: (() async -> Result<Void, SecureBackupControllerError>)?
 
-    func enable() async -> Result<Void, SecureBackupControllerError> {
+    @concurrent func enable() async -> Result<Void, SecureBackupControllerError> {
         enableCallsCountLock.withLock { enableUnderlyingCallsCount += 1 }
         if let enableClosure = enableClosure {
             return await enableClosure()
@@ -10953,7 +10953,7 @@ nonisolated class SecureBackupControllerMock: SecureBackupControllerProtocol, @u
     }
     nonisolated(unsafe) var disableClosure: (() async -> Result<Void, SecureBackupControllerError>)?
 
-    func disable() async -> Result<Void, SecureBackupControllerError> {
+    @concurrent func disable() async -> Result<Void, SecureBackupControllerError> {
         disableCallsCountLock.withLock { disableUnderlyingCallsCount += 1 }
         if let disableClosure = disableClosure {
             return await disableClosure()
@@ -10981,7 +10981,7 @@ nonisolated class SecureBackupControllerMock: SecureBackupControllerProtocol, @u
     }
     nonisolated(unsafe) var generateRecoveryKeyClosure: (() async -> Result<String, SecureBackupControllerError>)?
 
-    func generateRecoveryKey() async -> Result<String, SecureBackupControllerError> {
+    @concurrent func generateRecoveryKey() async -> Result<String, SecureBackupControllerError> {
         generateRecoveryKeyCallsCountLock.withLock { generateRecoveryKeyUnderlyingCallsCount += 1 }
         if let generateRecoveryKeyClosure = generateRecoveryKeyClosure {
             return await generateRecoveryKeyClosure()
@@ -11021,7 +11021,7 @@ nonisolated class SecureBackupControllerMock: SecureBackupControllerProtocol, @u
     }
     nonisolated(unsafe) var confirmRecoveryKeyClosure: ((String) async -> Result<Void, SecureBackupControllerError>)?
 
-    func confirmRecoveryKey(_ key: String) async -> Result<Void, SecureBackupControllerError> {
+    @concurrent func confirmRecoveryKey(_ key: String) async -> Result<Void, SecureBackupControllerError> {
         confirmRecoveryKeyCallsCountLock.withLock { confirmRecoveryKeyUnderlyingCallsCount += 1 }
         confirmRecoveryKeyReceivedKey = key
         confirmRecoveryKeyReceivedInvocationsLock.withLock { confirmRecoveryKeyUnderlyingReceivedInvocations.append(key) }
@@ -11063,7 +11063,7 @@ nonisolated class SecureBackupControllerMock: SecureBackupControllerProtocol, @u
     }
     nonisolated(unsafe) var waitForKeyBackupUploadUploadStateSubjectClosure: ((CurrentValueSubject<SecureBackupSteadyState, Never>) async -> Result<Void, SecureBackupControllerError>)?
 
-    func waitForKeyBackupUpload(uploadStateSubject: CurrentValueSubject<SecureBackupSteadyState, Never>) async -> Result<Void, SecureBackupControllerError> {
+    @concurrent func waitForKeyBackupUpload(uploadStateSubject: CurrentValueSubject<SecureBackupSteadyState, Never>) async -> Result<Void, SecureBackupControllerError> {
         waitForKeyBackupUploadUploadStateSubjectCallsCountLock.withLock { waitForKeyBackupUploadUploadStateSubjectUnderlyingCallsCount += 1 }
         waitForKeyBackupUploadUploadStateSubjectReceivedUploadStateSubject = uploadStateSubject
         waitForKeyBackupUploadUploadStateSubjectReceivedInvocationsLock.withLock { waitForKeyBackupUploadUploadStateSubjectUnderlyingReceivedInvocations.append(uploadStateSubject) }
@@ -11113,7 +11113,7 @@ nonisolated class SessionVerificationControllerProxyMock: SessionVerificationCon
     }
     nonisolated(unsafe) var acknowledgeVerificationRequestDetailsClosure: ((SessionVerificationRequestDetails) async -> Result<Void, SessionVerificationControllerProxyError>)?
 
-    func acknowledgeVerificationRequest(details: SessionVerificationRequestDetails) async -> Result<Void, SessionVerificationControllerProxyError> {
+    @concurrent func acknowledgeVerificationRequest(details: SessionVerificationRequestDetails) async -> Result<Void, SessionVerificationControllerProxyError> {
         acknowledgeVerificationRequestDetailsCallsCountLock.withLock { acknowledgeVerificationRequestDetailsUnderlyingCallsCount += 1 }
         acknowledgeVerificationRequestDetailsReceivedDetails = details
         acknowledgeVerificationRequestDetailsReceivedInvocationsLock.withLock { acknowledgeVerificationRequestDetailsUnderlyingReceivedInvocations.append(details) }
@@ -11143,7 +11143,7 @@ nonisolated class SessionVerificationControllerProxyMock: SessionVerificationCon
     }
     nonisolated(unsafe) var acceptVerificationRequestClosure: (() async -> Result<Void, SessionVerificationControllerProxyError>)?
 
-    func acceptVerificationRequest() async -> Result<Void, SessionVerificationControllerProxyError> {
+    @concurrent func acceptVerificationRequest() async -> Result<Void, SessionVerificationControllerProxyError> {
         acceptVerificationRequestCallsCountLock.withLock { acceptVerificationRequestUnderlyingCallsCount += 1 }
         if let acceptVerificationRequestClosure = acceptVerificationRequestClosure {
             return await acceptVerificationRequestClosure()
@@ -11171,7 +11171,7 @@ nonisolated class SessionVerificationControllerProxyMock: SessionVerificationCon
     }
     nonisolated(unsafe) var requestDeviceVerificationClosure: (() async -> Result<Void, SessionVerificationControllerProxyError>)?
 
-    func requestDeviceVerification() async -> Result<Void, SessionVerificationControllerProxyError> {
+    @concurrent func requestDeviceVerification() async -> Result<Void, SessionVerificationControllerProxyError> {
         requestDeviceVerificationCallsCountLock.withLock { requestDeviceVerificationUnderlyingCallsCount += 1 }
         if let requestDeviceVerificationClosure = requestDeviceVerificationClosure {
             return await requestDeviceVerificationClosure()
@@ -11211,7 +11211,7 @@ nonisolated class SessionVerificationControllerProxyMock: SessionVerificationCon
     }
     nonisolated(unsafe) var requestUserVerificationClosure: ((String) async -> Result<Void, SessionVerificationControllerProxyError>)?
 
-    func requestUserVerification(_ userID: String) async -> Result<Void, SessionVerificationControllerProxyError> {
+    @concurrent func requestUserVerification(_ userID: String) async -> Result<Void, SessionVerificationControllerProxyError> {
         requestUserVerificationCallsCountLock.withLock { requestUserVerificationUnderlyingCallsCount += 1 }
         requestUserVerificationReceivedUserID = userID
         requestUserVerificationReceivedInvocationsLock.withLock { requestUserVerificationUnderlyingReceivedInvocations.append(userID) }
@@ -11241,7 +11241,7 @@ nonisolated class SessionVerificationControllerProxyMock: SessionVerificationCon
     }
     nonisolated(unsafe) var startSasVerificationClosure: (() async -> Result<Void, SessionVerificationControllerProxyError>)?
 
-    func startSasVerification() async -> Result<Void, SessionVerificationControllerProxyError> {
+    @concurrent func startSasVerification() async -> Result<Void, SessionVerificationControllerProxyError> {
         startSasVerificationCallsCountLock.withLock { startSasVerificationUnderlyingCallsCount += 1 }
         if let startSasVerificationClosure = startSasVerificationClosure {
             return await startSasVerificationClosure()
@@ -11269,7 +11269,7 @@ nonisolated class SessionVerificationControllerProxyMock: SessionVerificationCon
     }
     nonisolated(unsafe) var approveVerificationClosure: (() async -> Result<Void, SessionVerificationControllerProxyError>)?
 
-    func approveVerification() async -> Result<Void, SessionVerificationControllerProxyError> {
+    @concurrent func approveVerification() async -> Result<Void, SessionVerificationControllerProxyError> {
         approveVerificationCallsCountLock.withLock { approveVerificationUnderlyingCallsCount += 1 }
         if let approveVerificationClosure = approveVerificationClosure {
             return await approveVerificationClosure()
@@ -11297,7 +11297,7 @@ nonisolated class SessionVerificationControllerProxyMock: SessionVerificationCon
     }
     nonisolated(unsafe) var declineVerificationClosure: (() async -> Result<Void, SessionVerificationControllerProxyError>)?
 
-    func declineVerification() async -> Result<Void, SessionVerificationControllerProxyError> {
+    @concurrent func declineVerification() async -> Result<Void, SessionVerificationControllerProxyError> {
         declineVerificationCallsCountLock.withLock { declineVerificationUnderlyingCallsCount += 1 }
         if let declineVerificationClosure = declineVerificationClosure {
             return await declineVerificationClosure()
@@ -11325,7 +11325,7 @@ nonisolated class SessionVerificationControllerProxyMock: SessionVerificationCon
     }
     nonisolated(unsafe) var cancelVerificationClosure: (() async -> Result<Void, SessionVerificationControllerProxyError>)?
 
-    func cancelVerification() async -> Result<Void, SessionVerificationControllerProxyError> {
+    @concurrent func cancelVerification() async -> Result<Void, SessionVerificationControllerProxyError> {
         cancelVerificationCallsCountLock.withLock { cancelVerificationUnderlyingCallsCount += 1 }
         if let cancelVerificationClosure = cancelVerificationClosure {
             return await cancelVerificationClosure()
@@ -11369,7 +11369,7 @@ nonisolated class SpaceRoomListProxyMock: SpaceRoomListProxyProtocol, @unchecked
     }
     nonisolated(unsafe) var paginateClosure: (() async -> Void)?
 
-    func paginate() async {
+    @concurrent func paginate() async {
         paginateCallsCountLock.withLock { paginateUnderlyingCallsCount += 1 }
         await paginateClosure?()
     }
@@ -11386,7 +11386,7 @@ nonisolated class SpaceRoomListProxyMock: SpaceRoomListProxyProtocol, @unchecked
     }
     nonisolated(unsafe) var resetClosure: (() async -> Void)?
 
-    func reset() async {
+    @concurrent func reset() async {
         resetCallsCountLock.withLock { resetUnderlyingCallsCount += 1 }
         await resetClosure?()
     }
@@ -11435,7 +11435,7 @@ nonisolated class SpaceServiceProxyMock: SpaceServiceProxyProtocol, @unchecked S
     }
     nonisolated(unsafe) var spaceRoomListSpaceIDClosure: ((String) async -> Result<SpaceRoomListProxyProtocol, SpaceServiceProxyError>)?
 
-    func spaceRoomList(spaceID: String) async -> Result<SpaceRoomListProxyProtocol, SpaceServiceProxyError> {
+    @concurrent func spaceRoomList(spaceID: String) async -> Result<SpaceRoomListProxyProtocol, SpaceServiceProxyError> {
         spaceRoomListSpaceIDCallsCountLock.withLock { spaceRoomListSpaceIDUnderlyingCallsCount += 1 }
         spaceRoomListSpaceIDReceivedSpaceID = spaceID
         spaceRoomListSpaceIDReceivedInvocationsLock.withLock { spaceRoomListSpaceIDUnderlyingReceivedInvocations.append(spaceID) }
@@ -11477,7 +11477,7 @@ nonisolated class SpaceServiceProxyMock: SpaceServiceProxyProtocol, @unchecked S
     }
     nonisolated(unsafe) var spaceForIdentifierSpaceIDClosure: ((String) async -> Result<SpaceServiceRoom?, SpaceServiceProxyError>)?
 
-    func spaceForIdentifier(spaceID: String) async -> Result<SpaceServiceRoom?, SpaceServiceProxyError> {
+    @concurrent func spaceForIdentifier(spaceID: String) async -> Result<SpaceServiceRoom?, SpaceServiceProxyError> {
         spaceForIdentifierSpaceIDCallsCountLock.withLock { spaceForIdentifierSpaceIDUnderlyingCallsCount += 1 }
         spaceForIdentifierSpaceIDReceivedSpaceID = spaceID
         spaceForIdentifierSpaceIDReceivedInvocationsLock.withLock { spaceForIdentifierSpaceIDUnderlyingReceivedInvocations.append(spaceID) }
@@ -11519,7 +11519,7 @@ nonisolated class SpaceServiceProxyMock: SpaceServiceProxyProtocol, @unchecked S
     }
     nonisolated(unsafe) var leaveSpaceSpaceIDClosure: ((String) async -> Result<LeaveSpaceHandleProxy, SpaceServiceProxyError>)?
 
-    func leaveSpace(spaceID: String) async -> Result<LeaveSpaceHandleProxy, SpaceServiceProxyError> {
+    @concurrent func leaveSpace(spaceID: String) async -> Result<LeaveSpaceHandleProxy, SpaceServiceProxyError> {
         leaveSpaceSpaceIDCallsCountLock.withLock { leaveSpaceSpaceIDUnderlyingCallsCount += 1 }
         leaveSpaceSpaceIDReceivedSpaceID = spaceID
         leaveSpaceSpaceIDReceivedInvocationsLock.withLock { leaveSpaceSpaceIDUnderlyingReceivedInvocations.append(spaceID) }
@@ -11561,7 +11561,7 @@ nonisolated class SpaceServiceProxyMock: SpaceServiceProxyProtocol, @unchecked S
     }
     nonisolated(unsafe) var joinedParentsChildIDClosure: ((String) async -> Result<[SpaceServiceRoom], SpaceServiceProxyError>)?
 
-    func joinedParents(childID: String) async -> Result<[SpaceServiceRoom], SpaceServiceProxyError> {
+    @concurrent func joinedParents(childID: String) async -> Result<[SpaceServiceRoom], SpaceServiceProxyError> {
         joinedParentsChildIDCallsCountLock.withLock { joinedParentsChildIDUnderlyingCallsCount += 1 }
         joinedParentsChildIDReceivedChildID = childID
         joinedParentsChildIDReceivedInvocationsLock.withLock { joinedParentsChildIDUnderlyingReceivedInvocations.append(childID) }
@@ -11591,7 +11591,7 @@ nonisolated class SpaceServiceProxyMock: SpaceServiceProxyProtocol, @unchecked S
     }
     nonisolated(unsafe) var editableSpacesClosure: (() async -> [SpaceServiceRoom])?
 
-    func editableSpaces() async -> [SpaceServiceRoom] {
+    @concurrent func editableSpaces() async -> [SpaceServiceRoom] {
         editableSpacesCallsCountLock.withLock { editableSpacesUnderlyingCallsCount += 1 }
         if let editableSpacesClosure = editableSpacesClosure {
             return await editableSpacesClosure()
@@ -11631,7 +11631,7 @@ nonisolated class SpaceServiceProxyMock: SpaceServiceProxyProtocol, @unchecked S
     }
     nonisolated(unsafe) var addChildToClosure: ((String, String) async -> Result<Void, SpaceServiceProxyError>)?
 
-    func addChild(_ childID: String, to spaceID: String) async -> Result<Void, SpaceServiceProxyError> {
+    @concurrent func addChild(_ childID: String, to spaceID: String) async -> Result<Void, SpaceServiceProxyError> {
         addChildToCallsCountLock.withLock { addChildToUnderlyingCallsCount += 1 }
         addChildToReceivedArguments = (childID: childID, spaceID: spaceID)
         addChildToReceivedInvocationsLock.withLock { addChildToUnderlyingReceivedInvocations.append((childID: childID, spaceID: spaceID)) }
@@ -11673,7 +11673,7 @@ nonisolated class SpaceServiceProxyMock: SpaceServiceProxyProtocol, @unchecked S
     }
     nonisolated(unsafe) var removeChildFromClosure: ((String, String) async -> Result<Void, SpaceServiceProxyError>)?
 
-    func removeChild(_ childID: String, from spaceID: String) async -> Result<Void, SpaceServiceProxyError> {
+    @concurrent func removeChild(_ childID: String, from spaceID: String) async -> Result<Void, SpaceServiceProxyError> {
         removeChildFromCallsCountLock.withLock { removeChildFromUnderlyingCallsCount += 1 }
         removeChildFromReceivedArguments = (childID: childID, spaceID: spaceID)
         removeChildFromReceivedInvocationsLock.withLock { removeChildFromUnderlyingReceivedInvocations.append((childID: childID, spaceID: spaceID)) }
@@ -11804,7 +11804,7 @@ nonisolated class TimelineControllerFactoryMock: TimelineControllerFactoryProtoc
     }
     nonisolated(unsafe) var buildThreadTimelineControllerThreadRootEventIDInitialFocussedEventIDRoomProxyTimelineItemFactoryMediaProviderClosure: ((String, String?, JoinedRoomProxyProtocol, RoomTimelineItemFactoryProtocol, MediaProviderProtocol) async -> Result<TimelineControllerProtocol, TimelineFactoryControllerError>)?
 
-    func buildThreadTimelineController(threadRootEventID: String, initialFocussedEventID: String?, roomProxy: JoinedRoomProxyProtocol, timelineItemFactory: RoomTimelineItemFactoryProtocol, mediaProvider: MediaProviderProtocol) async -> Result<TimelineControllerProtocol, TimelineFactoryControllerError> {
+    @concurrent func buildThreadTimelineController(threadRootEventID: String, initialFocussedEventID: String?, roomProxy: JoinedRoomProxyProtocol, timelineItemFactory: RoomTimelineItemFactoryProtocol, mediaProvider: MediaProviderProtocol) async -> Result<TimelineControllerProtocol, TimelineFactoryControllerError> {
         buildThreadTimelineControllerThreadRootEventIDInitialFocussedEventIDRoomProxyTimelineItemFactoryMediaProviderCallsCountLock.withLock { buildThreadTimelineControllerThreadRootEventIDInitialFocussedEventIDRoomProxyTimelineItemFactoryMediaProviderUnderlyingCallsCount += 1 }
         buildThreadTimelineControllerThreadRootEventIDInitialFocussedEventIDRoomProxyTimelineItemFactoryMediaProviderReceivedArguments = (threadRootEventID: threadRootEventID, initialFocussedEventID: initialFocussedEventID, roomProxy: roomProxy, timelineItemFactory: timelineItemFactory, mediaProvider: mediaProvider)
         buildThreadTimelineControllerThreadRootEventIDInitialFocussedEventIDRoomProxyTimelineItemFactoryMediaProviderReceivedInvocationsLock.withLock { buildThreadTimelineControllerThreadRootEventIDInitialFocussedEventIDRoomProxyTimelineItemFactoryMediaProviderUnderlyingReceivedInvocations.append((threadRootEventID: threadRootEventID, initialFocussedEventID: initialFocussedEventID, roomProxy: roomProxy, timelineItemFactory: timelineItemFactory, mediaProvider: mediaProvider)) }
@@ -11846,7 +11846,7 @@ nonisolated class TimelineControllerFactoryMock: TimelineControllerFactoryProtoc
     }
     nonisolated(unsafe) var buildPinnedEventsTimelineControllerRoomProxyTimelineItemFactoryMediaProviderClosure: ((JoinedRoomProxyProtocol, RoomTimelineItemFactoryProtocol, MediaProviderProtocol) async -> Result<TimelineControllerProtocol, TimelineFactoryControllerError>)?
 
-    func buildPinnedEventsTimelineController(roomProxy: JoinedRoomProxyProtocol, timelineItemFactory: RoomTimelineItemFactoryProtocol, mediaProvider: MediaProviderProtocol) async -> Result<TimelineControllerProtocol, TimelineFactoryControllerError> {
+    @concurrent func buildPinnedEventsTimelineController(roomProxy: JoinedRoomProxyProtocol, timelineItemFactory: RoomTimelineItemFactoryProtocol, mediaProvider: MediaProviderProtocol) async -> Result<TimelineControllerProtocol, TimelineFactoryControllerError> {
         buildPinnedEventsTimelineControllerRoomProxyTimelineItemFactoryMediaProviderCallsCountLock.withLock { buildPinnedEventsTimelineControllerRoomProxyTimelineItemFactoryMediaProviderUnderlyingCallsCount += 1 }
         buildPinnedEventsTimelineControllerRoomProxyTimelineItemFactoryMediaProviderReceivedArguments = (roomProxy: roomProxy, timelineItemFactory: timelineItemFactory, mediaProvider: mediaProvider)
         buildPinnedEventsTimelineControllerRoomProxyTimelineItemFactoryMediaProviderReceivedInvocationsLock.withLock { buildPinnedEventsTimelineControllerRoomProxyTimelineItemFactoryMediaProviderUnderlyingReceivedInvocations.append((roomProxy: roomProxy, timelineItemFactory: timelineItemFactory, mediaProvider: mediaProvider)) }
@@ -11888,7 +11888,7 @@ nonisolated class TimelineControllerFactoryMock: TimelineControllerFactoryProtoc
     }
     nonisolated(unsafe) var buildMessageFilteredTimelineControllerFocusAllowedMessageTypesPresentationRoomProxyTimelineItemFactoryMediaProviderClosure: ((TimelineFocus, [TimelineAllowedMessageType], TimelineKind.MediaPresentation, JoinedRoomProxyProtocol, RoomTimelineItemFactoryProtocol, MediaProviderProtocol) async -> Result<TimelineControllerProtocol, TimelineFactoryControllerError>)?
 
-    func buildMessageFilteredTimelineController(focus: TimelineFocus, allowedMessageTypes: [TimelineAllowedMessageType], presentation: TimelineKind.MediaPresentation, roomProxy: JoinedRoomProxyProtocol, timelineItemFactory: RoomTimelineItemFactoryProtocol, mediaProvider: MediaProviderProtocol) async -> Result<TimelineControllerProtocol, TimelineFactoryControllerError> {
+    @concurrent func buildMessageFilteredTimelineController(focus: TimelineFocus, allowedMessageTypes: [TimelineAllowedMessageType], presentation: TimelineKind.MediaPresentation, roomProxy: JoinedRoomProxyProtocol, timelineItemFactory: RoomTimelineItemFactoryProtocol, mediaProvider: MediaProviderProtocol) async -> Result<TimelineControllerProtocol, TimelineFactoryControllerError> {
         buildMessageFilteredTimelineControllerFocusAllowedMessageTypesPresentationRoomProxyTimelineItemFactoryMediaProviderCallsCountLock.withLock { buildMessageFilteredTimelineControllerFocusAllowedMessageTypesPresentationRoomProxyTimelineItemFactoryMediaProviderUnderlyingCallsCount += 1 }
         buildMessageFilteredTimelineControllerFocusAllowedMessageTypesPresentationRoomProxyTimelineItemFactoryMediaProviderReceivedArguments = (focus: focus, allowedMessageTypes: allowedMessageTypes, presentation: presentation, roomProxy: roomProxy, timelineItemFactory: timelineItemFactory, mediaProvider: mediaProvider)
         buildMessageFilteredTimelineControllerFocusAllowedMessageTypesPresentationRoomProxyTimelineItemFactoryMediaProviderReceivedInvocationsLock.withLock { buildMessageFilteredTimelineControllerFocusAllowedMessageTypesPresentationRoomProxyTimelineItemFactoryMediaProviderUnderlyingReceivedInvocations.append((focus: focus, allowedMessageTypes: allowedMessageTypes, presentation: presentation, roomProxy: roomProxy, timelineItemFactory: timelineItemFactory, mediaProvider: mediaProvider)) }
@@ -11947,7 +11947,7 @@ nonisolated class TimelineControllerMock: TimelineControllerProtocol, @unchecked
     }
     nonisolated(unsafe) var processItemAppearanceClosure: ((TimelineItemIdentifier) async -> Void)?
 
-    func processItemAppearance(_ itemID: TimelineItemIdentifier) async {
+    @concurrent func processItemAppearance(_ itemID: TimelineItemIdentifier) async {
         processItemAppearanceCallsCountLock.withLock { processItemAppearanceUnderlyingCallsCount += 1 }
         processItemAppearanceReceivedItemID = itemID
         processItemAppearanceReceivedInvocationsLock.withLock { processItemAppearanceUnderlyingReceivedInvocations.append(itemID) }
@@ -11978,7 +11978,7 @@ nonisolated class TimelineControllerMock: TimelineControllerProtocol, @unchecked
     }
     nonisolated(unsafe) var processItemDisappearanceClosure: ((TimelineItemIdentifier) async -> Void)?
 
-    func processItemDisappearance(_ itemID: TimelineItemIdentifier) async {
+    @concurrent func processItemDisappearance(_ itemID: TimelineItemIdentifier) async {
         processItemDisappearanceCallsCountLock.withLock { processItemDisappearanceUnderlyingCallsCount += 1 }
         processItemDisappearanceReceivedItemID = itemID
         processItemDisappearanceReceivedInvocationsLock.withLock { processItemDisappearanceUnderlyingReceivedInvocations.append(itemID) }
@@ -12016,7 +12016,7 @@ nonisolated class TimelineControllerMock: TimelineControllerProtocol, @unchecked
     }
     nonisolated(unsafe) var focusOnEventTimelineSizeClosure: ((String, UInt16) async -> Result<Void, TimelineControllerError>)?
 
-    func focusOnEvent(_ eventID: String, timelineSize: UInt16) async -> Result<Void, TimelineControllerError> {
+    @concurrent func focusOnEvent(_ eventID: String, timelineSize: UInt16) async -> Result<Void, TimelineControllerError> {
         focusOnEventTimelineSizeCallsCountLock.withLock { focusOnEventTimelineSizeUnderlyingCallsCount += 1 }
         focusOnEventTimelineSizeReceivedArguments = (eventID: eventID, timelineSize: timelineSize)
         focusOnEventTimelineSizeReceivedInvocationsLock.withLock { focusOnEventTimelineSizeUnderlyingReceivedInvocations.append((eventID: eventID, timelineSize: timelineSize)) }
@@ -12075,7 +12075,7 @@ nonisolated class TimelineControllerMock: TimelineControllerProtocol, @unchecked
     }
     nonisolated(unsafe) var paginateBackwardsRequestSizeClosure: ((UInt16) async -> Result<Void, TimelineControllerError>)?
 
-    func paginateBackwards(requestSize: UInt16) async -> Result<Void, TimelineControllerError> {
+    @concurrent func paginateBackwards(requestSize: UInt16) async -> Result<Void, TimelineControllerError> {
         paginateBackwardsRequestSizeCallsCountLock.withLock { paginateBackwardsRequestSizeUnderlyingCallsCount += 1 }
         paginateBackwardsRequestSizeReceivedRequestSize = requestSize
         paginateBackwardsRequestSizeReceivedInvocationsLock.withLock { paginateBackwardsRequestSizeUnderlyingReceivedInvocations.append(requestSize) }
@@ -12117,7 +12117,7 @@ nonisolated class TimelineControllerMock: TimelineControllerProtocol, @unchecked
     }
     nonisolated(unsafe) var paginateForwardsRequestSizeClosure: ((UInt16) async -> Result<Void, TimelineControllerError>)?
 
-    func paginateForwards(requestSize: UInt16) async -> Result<Void, TimelineControllerError> {
+    @concurrent func paginateForwards(requestSize: UInt16) async -> Result<Void, TimelineControllerError> {
         paginateForwardsRequestSizeCallsCountLock.withLock { paginateForwardsRequestSizeUnderlyingCallsCount += 1 }
         paginateForwardsRequestSizeReceivedRequestSize = requestSize
         paginateForwardsRequestSizeReceivedInvocationsLock.withLock { paginateForwardsRequestSizeUnderlyingReceivedInvocations.append(requestSize) }
@@ -12152,7 +12152,7 @@ nonisolated class TimelineControllerMock: TimelineControllerProtocol, @unchecked
     }
     nonisolated(unsafe) var sendReadReceiptForClosure: ((TimelineItemIdentifier) async -> Void)?
 
-    func sendReadReceipt(for itemID: TimelineItemIdentifier) async {
+    @concurrent func sendReadReceipt(for itemID: TimelineItemIdentifier) async {
         sendReadReceiptForCallsCountLock.withLock { sendReadReceiptForUnderlyingCallsCount += 1 }
         sendReadReceiptForReceivedItemID = itemID
         sendReadReceiptForReceivedInvocationsLock.withLock { sendReadReceiptForUnderlyingReceivedInvocations.append(itemID) }
@@ -12183,7 +12183,7 @@ nonisolated class TimelineControllerMock: TimelineControllerProtocol, @unchecked
     }
     nonisolated(unsafe) var editMessageHtmlIntentionalMentionsClosure: ((TimelineItemIdentifier.EventOrTransactionID, String, String?, IntentionalMentions) async -> Void)?
 
-    func edit(_ eventOrTransactionID: TimelineItemIdentifier.EventOrTransactionID, message: String, html: String?, intentionalMentions: IntentionalMentions) async {
+    @concurrent func edit(_ eventOrTransactionID: TimelineItemIdentifier.EventOrTransactionID, message: String, html: String?, intentionalMentions: IntentionalMentions) async {
         editMessageHtmlIntentionalMentionsCallsCountLock.withLock { editMessageHtmlIntentionalMentionsUnderlyingCallsCount += 1 }
         editMessageHtmlIntentionalMentionsReceivedArguments = (eventOrTransactionID: eventOrTransactionID, message: message, html: html, intentionalMentions: intentionalMentions)
         editMessageHtmlIntentionalMentionsReceivedInvocationsLock.withLock { editMessageHtmlIntentionalMentionsUnderlyingReceivedInvocations.append((eventOrTransactionID: eventOrTransactionID, message: message, html: html, intentionalMentions: intentionalMentions)) }
@@ -12214,7 +12214,7 @@ nonisolated class TimelineControllerMock: TimelineControllerProtocol, @unchecked
     }
     nonisolated(unsafe) var editCaptionMessageHtmlIntentionalMentionsClosure: ((TimelineItemIdentifier.EventOrTransactionID, String, String?, IntentionalMentions) async -> Void)?
 
-    func editCaption(_ eventOrTransactionID: TimelineItemIdentifier.EventOrTransactionID, message: String, html: String?, intentionalMentions: IntentionalMentions) async {
+    @concurrent func editCaption(_ eventOrTransactionID: TimelineItemIdentifier.EventOrTransactionID, message: String, html: String?, intentionalMentions: IntentionalMentions) async {
         editCaptionMessageHtmlIntentionalMentionsCallsCountLock.withLock { editCaptionMessageHtmlIntentionalMentionsUnderlyingCallsCount += 1 }
         editCaptionMessageHtmlIntentionalMentionsReceivedArguments = (eventOrTransactionID: eventOrTransactionID, message: message, html: html, intentionalMentions: intentionalMentions)
         editCaptionMessageHtmlIntentionalMentionsReceivedInvocationsLock.withLock { editCaptionMessageHtmlIntentionalMentionsUnderlyingReceivedInvocations.append((eventOrTransactionID: eventOrTransactionID, message: message, html: html, intentionalMentions: intentionalMentions)) }
@@ -12245,7 +12245,7 @@ nonisolated class TimelineControllerMock: TimelineControllerProtocol, @unchecked
     }
     nonisolated(unsafe) var removeCaptionClosure: ((TimelineItemIdentifier.EventOrTransactionID) async -> Void)?
 
-    func removeCaption(_ eventOrTransactionID: TimelineItemIdentifier.EventOrTransactionID) async {
+    @concurrent func removeCaption(_ eventOrTransactionID: TimelineItemIdentifier.EventOrTransactionID) async {
         removeCaptionCallsCountLock.withLock { removeCaptionUnderlyingCallsCount += 1 }
         removeCaptionReceivedEventOrTransactionID = eventOrTransactionID
         removeCaptionReceivedInvocationsLock.withLock { removeCaptionUnderlyingReceivedInvocations.append(eventOrTransactionID) }
@@ -12276,7 +12276,7 @@ nonisolated class TimelineControllerMock: TimelineControllerProtocol, @unchecked
     }
     nonisolated(unsafe) var toggleReactionToClosure: ((String, TimelineItemIdentifier.EventOrTransactionID) async -> Void)?
 
-    func toggleReaction(_ reaction: String, to eventOrTransactionID: TimelineItemIdentifier.EventOrTransactionID) async {
+    @concurrent func toggleReaction(_ reaction: String, to eventOrTransactionID: TimelineItemIdentifier.EventOrTransactionID) async {
         toggleReactionToCallsCountLock.withLock { toggleReactionToUnderlyingCallsCount += 1 }
         toggleReactionToReceivedArguments = (reaction: reaction, eventOrTransactionID: eventOrTransactionID)
         toggleReactionToReceivedInvocationsLock.withLock { toggleReactionToUnderlyingReceivedInvocations.append((reaction: reaction, eventOrTransactionID: eventOrTransactionID)) }
@@ -12307,7 +12307,7 @@ nonisolated class TimelineControllerMock: TimelineControllerProtocol, @unchecked
     }
     nonisolated(unsafe) var redactClosure: ((TimelineItemIdentifier.EventOrTransactionID) async -> Void)?
 
-    func redact(_ eventOrTransactionID: TimelineItemIdentifier.EventOrTransactionID) async {
+    @concurrent func redact(_ eventOrTransactionID: TimelineItemIdentifier.EventOrTransactionID) async {
         redactCallsCountLock.withLock { redactUnderlyingCallsCount += 1 }
         redactReceivedEventOrTransactionID = eventOrTransactionID
         redactReceivedInvocationsLock.withLock { redactUnderlyingReceivedInvocations.append(eventOrTransactionID) }
@@ -12338,7 +12338,7 @@ nonisolated class TimelineControllerMock: TimelineControllerProtocol, @unchecked
     }
     nonisolated(unsafe) var pinEventIDClosure: ((String) async -> Void)?
 
-    func pin(eventID: String) async {
+    @concurrent func pin(eventID: String) async {
         pinEventIDCallsCountLock.withLock { pinEventIDUnderlyingCallsCount += 1 }
         pinEventIDReceivedEventID = eventID
         pinEventIDReceivedInvocationsLock.withLock { pinEventIDUnderlyingReceivedInvocations.append(eventID) }
@@ -12369,7 +12369,7 @@ nonisolated class TimelineControllerMock: TimelineControllerProtocol, @unchecked
     }
     nonisolated(unsafe) var unpinEventIDClosure: ((String) async -> Void)?
 
-    func unpin(eventID: String) async {
+    @concurrent func unpin(eventID: String) async {
         unpinEventIDCallsCountLock.withLock { unpinEventIDUnderlyingCallsCount += 1 }
         unpinEventIDReceivedEventID = eventID
         unpinEventIDReceivedInvocationsLock.withLock { unpinEventIDUnderlyingReceivedInvocations.append(eventID) }
@@ -12407,7 +12407,7 @@ nonisolated class TimelineControllerMock: TimelineControllerProtocol, @unchecked
     }
     nonisolated(unsafe) var messageEventContentForClosure: ((TimelineItemIdentifier) async -> RoomMessageEventContentWithoutRelation?)?
 
-    func messageEventContent(for itemID: TimelineItemIdentifier) async -> RoomMessageEventContentWithoutRelation? {
+    @concurrent func messageEventContent(for itemID: TimelineItemIdentifier) async -> RoomMessageEventContentWithoutRelation? {
         messageEventContentForCallsCountLock.withLock { messageEventContentForUnderlyingCallsCount += 1 }
         messageEventContentForReceivedItemID = itemID
         messageEventContentForReceivedInvocationsLock.withLock { messageEventContentForUnderlyingReceivedInvocations.append(itemID) }
@@ -12568,7 +12568,7 @@ nonisolated class TimelineControllerMock: TimelineControllerProtocol, @unchecked
     }
     nonisolated(unsafe) var sendMessageHtmlInReplyToEventIDIntentionalMentionsClosure: ((String, String?, String?, IntentionalMentions) async -> Void)?
 
-    func sendMessage(_ message: String, html: String?, inReplyToEventID: String?, intentionalMentions: IntentionalMentions) async {
+    @concurrent func sendMessage(_ message: String, html: String?, inReplyToEventID: String?, intentionalMentions: IntentionalMentions) async {
         sendMessageHtmlInReplyToEventIDIntentionalMentionsCallsCountLock.withLock { sendMessageHtmlInReplyToEventIDIntentionalMentionsUnderlyingCallsCount += 1 }
         sendMessageHtmlInReplyToEventIDIntentionalMentionsReceivedArguments = (message: message, html: html, inReplyToEventID: inReplyToEventID, intentionalMentions: intentionalMentions)
         sendMessageHtmlInReplyToEventIDIntentionalMentionsReceivedInvocationsLock.withLock { sendMessageHtmlInReplyToEventIDIntentionalMentionsUnderlyingReceivedInvocations.append((message: message, html: html, inReplyToEventID: inReplyToEventID, intentionalMentions: intentionalMentions)) }
@@ -12594,7 +12594,7 @@ nonisolated class TimelineControllerMock: TimelineControllerProtocol, @unchecked
     }
     nonisolated(unsafe) var sendAudioUrlAudioInfoCaptionRequestHandleClosure: ((URL, AudioInfo, String?, @MainActor (SendAttachmentJoinHandleProtocol) -> Void) async -> Result<Void, TimelineControllerError>)?
 
-    func sendAudio(url: URL, audioInfo: AudioInfo, caption: String?, requestHandle: @MainActor (SendAttachmentJoinHandleProtocol) -> Void) async -> Result<Void, TimelineControllerError> {
+    @concurrent func sendAudio(url: URL, audioInfo: AudioInfo, caption: String?, requestHandle: @MainActor (SendAttachmentJoinHandleProtocol) -> Void) async -> Result<Void, TimelineControllerError> {
         sendAudioUrlAudioInfoCaptionRequestHandleCallsCountLock.withLock { sendAudioUrlAudioInfoCaptionRequestHandleUnderlyingCallsCount += 1 }
         if let sendAudioUrlAudioInfoCaptionRequestHandleClosure = sendAudioUrlAudioInfoCaptionRequestHandleClosure {
             return await sendAudioUrlAudioInfoCaptionRequestHandleClosure(url, audioInfo, caption, requestHandle)
@@ -12622,7 +12622,7 @@ nonisolated class TimelineControllerMock: TimelineControllerProtocol, @unchecked
     }
     nonisolated(unsafe) var sendFileUrlFileInfoCaptionRequestHandleClosure: ((URL, FileInfo, String?, @MainActor (SendAttachmentJoinHandleProtocol) -> Void) async -> Result<Void, TimelineControllerError>)?
 
-    func sendFile(url: URL, fileInfo: FileInfo, caption: String?, requestHandle: @MainActor (SendAttachmentJoinHandleProtocol) -> Void) async -> Result<Void, TimelineControllerError> {
+    @concurrent func sendFile(url: URL, fileInfo: FileInfo, caption: String?, requestHandle: @MainActor (SendAttachmentJoinHandleProtocol) -> Void) async -> Result<Void, TimelineControllerError> {
         sendFileUrlFileInfoCaptionRequestHandleCallsCountLock.withLock { sendFileUrlFileInfoCaptionRequestHandleUnderlyingCallsCount += 1 }
         if let sendFileUrlFileInfoCaptionRequestHandleClosure = sendFileUrlFileInfoCaptionRequestHandleClosure {
             return await sendFileUrlFileInfoCaptionRequestHandleClosure(url, fileInfo, caption, requestHandle)
@@ -12650,7 +12650,7 @@ nonisolated class TimelineControllerMock: TimelineControllerProtocol, @unchecked
     }
     nonisolated(unsafe) var sendImageUrlThumbnailURLImageInfoCaptionRequestHandleClosure: ((URL, URL, ImageInfo, String?, @MainActor (SendAttachmentJoinHandleProtocol) -> Void) async -> Result<Void, TimelineControllerError>)?
 
-    func sendImage(url: URL, thumbnailURL: URL, imageInfo: ImageInfo, caption: String?, requestHandle: @MainActor (SendAttachmentJoinHandleProtocol) -> Void) async -> Result<Void, TimelineControllerError> {
+    @concurrent func sendImage(url: URL, thumbnailURL: URL, imageInfo: ImageInfo, caption: String?, requestHandle: @MainActor (SendAttachmentJoinHandleProtocol) -> Void) async -> Result<Void, TimelineControllerError> {
         sendImageUrlThumbnailURLImageInfoCaptionRequestHandleCallsCountLock.withLock { sendImageUrlThumbnailURLImageInfoCaptionRequestHandleUnderlyingCallsCount += 1 }
         if let sendImageUrlThumbnailURLImageInfoCaptionRequestHandleClosure = sendImageUrlThumbnailURLImageInfoCaptionRequestHandleClosure {
             return await sendImageUrlThumbnailURLImageInfoCaptionRequestHandleClosure(url, thumbnailURL, imageInfo, caption, requestHandle)
@@ -12690,7 +12690,7 @@ nonisolated class TimelineControllerMock: TimelineControllerProtocol, @unchecked
     }
     nonisolated(unsafe) var sendLocationBodyGeoURIDescriptionZoomLevelAssetTypeClosure: ((String, GeoURI, String?, UInt8?, AssetType?) async -> Result<Void, TimelineControllerError>)?
 
-    func sendLocation(body: String, geoURI: GeoURI, description: String?, zoomLevel: UInt8?, assetType: AssetType?) async -> Result<Void, TimelineControllerError> {
+    @concurrent func sendLocation(body: String, geoURI: GeoURI, description: String?, zoomLevel: UInt8?, assetType: AssetType?) async -> Result<Void, TimelineControllerError> {
         sendLocationBodyGeoURIDescriptionZoomLevelAssetTypeCallsCountLock.withLock { sendLocationBodyGeoURIDescriptionZoomLevelAssetTypeUnderlyingCallsCount += 1 }
         sendLocationBodyGeoURIDescriptionZoomLevelAssetTypeReceivedArguments = (body: body, geoURI: geoURI, description: description, zoomLevel: zoomLevel, assetType: assetType)
         sendLocationBodyGeoURIDescriptionZoomLevelAssetTypeReceivedInvocationsLock.withLock { sendLocationBodyGeoURIDescriptionZoomLevelAssetTypeUnderlyingReceivedInvocations.append((body: body, geoURI: geoURI, description: description, zoomLevel: zoomLevel, assetType: assetType)) }
@@ -12720,7 +12720,7 @@ nonisolated class TimelineControllerMock: TimelineControllerProtocol, @unchecked
     }
     nonisolated(unsafe) var sendVideoUrlThumbnailURLVideoInfoCaptionRequestHandleClosure: ((URL, URL, VideoInfo, String?, @MainActor (SendAttachmentJoinHandleProtocol) -> Void) async -> Result<Void, TimelineControllerError>)?
 
-    func sendVideo(url: URL, thumbnailURL: URL, videoInfo: VideoInfo, caption: String?, requestHandle: @MainActor (SendAttachmentJoinHandleProtocol) -> Void) async -> Result<Void, TimelineControllerError> {
+    @concurrent func sendVideo(url: URL, thumbnailURL: URL, videoInfo: VideoInfo, caption: String?, requestHandle: @MainActor (SendAttachmentJoinHandleProtocol) -> Void) async -> Result<Void, TimelineControllerError> {
         sendVideoUrlThumbnailURLVideoInfoCaptionRequestHandleCallsCountLock.withLock { sendVideoUrlThumbnailURLVideoInfoCaptionRequestHandleUnderlyingCallsCount += 1 }
         if let sendVideoUrlThumbnailURLVideoInfoCaptionRequestHandleClosure = sendVideoUrlThumbnailURLVideoInfoCaptionRequestHandleClosure {
             return await sendVideoUrlThumbnailURLVideoInfoCaptionRequestHandleClosure(url, thumbnailURL, videoInfo, caption, requestHandle)
@@ -12748,7 +12748,7 @@ nonisolated class TimelineControllerMock: TimelineControllerProtocol, @unchecked
     }
     nonisolated(unsafe) var sendVoiceMessageUrlAudioInfoWaveformRequestHandleClosure: ((URL, AudioInfo, [Float], @MainActor (SendAttachmentJoinHandleProtocol) -> Void) async -> Result<Void, TimelineControllerError>)?
 
-    func sendVoiceMessage(url: URL, audioInfo: AudioInfo, waveform: [Float], requestHandle: @MainActor (SendAttachmentJoinHandleProtocol) -> Void) async -> Result<Void, TimelineControllerError> {
+    @concurrent func sendVoiceMessage(url: URL, audioInfo: AudioInfo, waveform: [Float], requestHandle: @MainActor (SendAttachmentJoinHandleProtocol) -> Void) async -> Result<Void, TimelineControllerError> {
         sendVoiceMessageUrlAudioInfoWaveformRequestHandleCallsCountLock.withLock { sendVoiceMessageUrlAudioInfoWaveformRequestHandleUnderlyingCallsCount += 1 }
         if let sendVoiceMessageUrlAudioInfoWaveformRequestHandleClosure = sendVoiceMessageUrlAudioInfoWaveformRequestHandleClosure {
             return await sendVoiceMessageUrlAudioInfoWaveformRequestHandleClosure(url, audioInfo, waveform, requestHandle)
@@ -12788,7 +12788,7 @@ nonisolated class TimelineControllerMock: TimelineControllerProtocol, @unchecked
     }
     nonisolated(unsafe) var createPollQuestionAnswersPollKindClosure: ((String, [String], Poll.Kind) async -> Result<Void, TimelineControllerError>)?
 
-    func createPoll(question: String, answers: [String], pollKind: Poll.Kind) async -> Result<Void, TimelineControllerError> {
+    @concurrent func createPoll(question: String, answers: [String], pollKind: Poll.Kind) async -> Result<Void, TimelineControllerError> {
         createPollQuestionAnswersPollKindCallsCountLock.withLock { createPollQuestionAnswersPollKindUnderlyingCallsCount += 1 }
         createPollQuestionAnswersPollKindReceivedArguments = (question: question, answers: answers, pollKind: pollKind)
         createPollQuestionAnswersPollKindReceivedInvocationsLock.withLock { createPollQuestionAnswersPollKindUnderlyingReceivedInvocations.append((question: question, answers: answers, pollKind: pollKind)) }
@@ -12830,7 +12830,7 @@ nonisolated class TimelineControllerMock: TimelineControllerProtocol, @unchecked
     }
     nonisolated(unsafe) var editPollOriginalQuestionAnswersPollKindClosure: ((String, String, [String], Poll.Kind) async -> Result<Void, TimelineControllerError>)?
 
-    func editPoll(original eventID: String, question: String, answers: [String], pollKind: Poll.Kind) async -> Result<Void, TimelineControllerError> {
+    @concurrent func editPoll(original eventID: String, question: String, answers: [String], pollKind: Poll.Kind) async -> Result<Void, TimelineControllerError> {
         editPollOriginalQuestionAnswersPollKindCallsCountLock.withLock { editPollOriginalQuestionAnswersPollKindUnderlyingCallsCount += 1 }
         editPollOriginalQuestionAnswersPollKindReceivedArguments = (eventID: eventID, question: question, answers: answers, pollKind: pollKind)
         editPollOriginalQuestionAnswersPollKindReceivedInvocationsLock.withLock { editPollOriginalQuestionAnswersPollKindUnderlyingReceivedInvocations.append((eventID: eventID, question: question, answers: answers, pollKind: pollKind)) }
@@ -12872,7 +12872,7 @@ nonisolated class TimelineControllerMock: TimelineControllerProtocol, @unchecked
     }
     nonisolated(unsafe) var sendPollResponsePollStartIDAnswersClosure: ((String, [String]) async -> Result<Void, TimelineControllerError>)?
 
-    func sendPollResponse(pollStartID: String, answers: [String]) async -> Result<Void, TimelineControllerError> {
+    @concurrent func sendPollResponse(pollStartID: String, answers: [String]) async -> Result<Void, TimelineControllerError> {
         sendPollResponsePollStartIDAnswersCallsCountLock.withLock { sendPollResponsePollStartIDAnswersUnderlyingCallsCount += 1 }
         sendPollResponsePollStartIDAnswersReceivedArguments = (pollStartID: pollStartID, answers: answers)
         sendPollResponsePollStartIDAnswersReceivedInvocationsLock.withLock { sendPollResponsePollStartIDAnswersUnderlyingReceivedInvocations.append((pollStartID: pollStartID, answers: answers)) }
@@ -12914,7 +12914,7 @@ nonisolated class TimelineControllerMock: TimelineControllerProtocol, @unchecked
     }
     nonisolated(unsafe) var endPollPollStartIDTextClosure: ((String, String) async -> Result<Void, TimelineControllerError>)?
 
-    func endPoll(pollStartID: String, text: String) async -> Result<Void, TimelineControllerError> {
+    @concurrent func endPoll(pollStartID: String, text: String) async -> Result<Void, TimelineControllerError> {
         endPollPollStartIDTextCallsCountLock.withLock { endPollPollStartIDTextUnderlyingCallsCount += 1 }
         endPollPollStartIDTextReceivedArguments = (pollStartID: pollStartID, text: text)
         endPollPollStartIDTextReceivedInvocationsLock.withLock { endPollPollStartIDTextUnderlyingReceivedInvocations.append((pollStartID: pollStartID, text: text)) }
@@ -12969,7 +12969,7 @@ nonisolated class TimelineProxyMock: TimelineProxyProtocol, @unchecked Sendable 
     }
     nonisolated(unsafe) var subscribeForUpdatesClosure: (() async -> Void)?
 
-    func subscribeForUpdates() async {
+    @concurrent func subscribeForUpdates() async {
         subscribeForUpdatesCallsCountLock.withLock { subscribeForUpdatesUnderlyingCallsCount += 1 }
         await subscribeForUpdatesClosure?()
     }
@@ -13036,7 +13036,7 @@ nonisolated class TimelineProxyMock: TimelineProxyProtocol, @unchecked Sendable 
     }
     nonisolated(unsafe) var messageEventContentForClosure: ((TimelineItemIdentifier) async -> RoomMessageEventContentWithoutRelation?)?
 
-    func messageEventContent(for timelineItemID: TimelineItemIdentifier) async -> RoomMessageEventContentWithoutRelation? {
+    @concurrent func messageEventContent(for timelineItemID: TimelineItemIdentifier) async -> RoomMessageEventContentWithoutRelation? {
         messageEventContentForCallsCountLock.withLock { messageEventContentForUnderlyingCallsCount += 1 }
         messageEventContentForReceivedTimelineItemID = timelineItemID
         messageEventContentForReceivedInvocationsLock.withLock { messageEventContentForUnderlyingReceivedInvocations.append(timelineItemID) }
@@ -13109,7 +13109,7 @@ nonisolated class TimelineProxyMock: TimelineProxyProtocol, @unchecked Sendable 
     }
     nonisolated(unsafe) var paginateBackwardsRequestSizeClosure: ((UInt16) async -> Result<Void, TimelineProxyError>)?
 
-    func paginateBackwards(requestSize: UInt16) async -> Result<Void, TimelineProxyError> {
+    @concurrent func paginateBackwards(requestSize: UInt16) async -> Result<Void, TimelineProxyError> {
         paginateBackwardsRequestSizeCallsCountLock.withLock { paginateBackwardsRequestSizeUnderlyingCallsCount += 1 }
         paginateBackwardsRequestSizeReceivedRequestSize = requestSize
         paginateBackwardsRequestSizeReceivedInvocationsLock.withLock { paginateBackwardsRequestSizeUnderlyingReceivedInvocations.append(requestSize) }
@@ -13151,7 +13151,7 @@ nonisolated class TimelineProxyMock: TimelineProxyProtocol, @unchecked Sendable 
     }
     nonisolated(unsafe) var paginateForwardsRequestSizeClosure: ((UInt16) async -> Result<Void, TimelineProxyError>)?
 
-    func paginateForwards(requestSize: UInt16) async -> Result<Void, TimelineProxyError> {
+    @concurrent func paginateForwards(requestSize: UInt16) async -> Result<Void, TimelineProxyError> {
         paginateForwardsRequestSizeCallsCountLock.withLock { paginateForwardsRequestSizeUnderlyingCallsCount += 1 }
         paginateForwardsRequestSizeReceivedRequestSize = requestSize
         paginateForwardsRequestSizeReceivedInvocationsLock.withLock { paginateForwardsRequestSizeUnderlyingReceivedInvocations.append(requestSize) }
@@ -13193,7 +13193,7 @@ nonisolated class TimelineProxyMock: TimelineProxyProtocol, @unchecked Sendable 
     }
     nonisolated(unsafe) var editNewContentClosure: ((TimelineItemIdentifier.EventOrTransactionID, EditedContent) async -> Result<Void, TimelineProxyError>)?
 
-    func edit(_ eventOrTransactionID: TimelineItemIdentifier.EventOrTransactionID, newContent: EditedContent) async -> Result<Void, TimelineProxyError> {
+    @concurrent func edit(_ eventOrTransactionID: TimelineItemIdentifier.EventOrTransactionID, newContent: EditedContent) async -> Result<Void, TimelineProxyError> {
         editNewContentCallsCountLock.withLock { editNewContentUnderlyingCallsCount += 1 }
         editNewContentReceivedArguments = (eventOrTransactionID: eventOrTransactionID, newContent: newContent)
         editNewContentReceivedInvocationsLock.withLock { editNewContentUnderlyingReceivedInvocations.append((eventOrTransactionID: eventOrTransactionID, newContent: newContent)) }
@@ -13235,7 +13235,7 @@ nonisolated class TimelineProxyMock: TimelineProxyProtocol, @unchecked Sendable 
     }
     nonisolated(unsafe) var redactReasonClosure: ((TimelineItemIdentifier.EventOrTransactionID, String?) async -> Result<Void, TimelineProxyError>)?
 
-    func redact(_ eventOrTransactionID: TimelineItemIdentifier.EventOrTransactionID, reason: String?) async -> Result<Void, TimelineProxyError> {
+    @concurrent func redact(_ eventOrTransactionID: TimelineItemIdentifier.EventOrTransactionID, reason: String?) async -> Result<Void, TimelineProxyError> {
         redactReasonCallsCountLock.withLock { redactReasonUnderlyingCallsCount += 1 }
         redactReasonReceivedArguments = (eventOrTransactionID: eventOrTransactionID, reason: reason)
         redactReasonReceivedInvocationsLock.withLock { redactReasonUnderlyingReceivedInvocations.append((eventOrTransactionID: eventOrTransactionID, reason: reason)) }
@@ -13277,7 +13277,7 @@ nonisolated class TimelineProxyMock: TimelineProxyProtocol, @unchecked Sendable 
     }
     nonisolated(unsafe) var pinEventIDClosure: ((String) async -> Result<Bool, TimelineProxyError>)?
 
-    func pin(eventID: String) async -> Result<Bool, TimelineProxyError> {
+    @concurrent func pin(eventID: String) async -> Result<Bool, TimelineProxyError> {
         pinEventIDCallsCountLock.withLock { pinEventIDUnderlyingCallsCount += 1 }
         pinEventIDReceivedEventID = eventID
         pinEventIDReceivedInvocationsLock.withLock { pinEventIDUnderlyingReceivedInvocations.append(eventID) }
@@ -13319,7 +13319,7 @@ nonisolated class TimelineProxyMock: TimelineProxyProtocol, @unchecked Sendable 
     }
     nonisolated(unsafe) var unpinEventIDClosure: ((String) async -> Result<Bool, TimelineProxyError>)?
 
-    func unpin(eventID: String) async -> Result<Bool, TimelineProxyError> {
+    @concurrent func unpin(eventID: String) async -> Result<Bool, TimelineProxyError> {
         unpinEventIDCallsCountLock.withLock { unpinEventIDUnderlyingCallsCount += 1 }
         unpinEventIDReceivedEventID = eventID
         unpinEventIDReceivedInvocationsLock.withLock { unpinEventIDUnderlyingReceivedInvocations.append(eventID) }
@@ -13349,7 +13349,7 @@ nonisolated class TimelineProxyMock: TimelineProxyProtocol, @unchecked Sendable 
     }
     nonisolated(unsafe) var sendAudioUrlAudioInfoCaptionRequestHandleClosure: ((URL, AudioInfo, String?, @MainActor (SendAttachmentJoinHandleProtocol) -> Void) async -> Result<Void, TimelineProxyError>)?
 
-    func sendAudio(url: URL, audioInfo: AudioInfo, caption: String?, requestHandle: @MainActor (SendAttachmentJoinHandleProtocol) -> Void) async -> Result<Void, TimelineProxyError> {
+    @concurrent func sendAudio(url: URL, audioInfo: AudioInfo, caption: String?, requestHandle: @MainActor (SendAttachmentJoinHandleProtocol) -> Void) async -> Result<Void, TimelineProxyError> {
         sendAudioUrlAudioInfoCaptionRequestHandleCallsCountLock.withLock { sendAudioUrlAudioInfoCaptionRequestHandleUnderlyingCallsCount += 1 }
         if let sendAudioUrlAudioInfoCaptionRequestHandleClosure = sendAudioUrlAudioInfoCaptionRequestHandleClosure {
             return await sendAudioUrlAudioInfoCaptionRequestHandleClosure(url, audioInfo, caption, requestHandle)
@@ -13377,7 +13377,7 @@ nonisolated class TimelineProxyMock: TimelineProxyProtocol, @unchecked Sendable 
     }
     nonisolated(unsafe) var sendFileUrlFileInfoCaptionRequestHandleClosure: ((URL, FileInfo, String?, @MainActor (SendAttachmentJoinHandleProtocol) -> Void) async -> Result<Void, TimelineProxyError>)?
 
-    func sendFile(url: URL, fileInfo: FileInfo, caption: String?, requestHandle: @MainActor (SendAttachmentJoinHandleProtocol) -> Void) async -> Result<Void, TimelineProxyError> {
+    @concurrent func sendFile(url: URL, fileInfo: FileInfo, caption: String?, requestHandle: @MainActor (SendAttachmentJoinHandleProtocol) -> Void) async -> Result<Void, TimelineProxyError> {
         sendFileUrlFileInfoCaptionRequestHandleCallsCountLock.withLock { sendFileUrlFileInfoCaptionRequestHandleUnderlyingCallsCount += 1 }
         if let sendFileUrlFileInfoCaptionRequestHandleClosure = sendFileUrlFileInfoCaptionRequestHandleClosure {
             return await sendFileUrlFileInfoCaptionRequestHandleClosure(url, fileInfo, caption, requestHandle)
@@ -13405,7 +13405,7 @@ nonisolated class TimelineProxyMock: TimelineProxyProtocol, @unchecked Sendable 
     }
     nonisolated(unsafe) var sendImageUrlThumbnailURLImageInfoCaptionRequestHandleClosure: ((URL, URL, ImageInfo, String?, @MainActor (SendAttachmentJoinHandleProtocol) -> Void) async -> Result<Void, TimelineProxyError>)?
 
-    func sendImage(url: URL, thumbnailURL: URL, imageInfo: ImageInfo, caption: String?, requestHandle: @MainActor (SendAttachmentJoinHandleProtocol) -> Void) async -> Result<Void, TimelineProxyError> {
+    @concurrent func sendImage(url: URL, thumbnailURL: URL, imageInfo: ImageInfo, caption: String?, requestHandle: @MainActor (SendAttachmentJoinHandleProtocol) -> Void) async -> Result<Void, TimelineProxyError> {
         sendImageUrlThumbnailURLImageInfoCaptionRequestHandleCallsCountLock.withLock { sendImageUrlThumbnailURLImageInfoCaptionRequestHandleUnderlyingCallsCount += 1 }
         if let sendImageUrlThumbnailURLImageInfoCaptionRequestHandleClosure = sendImageUrlThumbnailURLImageInfoCaptionRequestHandleClosure {
             return await sendImageUrlThumbnailURLImageInfoCaptionRequestHandleClosure(url, thumbnailURL, imageInfo, caption, requestHandle)
@@ -13445,7 +13445,7 @@ nonisolated class TimelineProxyMock: TimelineProxyProtocol, @unchecked Sendable 
     }
     nonisolated(unsafe) var sendLocationBodyGeoURIDescriptionZoomLevelAssetTypeClosure: ((String, GeoURI, String?, UInt8?, AssetType?) async -> Result<Void, TimelineProxyError>)?
 
-    func sendLocation(body: String, geoURI: GeoURI, description: String?, zoomLevel: UInt8?, assetType: AssetType?) async -> Result<Void, TimelineProxyError> {
+    @concurrent func sendLocation(body: String, geoURI: GeoURI, description: String?, zoomLevel: UInt8?, assetType: AssetType?) async -> Result<Void, TimelineProxyError> {
         sendLocationBodyGeoURIDescriptionZoomLevelAssetTypeCallsCountLock.withLock { sendLocationBodyGeoURIDescriptionZoomLevelAssetTypeUnderlyingCallsCount += 1 }
         sendLocationBodyGeoURIDescriptionZoomLevelAssetTypeReceivedArguments = (body: body, geoURI: geoURI, description: description, zoomLevel: zoomLevel, assetType: assetType)
         sendLocationBodyGeoURIDescriptionZoomLevelAssetTypeReceivedInvocationsLock.withLock { sendLocationBodyGeoURIDescriptionZoomLevelAssetTypeUnderlyingReceivedInvocations.append((body: body, geoURI: geoURI, description: description, zoomLevel: zoomLevel, assetType: assetType)) }
@@ -13475,7 +13475,7 @@ nonisolated class TimelineProxyMock: TimelineProxyProtocol, @unchecked Sendable 
     }
     nonisolated(unsafe) var sendVideoUrlThumbnailURLVideoInfoCaptionRequestHandleClosure: ((URL, URL, VideoInfo, String?, @MainActor (SendAttachmentJoinHandleProtocol) -> Void) async -> Result<Void, TimelineProxyError>)?
 
-    func sendVideo(url: URL, thumbnailURL: URL, videoInfo: VideoInfo, caption: String?, requestHandle: @MainActor (SendAttachmentJoinHandleProtocol) -> Void) async -> Result<Void, TimelineProxyError> {
+    @concurrent func sendVideo(url: URL, thumbnailURL: URL, videoInfo: VideoInfo, caption: String?, requestHandle: @MainActor (SendAttachmentJoinHandleProtocol) -> Void) async -> Result<Void, TimelineProxyError> {
         sendVideoUrlThumbnailURLVideoInfoCaptionRequestHandleCallsCountLock.withLock { sendVideoUrlThumbnailURLVideoInfoCaptionRequestHandleUnderlyingCallsCount += 1 }
         if let sendVideoUrlThumbnailURLVideoInfoCaptionRequestHandleClosure = sendVideoUrlThumbnailURLVideoInfoCaptionRequestHandleClosure {
             return await sendVideoUrlThumbnailURLVideoInfoCaptionRequestHandleClosure(url, thumbnailURL, videoInfo, caption, requestHandle)
@@ -13503,7 +13503,7 @@ nonisolated class TimelineProxyMock: TimelineProxyProtocol, @unchecked Sendable 
     }
     nonisolated(unsafe) var sendVoiceMessageUrlAudioInfoWaveformRequestHandleClosure: ((URL, AudioInfo, [Float], @MainActor (SendAttachmentJoinHandleProtocol) -> Void) async -> Result<Void, TimelineProxyError>)?
 
-    func sendVoiceMessage(url: URL, audioInfo: AudioInfo, waveform: [Float], requestHandle: @MainActor (SendAttachmentJoinHandleProtocol) -> Void) async -> Result<Void, TimelineProxyError> {
+    @concurrent func sendVoiceMessage(url: URL, audioInfo: AudioInfo, waveform: [Float], requestHandle: @MainActor (SendAttachmentJoinHandleProtocol) -> Void) async -> Result<Void, TimelineProxyError> {
         sendVoiceMessageUrlAudioInfoWaveformRequestHandleCallsCountLock.withLock { sendVoiceMessageUrlAudioInfoWaveformRequestHandleUnderlyingCallsCount += 1 }
         if let sendVoiceMessageUrlAudioInfoWaveformRequestHandleClosure = sendVoiceMessageUrlAudioInfoWaveformRequestHandleClosure {
             return await sendVoiceMessageUrlAudioInfoWaveformRequestHandleClosure(url, audioInfo, waveform, requestHandle)
@@ -13543,7 +13543,7 @@ nonisolated class TimelineProxyMock: TimelineProxyProtocol, @unchecked Sendable 
     }
     nonisolated(unsafe) var sendReadReceiptForTypeClosure: ((String, ReceiptType) async -> Result<Void, TimelineProxyError>)?
 
-    func sendReadReceipt(for eventID: String, type: ReceiptType) async -> Result<Void, TimelineProxyError> {
+    @concurrent func sendReadReceipt(for eventID: String, type: ReceiptType) async -> Result<Void, TimelineProxyError> {
         sendReadReceiptForTypeCallsCountLock.withLock { sendReadReceiptForTypeUnderlyingCallsCount += 1 }
         sendReadReceiptForTypeReceivedArguments = (eventID: eventID, type: type)
         sendReadReceiptForTypeReceivedInvocationsLock.withLock { sendReadReceiptForTypeUnderlyingReceivedInvocations.append((eventID: eventID, type: type)) }
@@ -13585,7 +13585,7 @@ nonisolated class TimelineProxyMock: TimelineProxyProtocol, @unchecked Sendable 
     }
     nonisolated(unsafe) var markAsReadReceiptTypeClosure: ((ReceiptType) async -> Result<Void, TimelineProxyError>)?
 
-    func markAsRead(receiptType: ReceiptType) async -> Result<Void, TimelineProxyError> {
+    @concurrent func markAsRead(receiptType: ReceiptType) async -> Result<Void, TimelineProxyError> {
         markAsReadReceiptTypeCallsCountLock.withLock { markAsReadReceiptTypeUnderlyingCallsCount += 1 }
         markAsReadReceiptTypeReceivedReceiptType = receiptType
         markAsReadReceiptTypeReceivedInvocationsLock.withLock { markAsReadReceiptTypeUnderlyingReceivedInvocations.append(receiptType) }
@@ -13627,7 +13627,7 @@ nonisolated class TimelineProxyMock: TimelineProxyProtocol, @unchecked Sendable 
     }
     nonisolated(unsafe) var sendMessageEventContentClosure: ((RoomMessageEventContentWithoutRelation) async -> Result<Void, TimelineProxyError>)?
 
-    func sendMessageEventContent(_ messageContent: RoomMessageEventContentWithoutRelation) async -> Result<Void, TimelineProxyError> {
+    @concurrent func sendMessageEventContent(_ messageContent: RoomMessageEventContentWithoutRelation) async -> Result<Void, TimelineProxyError> {
         sendMessageEventContentCallsCountLock.withLock { sendMessageEventContentUnderlyingCallsCount += 1 }
         sendMessageEventContentReceivedMessageContent = messageContent
         sendMessageEventContentReceivedInvocationsLock.withLock { sendMessageEventContentUnderlyingReceivedInvocations.append(messageContent) }
@@ -13669,7 +13669,7 @@ nonisolated class TimelineProxyMock: TimelineProxyProtocol, @unchecked Sendable 
     }
     nonisolated(unsafe) var sendMessageHtmlInReplyToEventIDIntentionalMentionsClosure: ((String, String?, String?, IntentionalMentions) async -> Result<Void, TimelineProxyError>)?
 
-    func sendMessage(_ message: String, html: String?, inReplyToEventID: String?, intentionalMentions: IntentionalMentions) async -> Result<Void, TimelineProxyError> {
+    @concurrent func sendMessage(_ message: String, html: String?, inReplyToEventID: String?, intentionalMentions: IntentionalMentions) async -> Result<Void, TimelineProxyError> {
         sendMessageHtmlInReplyToEventIDIntentionalMentionsCallsCountLock.withLock { sendMessageHtmlInReplyToEventIDIntentionalMentionsUnderlyingCallsCount += 1 }
         sendMessageHtmlInReplyToEventIDIntentionalMentionsReceivedArguments = (message: message, html: html, inReplyToEventID: inReplyToEventID, intentionalMentions: intentionalMentions)
         sendMessageHtmlInReplyToEventIDIntentionalMentionsReceivedInvocationsLock.withLock { sendMessageHtmlInReplyToEventIDIntentionalMentionsUnderlyingReceivedInvocations.append((message: message, html: html, inReplyToEventID: inReplyToEventID, intentionalMentions: intentionalMentions)) }
@@ -13711,7 +13711,7 @@ nonisolated class TimelineProxyMock: TimelineProxyProtocol, @unchecked Sendable 
     }
     nonisolated(unsafe) var toggleReactionToClosure: ((String, TimelineItemIdentifier.EventOrTransactionID) async -> Result<Void, TimelineProxyError>)?
 
-    func toggleReaction(_ reaction: String, to eventID: TimelineItemIdentifier.EventOrTransactionID) async -> Result<Void, TimelineProxyError> {
+    @concurrent func toggleReaction(_ reaction: String, to eventID: TimelineItemIdentifier.EventOrTransactionID) async -> Result<Void, TimelineProxyError> {
         toggleReactionToCallsCountLock.withLock { toggleReactionToUnderlyingCallsCount += 1 }
         toggleReactionToReceivedArguments = (reaction: reaction, eventID: eventID)
         toggleReactionToReceivedInvocationsLock.withLock { toggleReactionToUnderlyingReceivedInvocations.append((reaction: reaction, eventID: eventID)) }
@@ -13753,7 +13753,7 @@ nonisolated class TimelineProxyMock: TimelineProxyProtocol, @unchecked Sendable 
     }
     nonisolated(unsafe) var createPollQuestionAnswersPollKindClosure: ((String, [String], Poll.Kind) async -> Result<Void, TimelineProxyError>)?
 
-    func createPoll(question: String, answers: [String], pollKind: Poll.Kind) async -> Result<Void, TimelineProxyError> {
+    @concurrent func createPoll(question: String, answers: [String], pollKind: Poll.Kind) async -> Result<Void, TimelineProxyError> {
         createPollQuestionAnswersPollKindCallsCountLock.withLock { createPollQuestionAnswersPollKindUnderlyingCallsCount += 1 }
         createPollQuestionAnswersPollKindReceivedArguments = (question: question, answers: answers, pollKind: pollKind)
         createPollQuestionAnswersPollKindReceivedInvocationsLock.withLock { createPollQuestionAnswersPollKindUnderlyingReceivedInvocations.append((question: question, answers: answers, pollKind: pollKind)) }
@@ -13795,7 +13795,7 @@ nonisolated class TimelineProxyMock: TimelineProxyProtocol, @unchecked Sendable 
     }
     nonisolated(unsafe) var editPollOriginalQuestionAnswersPollKindClosure: ((String, String, [String], Poll.Kind) async -> Result<Void, TimelineProxyError>)?
 
-    func editPoll(original eventID: String, question: String, answers: [String], pollKind: Poll.Kind) async -> Result<Void, TimelineProxyError> {
+    @concurrent func editPoll(original eventID: String, question: String, answers: [String], pollKind: Poll.Kind) async -> Result<Void, TimelineProxyError> {
         editPollOriginalQuestionAnswersPollKindCallsCountLock.withLock { editPollOriginalQuestionAnswersPollKindUnderlyingCallsCount += 1 }
         editPollOriginalQuestionAnswersPollKindReceivedArguments = (eventID: eventID, question: question, answers: answers, pollKind: pollKind)
         editPollOriginalQuestionAnswersPollKindReceivedInvocationsLock.withLock { editPollOriginalQuestionAnswersPollKindUnderlyingReceivedInvocations.append((eventID: eventID, question: question, answers: answers, pollKind: pollKind)) }
@@ -13837,7 +13837,7 @@ nonisolated class TimelineProxyMock: TimelineProxyProtocol, @unchecked Sendable 
     }
     nonisolated(unsafe) var sendPollResponsePollStartIDAnswersClosure: ((String, [String]) async -> Result<Void, TimelineProxyError>)?
 
-    func sendPollResponse(pollStartID: String, answers: [String]) async -> Result<Void, TimelineProxyError> {
+    @concurrent func sendPollResponse(pollStartID: String, answers: [String]) async -> Result<Void, TimelineProxyError> {
         sendPollResponsePollStartIDAnswersCallsCountLock.withLock { sendPollResponsePollStartIDAnswersUnderlyingCallsCount += 1 }
         sendPollResponsePollStartIDAnswersReceivedArguments = (pollStartID: pollStartID, answers: answers)
         sendPollResponsePollStartIDAnswersReceivedInvocationsLock.withLock { sendPollResponsePollStartIDAnswersUnderlyingReceivedInvocations.append((pollStartID: pollStartID, answers: answers)) }
@@ -13879,7 +13879,7 @@ nonisolated class TimelineProxyMock: TimelineProxyProtocol, @unchecked Sendable 
     }
     nonisolated(unsafe) var endPollPollStartIDTextClosure: ((String, String) async -> Result<Void, TimelineProxyError>)?
 
-    func endPoll(pollStartID: String, text: String) async -> Result<Void, TimelineProxyError> {
+    @concurrent func endPoll(pollStartID: String, text: String) async -> Result<Void, TimelineProxyError> {
         endPollPollStartIDTextCallsCountLock.withLock { endPollPollStartIDTextUnderlyingCallsCount += 1 }
         endPollPollStartIDTextReceivedArguments = (pollStartID: pollStartID, text: text)
         endPollPollStartIDTextReceivedInvocationsLock.withLock { endPollPollStartIDTextUnderlyingReceivedInvocations.append((pollStartID: pollStartID, text: text)) }
@@ -13921,7 +13921,7 @@ nonisolated class TimelineProxyMock: TimelineProxyProtocol, @unchecked Sendable 
     }
     nonisolated(unsafe) var getLoadedReplyDetailsEventIDClosure: ((String) async -> Result<InReplyToDetails, TimelineProxyError>)?
 
-    func getLoadedReplyDetails(eventID: String) async -> Result<InReplyToDetails, TimelineProxyError> {
+    @concurrent func getLoadedReplyDetails(eventID: String) async -> Result<InReplyToDetails, TimelineProxyError> {
         getLoadedReplyDetailsEventIDCallsCountLock.withLock { getLoadedReplyDetailsEventIDUnderlyingCallsCount += 1 }
         getLoadedReplyDetailsEventIDReceivedEventID = eventID
         getLoadedReplyDetailsEventIDReceivedInvocationsLock.withLock { getLoadedReplyDetailsEventIDUnderlyingReceivedInvocations.append(eventID) }
@@ -14008,7 +14008,7 @@ nonisolated class UserDiscoveryServiceMock: UserDiscoveryServiceProtocol, @unche
     }
     nonisolated(unsafe) var searchProfilesWithClosure: ((String) async -> Result<[UserProfileProxy], UserDiscoveryErrorType>)?
 
-    func searchProfiles(with searchQuery: String) async -> Result<[UserProfileProxy], UserDiscoveryErrorType> {
+    @concurrent func searchProfiles(with searchQuery: String) async -> Result<[UserProfileProxy], UserDiscoveryErrorType> {
         searchProfilesWithCallsCountLock.withLock { searchProfilesWithUnderlyingCallsCount += 1 }
         searchProfilesWithReceivedSearchQuery = searchQuery
         searchProfilesWithReceivedInvocationsLock.withLock { searchProfilesWithUnderlyingReceivedInvocations.append(searchQuery) }
@@ -14201,7 +14201,7 @@ nonisolated class UserNotificationCenterMock: UserNotificationCenterProtocol, @u
     }
     nonisolated(unsafe) var addClosure: ((UNNotificationRequest) async throws -> Void)?
 
-    func add(_ request: UNNotificationRequest) async throws {
+    @concurrent func add(_ request: UNNotificationRequest) async throws {
         if let error = addThrowableError {
             throw error
         }
@@ -14243,7 +14243,7 @@ nonisolated class UserNotificationCenterMock: UserNotificationCenterProtocol, @u
     }
     nonisolated(unsafe) var requestAuthorizationOptionsClosure: ((UNAuthorizationOptions) async throws -> Bool)?
 
-    func requestAuthorization(options: UNAuthorizationOptions) async throws -> Bool {
+    @concurrent func requestAuthorization(options: UNAuthorizationOptions) async throws -> Bool {
         if let error = requestAuthorizationOptionsThrowableError {
             throw error
         }
@@ -14276,7 +14276,7 @@ nonisolated class UserNotificationCenterMock: UserNotificationCenterProtocol, @u
     }
     nonisolated(unsafe) var deliveredNotificationsClosure: (() async -> [UNNotification])?
 
-    func deliveredNotifications() async -> [UNNotification] {
+    @concurrent func deliveredNotifications() async -> [UNNotification] {
         deliveredNotificationsCallsCountLock.withLock { deliveredNotificationsUnderlyingCallsCount += 1 }
         if let deliveredNotificationsClosure = deliveredNotificationsClosure {
             return await deliveredNotificationsClosure()
@@ -14366,7 +14366,7 @@ nonisolated class UserNotificationCenterMock: UserNotificationCenterProtocol, @u
     }
     nonisolated(unsafe) var authorizationStatusClosure: (() async -> UNAuthorizationStatus)?
 
-    func authorizationStatus() async -> UNAuthorizationStatus {
+    @concurrent func authorizationStatus() async -> UNAuthorizationStatus {
         authorizationStatusCallsCountLock.withLock { authorizationStatusUnderlyingCallsCount += 1 }
         if let authorizationStatusClosure = authorizationStatusClosure {
             return await authorizationStatusClosure()
@@ -14394,7 +14394,7 @@ nonisolated class UserNotificationCenterMock: UserNotificationCenterProtocol, @u
     }
     nonisolated(unsafe) var notificationSettingsClosure: (() async -> UNNotificationSettings)?
 
-    func notificationSettings() async -> UNNotificationSettings {
+    @concurrent func notificationSettings() async -> UNNotificationSettings {
         notificationSettingsCallsCountLock.withLock { notificationSettingsUnderlyingCallsCount += 1 }
         if let notificationSettingsClosure = notificationSettingsClosure {
             return await notificationSettingsClosure()
@@ -14486,7 +14486,7 @@ nonisolated class UserSessionStoreMock: UserSessionStoreProtocol, @unchecked Sen
     }
     nonisolated(unsafe) var restoreUserSessionClosure: (() async -> Result<UserSessionProtocol, UserSessionStoreError>)?
 
-    func restoreUserSession() async -> Result<UserSessionProtocol, UserSessionStoreError> {
+    @concurrent func restoreUserSession() async -> Result<UserSessionProtocol, UserSessionStoreError> {
         restoreUserSessionCallsCountLock.withLock { restoreUserSessionUnderlyingCallsCount += 1 }
         if let restoreUserSessionClosure = restoreUserSessionClosure {
             return await restoreUserSessionClosure()
@@ -14526,7 +14526,7 @@ nonisolated class UserSessionStoreMock: UserSessionStoreProtocol, @unchecked Sen
     }
     nonisolated(unsafe) var userSessionForSessionDirectoriesPassphraseClosure: ((ClientProtocol, SessionDirectories, String) async -> Result<UserSessionProtocol, UserSessionStoreError>)?
 
-    func userSession(for client: ClientProtocol, sessionDirectories: SessionDirectories, passphrase: String) async -> Result<UserSessionProtocol, UserSessionStoreError> {
+    @concurrent func userSession(for client: ClientProtocol, sessionDirectories: SessionDirectories, passphrase: String) async -> Result<UserSessionProtocol, UserSessionStoreError> {
         userSessionForSessionDirectoriesPassphraseCallsCountLock.withLock { userSessionForSessionDirectoriesPassphraseUnderlyingCallsCount += 1 }
         userSessionForSessionDirectoriesPassphraseReceivedArguments = (client: client, sessionDirectories: sessionDirectories, passphrase: passphrase)
         userSessionForSessionDirectoriesPassphraseReceivedInvocationsLock.withLock { userSessionForSessionDirectoriesPassphraseUnderlyingReceivedInvocations.append((client: client, sessionDirectories: sessionDirectories, passphrase: passphrase)) }
@@ -14712,7 +14712,7 @@ nonisolated class VoiceMessageMediaManagerMock: VoiceMessageMediaManagerProtocol
     }
     nonisolated(unsafe) var loadVoiceMessageFromSourceBodyClosure: ((MediaSourceProxy, String?) async throws -> URL)?
 
-    func loadVoiceMessageFromSource(_ source: MediaSourceProxy, body: String?) async throws -> URL {
+    @concurrent func loadVoiceMessageFromSource(_ source: MediaSourceProxy, body: String?) async throws -> URL {
         if let error = loadVoiceMessageFromSourceBodyThrowableError {
             throw error
         }
@@ -14753,7 +14753,7 @@ nonisolated class VoiceMessageRecorderMock: VoiceMessageRecorderProtocol, @unche
     }
     nonisolated(unsafe) var startRecordingClosure: (() async -> Void)?
 
-    func startRecording() async {
+    @concurrent func startRecording() async {
         startRecordingCallsCountLock.withLock { startRecordingUnderlyingCallsCount += 1 }
         await startRecordingClosure?()
     }
@@ -14770,7 +14770,7 @@ nonisolated class VoiceMessageRecorderMock: VoiceMessageRecorderProtocol, @unche
     }
     nonisolated(unsafe) var stopRecordingClosure: (() async -> Void)?
 
-    func stopRecording() async {
+    @concurrent func stopRecording() async {
         stopRecordingCallsCountLock.withLock { stopRecordingUnderlyingCallsCount += 1 }
         await stopRecordingClosure?()
     }
@@ -14787,7 +14787,7 @@ nonisolated class VoiceMessageRecorderMock: VoiceMessageRecorderProtocol, @unche
     }
     nonisolated(unsafe) var cancelRecordingClosure: (() async -> Void)?
 
-    func cancelRecording() async {
+    @concurrent func cancelRecording() async {
         cancelRecordingCallsCountLock.withLock { cancelRecordingUnderlyingCallsCount += 1 }
         await cancelRecordingClosure?()
     }
@@ -14811,7 +14811,7 @@ nonisolated class VoiceMessageRecorderMock: VoiceMessageRecorderProtocol, @unche
     }
     nonisolated(unsafe) var startPlaybackClosure: (() async -> Result<Void, VoiceMessageRecorderError>)?
 
-    func startPlayback() async -> Result<Void, VoiceMessageRecorderError> {
+    @concurrent func startPlayback() async -> Result<Void, VoiceMessageRecorderError> {
         startPlaybackCallsCountLock.withLock { startPlaybackUnderlyingCallsCount += 1 }
         if let startPlaybackClosure = startPlaybackClosure {
             return await startPlaybackClosure()
@@ -14849,7 +14849,7 @@ nonisolated class VoiceMessageRecorderMock: VoiceMessageRecorderProtocol, @unche
     }
     nonisolated(unsafe) var stopPlaybackClosure: (() async -> Void)?
 
-    func stopPlayback() async {
+    @concurrent func stopPlayback() async {
         stopPlaybackCallsCountLock.withLock { stopPlaybackUnderlyingCallsCount += 1 }
         await stopPlaybackClosure?()
     }
@@ -14878,7 +14878,7 @@ nonisolated class VoiceMessageRecorderMock: VoiceMessageRecorderProtocol, @unche
     }
     nonisolated(unsafe) var seekPlaybackToClosure: ((Double) async -> Void)?
 
-    func seekPlayback(to progress: Double) async {
+    @concurrent func seekPlayback(to progress: Double) async {
         seekPlaybackToCallsCountLock.withLock { seekPlaybackToUnderlyingCallsCount += 1 }
         seekPlaybackToReceivedProgress = progress
         seekPlaybackToReceivedInvocationsLock.withLock { seekPlaybackToUnderlyingReceivedInvocations.append(progress) }
@@ -14897,7 +14897,7 @@ nonisolated class VoiceMessageRecorderMock: VoiceMessageRecorderProtocol, @unche
     }
     nonisolated(unsafe) var deleteRecordingClosure: (() async -> Void)?
 
-    func deleteRecording() async {
+    @concurrent func deleteRecording() async {
         deleteRecordingCallsCountLock.withLock { deleteRecordingUnderlyingCallsCount += 1 }
         await deleteRecordingClosure?()
     }
@@ -14933,7 +14933,7 @@ nonisolated class VoiceMessageRecorderMock: VoiceMessageRecorderProtocol, @unche
     }
     nonisolated(unsafe) var sendVoiceMessageTimelineControllerAudioConverterClosure: ((TimelineControllerProtocol, AudioConverterProtocol) async -> Result<Void, VoiceMessageRecorderError>)?
 
-    func sendVoiceMessage(timelineController: TimelineControllerProtocol, audioConverter: AudioConverterProtocol) async -> Result<Void, VoiceMessageRecorderError> {
+    @concurrent func sendVoiceMessage(timelineController: TimelineControllerProtocol, audioConverter: AudioConverterProtocol) async -> Result<Void, VoiceMessageRecorderError> {
         sendVoiceMessageTimelineControllerAudioConverterCallsCountLock.withLock { sendVoiceMessageTimelineControllerAudioConverterUnderlyingCallsCount += 1 }
         sendVoiceMessageTimelineControllerAudioConverterReceivedArguments = (timelineController: timelineController, audioConverter: audioConverter)
         sendVoiceMessageTimelineControllerAudioConverterReceivedInvocationsLock.withLock { sendVoiceMessageTimelineControllerAudioConverterUnderlyingReceivedInvocations.append((timelineController: timelineController, audioConverter: audioConverter)) }

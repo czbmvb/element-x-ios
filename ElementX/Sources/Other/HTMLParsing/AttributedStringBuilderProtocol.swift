@@ -8,7 +8,7 @@
 
 import Foundation
 
-struct AttributedStringBuilderComponent: Hashable, Identifiable {
+nonisolated struct AttributedStringBuilderComponent: Hashable, Identifiable {
     enum ComponentType {
         case plainText
         case blockquote
