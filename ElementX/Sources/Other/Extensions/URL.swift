@@ -162,7 +162,7 @@ nonisolated extension URL {
 
 // MARK: - Helpers
 
-extension URL: @retroactive ExpressibleByStringLiteral {
+nonisolated extension URL: @retroactive ExpressibleByStringLiteral {
     public init(stringLiteral value: StaticString) {
         guard let url = URL(string: "\(value)") else {
             fatalError("The static string used to create this URL is invalid")
@@ -177,7 +177,7 @@ extension URL: @retroactive ExpressibleByStringLiteral {
     }
 }
 
-extension String {
+nonisolated extension String {
     /// Assumes that the string is a URL and sanitises it for use as the name of a directory.
     func asURLDirectoryName() -> String {
         replacingOccurrences(of: "https://", with: "")

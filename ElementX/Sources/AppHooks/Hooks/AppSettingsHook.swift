@@ -9,7 +9,7 @@
 import Foundation
 
 nonisolated protocol AppSettingsHookProtocol: Sendable {
-    func configure(_ appSettings: AppSettings) -> AppSettings
+    @MainActor func configure(_ appSettings: AppSettings) -> AppSettings
 }
 
 struct DefaultAppSettingsHook: AppSettingsHookProtocol {

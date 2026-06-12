@@ -9,8 +9,8 @@
 import Foundation
 
 nonisolated protocol RoomScreenHookProtocol: Sendable {
-    func configure(with userSession: UserSessionProtocol?) async
-    func update(_ viewState: RoomScreenViewState) -> RoomScreenViewState
+    @MainActor func configure(with userSession: UserSessionProtocol?) async
+    @MainActor func update(_ viewState: RoomScreenViewState) -> RoomScreenViewState
 }
 
 struct DefaultRoomScreenHook: RoomScreenHookProtocol {

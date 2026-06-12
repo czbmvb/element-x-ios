@@ -9,7 +9,7 @@
 import Foundation
 
 nonisolated protocol OAuthPresenterHookProtocol: Sendable {
-    func update(_ url: URL) -> URL
+    @MainActor func update(_ url: URL) -> URL
 }
 
 struct DefaultOAuthPresenterHook: OAuthPresenterHookProtocol {
