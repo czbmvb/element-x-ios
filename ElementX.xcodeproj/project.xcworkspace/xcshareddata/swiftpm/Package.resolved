@@ -1,5 +1,5 @@
 {
-  "originHash" : "a1665aad652969a0e828e2a38b91191daf1e545934eb12c9b2e5b68056429e8d",
+  "originHash" : "7b016ae1ab58c152ea5af13571332090a48c53e2b8da1caeb16599e0b2458f55",
   "pins" : [
     {
       "identity" : "compound-design-tokens",
@@ -158,8 +158,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/element-hq/matrix-rich-text-editor-swift",
       "state" : {
-        "revision" : "e63cbc50e46d5ae94f1b4013bbb3cb6e898aabb9",
-        "version" : "2.41.3"
+        "revision" : "c0877fb9323d1ec2de56e4fe2da97f73cac36c38",
+        "version" : "2.42.0"
       }
     },
     {

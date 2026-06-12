@@ -14,26 +14,28 @@ extension Observable {
     /// https://github.com/swiftlang/swift-evolution/blob/main/proposals/0475-observed.md
     ///
     /// - Parameter property: The key path to the property you would like to observe.
-    func observe<Value>(_ property: KeyPath<Self, Value>) -> AsyncStream<Value> {
-        AsyncStream { continuation in
-            let isActive = Mutex(true)
-            
-            @Sendable func observe() {
-                let value = withObservationTracking {
-                    self[keyPath: property]
-                } onChange: {
-                    // Handle the update on the next run loop as this is willSet not didSet.
-                    DispatchQueue.main.async {
-                        guard isActive.withLock({ $0 }) else { return }
-                        observe()
+    func observe<Value: Sendable>(_ property: KeyPath<Self, Value>) -> AsyncStream<Value> {
+        let (stream, continuation) = AsyncStream<Value>.makeStream()
+        
+        let task = Task { @MainActor in
+            while !Task.isCancelled {
+                await withCheckedContinuation { changeContinuation in
+                    let value = withObservationTracking {
+                        self[keyPath: property]
+                    } onChange: {
+                        // Handle the update on the next run loop as this is willSet not didSet.
+                        DispatchQueue.main.async {
+                            changeContinuation.resume()
+                        }
                     }
+                    
+                    continuation.yield(value)
                 }
-                continuation.yield(value)
             }
-            
-            continuation.onTermination = { _ in isActive.withLock { $0 = false } }
-            
-            observe()
         }
+        
+        continuation.onTermination = { _ in task.cancel() }
+        
+        return stream
     }
 }

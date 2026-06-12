@@ -21,7 +21,7 @@ struct AttributedStringBuilderComponent: Hashable, Identifiable {
     let type: ComponentType
 }
 
-protocol AttributedStringBuilderProtocol {
+nonisolated protocol AttributedStringBuilderProtocol: Sendable {
     func fromPlain(_ string: String?) -> AttributedString?
     
     func fromHTML(_ htmlString: String?) -> AttributedString?

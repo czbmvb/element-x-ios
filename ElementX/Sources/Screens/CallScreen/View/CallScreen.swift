@@ -168,6 +168,9 @@ private struct CallView: UIViewRepresentable {
                     if let error {
                         continuaton.resume(throwing: error)
                     } else {
+                        // The completion is called on the main thread which the continuation
+                        // also resumes on, so the result never actually crosses threads.
+                        nonisolated(unsafe) let result = result
                         continuaton.resume(returning: result)
                     }
                 }

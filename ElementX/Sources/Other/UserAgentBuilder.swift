@@ -13,7 +13,7 @@ import UIKit
 import DeviceKit
 #endif
 
-enum UserAgentBuilder {
+nonisolated enum UserAgentBuilder {
     static func makeASCIIUserAgent() -> String {
         makeUserAgent()?.asciified() ?? "unknown"
     }

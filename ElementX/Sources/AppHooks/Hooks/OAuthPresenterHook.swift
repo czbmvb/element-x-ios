@@ -8,7 +8,7 @@
 
 import Foundation
 
-protocol OAuthPresenterHookProtocol {
+nonisolated protocol OAuthPresenterHookProtocol: Sendable {
     func update(_ url: URL) -> URL
 }
 

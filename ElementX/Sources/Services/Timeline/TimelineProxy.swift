@@ -31,12 +31,32 @@ final class TimelineProxy: TimelineProxyProtocol {
     }
     
     deinit {
+        backPaginationStatusContinuation.finish()
         backPaginationStateObservationToken?.cancel()
     }
+    
+    /// Bridge from the SDK's synchronous callback into Swift Concurrency. Yielding is safe from any
+    /// thread; a single long-lived `for await` consumer (set up in `init`) applies the status updates
+    /// on the main actor in FIFO order.
+    private let backPaginationStatusContinuation: AsyncStream<PaginationStatus>.Continuation
     
     init(timeline: Timeline, kind: TimelineKind) {
         self.timeline = timeline
         self.kind = kind
+        
+        let (backPaginationStatusStream, backPaginationStatusContinuation) = AsyncStream<PaginationStatus>.makeStream()
+        self.backPaginationStatusContinuation = backPaginationStatusContinuation
+        
+        Task { [weak self] in
+            for await status in backPaginationStatusStream {
+                switch status {
+                case .idle(let hitStartOfTimeline):
+                    self?.backPaginationStateSubject.send(hitStartOfTimeline ? .endReached : .idle)
+                case .paginating:
+                    self?.backPaginationStateSubject.send(.paginating)
+                }
+            }
+        }
     }
     
     func subscribeForUpdates() async {
@@ -582,17 +602,8 @@ final class TimelineProxy: TimelineProxyProtocol {
     private func subscribeToPagination() async {
         switch kind {
         case .live:
-            let backPaginationListener = SDKListener<PaginationStatus> { [weak self] status in
-                guard let self else {
-                    return
-                }
-                
-                switch status {
-                case .idle(let hitStartOfTimeline):
-                    backPaginationStateSubject.send(hitStartOfTimeline ? .endReached : .idle)
-                case .paginating:
-                    backPaginationStateSubject.send(.paginating)
-                }
+            let backPaginationListener = SDKListener<PaginationStatus> { [backPaginationStatusContinuation] status in
+                backPaginationStatusContinuation.yield(status)
             }
             
             do {

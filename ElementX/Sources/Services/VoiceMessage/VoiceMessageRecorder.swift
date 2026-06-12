@@ -51,7 +51,7 @@ class VoiceMessageRecorder: VoiceMessageRecorderProtocol {
         addObservers()
     }
     
-    deinit {
+    isolated deinit {
         removeObservers()
     }
     

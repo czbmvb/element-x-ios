@@ -8,7 +8,7 @@
 
 import Foundation
 
-protocol AppSettingsHookProtocol {
+nonisolated protocol AppSettingsHookProtocol: Sendable {
     func configure(_ appSettings: AppSettings) -> AppSettings
 }
 

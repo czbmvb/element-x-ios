@@ -290,11 +290,15 @@ private enum MultipartFormDataType {
 }
 
 extension BugReportService: URLSessionTaskDelegate {
-    func urlSession(_ session: URLSession, didCreateTask task: URLSessionTask) {
-        task.progress.publisher(for: \.fractionCompleted)
-            .sink { [weak self] value in
-                self?.progressSubject.send(value)
-            }
-            .store(in: &cancellables)
+    /// URLSession calls its delegate on a background queue, hop to the main actor
+    /// where the service lives.
+    nonisolated func urlSession(_ session: URLSession, didCreateTask task: URLSessionTask) {
+        Task { @MainActor in
+            task.progress.publisher(for: \.fractionCompleted)
+                .sink { [weak self] value in
+                    self?.progressSubject.send(value)
+                }
+                .store(in: &cancellables)
+        }
     }
 }

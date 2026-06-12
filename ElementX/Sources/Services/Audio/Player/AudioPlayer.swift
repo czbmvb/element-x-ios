@@ -82,7 +82,7 @@ class AudioPlayer: NSObject, AudioPlayerProtocol {
     
     private var isStopped = true
     
-    deinit {
+    isolated deinit {
         deinitInProgress = true
         stop()
         unloadContent()

@@ -11,7 +11,7 @@ import MatrixRustSDK
 import UserNotifications
 
 // sourcery: AutoMockable
-protocol NotificationItemProxyProtocol {
+nonisolated protocol NotificationItemProxyProtocol {
     var event: NotificationEvent? { get }
     
     var senderID: String { get }

@@ -25,6 +25,10 @@ class SignallingTimelineItemProviderMock: TimelineItemProviderMock {
     private var client: UITestsSignalling.Client?
     private var signalCancellable: AnyCancellable?
     
+    override nonisolated init() {
+        fatalError("Use init(itemProxies:paginationState:listenForSignals:) instead.")
+    }
+    
     init(itemProxies: [TimelineItemProxy] = [],
          paginationState: TimelinePaginationState = .init(backward: .idle, forward: .endReached),
          listenForSignals: Bool = false) {
